@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../TeamFlow.Core/TeamFlow.Core.csproj" />
+  <Project Path="../TeamFlow.Repository/TeamFlow.Repository.csproj" />
+  <Project Path="../TeamFlow.Service/TeamFlow.Service.csproj" />
+  <Project Path="TeamFlow.MVC/TeamFlow.MVC.csproj" />
+</Solution>

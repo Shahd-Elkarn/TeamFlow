@@ -1,0 +1,12 @@
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\bin\Debug\net10.0\TeamFlow.Core.deps.json
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\bin\Debug\net10.0\TeamFlow.Core.dll
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\bin\Debug\net10.0\TeamFlow.Core.pdb
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.csproj.AssemblyReference.cache
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.AssemblyInfoInputs.cache
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.AssemblyInfo.cs
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.csproj.CoreCompileInputs.cache
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.dll
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\refint\TeamFlow.Core.dll
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.pdb
+c:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\ref\TeamFlow.Core.dll
