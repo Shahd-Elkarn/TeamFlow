@@ -11,3 +11,16 @@ C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\T
 C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\refint\TeamFlow.Core.dll
 C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.pdb
 C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.Core\obj\Debug\net10.0\ref\TeamFlow.Core.dll
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\bin\Debug\net10.0\TeamFlow.Core.deps.json
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\bin\Debug\net10.0\TeamFlow.Core.dll
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\bin\Debug\net10.0\TeamFlow.Core.pdb
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.csproj.AssemblyReference.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.AssemblyInfoInputs.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.AssemblyInfo.cs
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.csproj.CoreCompileInputs.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.sourcelink.json
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.dll
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\refint\TeamFlow.Core.dll
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\TeamFlow.Core.pdb
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Core\obj\Debug\net10.0\ref\TeamFlow.Core.dll

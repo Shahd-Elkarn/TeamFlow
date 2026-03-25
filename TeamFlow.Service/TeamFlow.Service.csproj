@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TeamFlow.Core\TeamFlow.Core.csproj" />
+  </ItemGroup>
+
 </Project>

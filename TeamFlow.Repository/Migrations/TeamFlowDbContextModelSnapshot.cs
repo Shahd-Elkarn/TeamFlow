@@ -295,11 +295,16 @@ namespace TeamFlow.Repository.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("TaskId")
+                        .HasColumnType("int");
+
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TaskId");
 
                     b.HasIndex("UserId");
 
@@ -492,11 +497,17 @@ namespace TeamFlow.Repository.Migrations
 
             modelBuilder.Entity("TeamFlow.Core.Models.Notification", b =>
                 {
+                    b.HasOne("TeamFlow.Core.Models.ProjectTask", "Task")
+                        .WithMany()
+                        .HasForeignKey("TaskId");
+
                     b.HasOne("TeamFlow.Core.Models.ApplicationUser", "User")
                         .WithMany("Notifications")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Task");
 
                     b.Navigation("User");
                 });

@@ -1,7 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
 using TeamFlow.Repository.Data;
+using TeamFlow.Repository.Repositories;
+using TeamFlow.Service.Services;
 
 // هتضيفي الـ Hubs لما Person 4 يعملها
 // using TeamFlow.MVC.Hubs;
@@ -31,7 +34,21 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = "/Account/Logout";
     options.AccessDeniedPath = "/Account/AccessDenied";
     options.ExpireTimeSpan = TimeSpan.FromDays(7);
+    options.SlidingExpiration = true;
 });
+
+// ──  Repositories 
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+
+// ──  Services 
+builder.Services.AddScoped<IProjectService, ProjectService>();
+builder.Services.AddScoped<ITaskService, TaskService>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
+
+
 
 // ✅ SignalR
 builder.Services.AddSignalR();

@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using TeamFlow.Core.Enums;
+using TeamFlow.Core.Models;
+
+namespace TeamFlow.Core.Interfaces
+{
+    public interface IProjectService
+    {
+        Task<IEnumerable<Project>> GetUserProjectsAsync(string userId);
+        Task<Project?> GetProjectDetailsAsync(int projectId);
+        Task CreateProjectAsync(Project project, string creatorId);
+        Task UpdateProjectAsync(Project project);
+        Task DeleteProjectAsync(int projectId);
+        Task AddMemberAsync(int projectId, string userId, MemberRole role);
+        Task RemoveMemberAsync(int projectId, string userId);
+
+
+    }
+}

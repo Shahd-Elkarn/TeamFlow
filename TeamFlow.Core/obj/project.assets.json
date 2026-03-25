@@ -1062,23 +1062,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\shahd\\.nuget\\packages\\": {},
+    "C:\\Users\\Eng.Fatma\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\shahd\\OneDrive\\Documents\\MVC\\TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj",
+      "projectUniqueName": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj",
       "projectName": "TeamFlow.Core",
-      "projectPath": "c:\\Users\\shahd\\OneDrive\\Documents\\MVC\\TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj",
-      "packagesPath": "C:\\Users\\shahd\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\shahd\\OneDrive\\Documents\\MVC\\TeamFlow\\TeamFlow.Core\\obj\\",
+      "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj",
+      "packagesPath": "C:\\Users\\Eng.Fatma\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\shahd\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Eng.Fatma\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -1087,7 +1087,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {

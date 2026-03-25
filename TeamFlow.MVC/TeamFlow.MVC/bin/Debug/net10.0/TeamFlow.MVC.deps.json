@@ -794,6 +794,9 @@
         }
       },
       "TeamFlow.Service/1.0.0": {
+        "dependencies": {
+          "TeamFlow.Core": "1.0.0"
+        },
         "runtime": {
           "TeamFlow.Service.dll": {
             "assemblyVersion": "1.0.0.0",

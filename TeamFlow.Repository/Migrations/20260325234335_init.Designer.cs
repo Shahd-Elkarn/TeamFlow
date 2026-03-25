@@ -12,8 +12,8 @@ using TeamFlow.Repository.Data;
 namespace TeamFlow.Repository.Migrations
 {
     [DbContext(typeof(TeamFlowDbContext))]
-    [Migration("20260312145754_Init")]
-    partial class Init
+    [Migration("20260325234335_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -298,11 +298,16 @@ namespace TeamFlow.Repository.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("TaskId")
+                        .HasColumnType("int");
+
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TaskId");
 
                     b.HasIndex("UserId");
 
@@ -495,11 +500,17 @@ namespace TeamFlow.Repository.Migrations
 
             modelBuilder.Entity("TeamFlow.Core.Models.Notification", b =>
                 {
+                    b.HasOne("TeamFlow.Core.Models.ProjectTask", "Task")
+                        .WithMany()
+                        .HasForeignKey("TaskId");
+
                     b.HasOne("TeamFlow.Core.Models.ApplicationUser", "User")
                         .WithMany("Notifications")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Task");
 
                     b.Navigation("User");
                 });

@@ -10,8 +10,10 @@ namespace TeamFlow.Core.Models
 
         // Foreign Key
         public string UserId { get; set; } = string.Empty;
+        public int? TaskId { get; set; }
 
         // Navigation Property
         public ApplicationUser User { get; set; } = null!;
+        public ProjectTask? Task { get; set; }
     }
 }

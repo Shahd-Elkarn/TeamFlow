@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using TeamFlow.Core.Models;
+
+namespace TeamFlow.Core.Interfaces
+{
+    public interface ITaskService
+    {
+        Task<IEnumerable<ProjectTask>> GetProjectTasksAsync(int projectId);
+        Task<ProjectTask?> GetTaskDetailsAsync(int taskId);
+        Task CreateTaskAsync(ProjectTask task);
+        Task UpdateTaskAsync(ProjectTask task);
+        Task DeleteTaskAsync(int taskId);
+        Task UpdateTaskStatusAsync(int taskId, Enums.TaskStatus status);
+        Task AssignTaskAsync(int taskId, string userId);
+
+
+    }
+}

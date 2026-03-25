@@ -3,9 +3,8 @@
     "",
     "\\TeamFlow.MVC",
     "\\TeamFlow.MVC\\TeamFlow.MVC",
-    "\\TeamFlow.MVC\\TeamFlow.MVC\\Models",
-    "\\TeamFlow.Repository\\Data"
+    "\\TeamFlow.MVC\\TeamFlow.MVC\\Models"
   ],
-  "SelectedNode": "\\TeamFlow.MVC\\TeamFlow.MVC\\Models\\Project.cs",
+  "SelectedNode": "\\TeamFlow.MVC",
   "PreviewInSolutionExplorer": false
 }
