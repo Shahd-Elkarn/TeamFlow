@@ -1,0 +1,59 @@
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col h-full py-6 px-4 z-50 font-['Manrope'] antialiased">
+    <!-- Brand Logo -->
+    <div class="mb-10 px-4">
+        <div class="flex items-center gap-3 mb-2">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+                <span class="material-symbols-outlined text-sm">architecture</span>
+            </div>
+            <h1 class="text-xl font-bold text-[#004354] dark:text-[#b7eaff] tracking-tight">TeamFlow</h1>
+        </div>
+        <p class="text-xs text-secondary tracking-widest uppercase mt-1 ml-11">The Architectural Ledger</p>
+    </div>
+    
+    <!-- Navigation Menu -->
+    <nav class="flex-1 space-y-1">
+        <!-- Projects -->
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#004354] dark:text-[#b7eaff] font-bold border-r-4 border-[#005C72] bg-white/50 dark:bg-slate-800 transition-colors duration-200" 
+           asp-area="" asp-controller="Projects" asp-action="Index">
+            <span class="material-symbols-outlined">folder_open</span>
+            <span class="text-sm">Projects</span>
+        </a>
+        
+        <!-- Tasks -->
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
+           asp-area="" asp-controller="Tasks" asp-action="Index">
+            <span class="material-symbols-outlined">assignment</span>
+            <span class="text-sm">Tasks</span>
+        </a>
+        
+        <!-- Team -->
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
+           asp-area="" asp-controller="Team" asp-action="Index">
+            <span class="material-symbols-outlined">group</span>
+            <span class="text-sm">Team</span>
+        </a>
+        
+        <!-- Analytics -->
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
+           asp-area="" asp-controller="Analytics" asp-action="Index">
+            <span class="material-symbols-outlined">bar_chart</span>
+            <span class="text-sm">Analytics</span>
+        </a>
+        
+        <!-- Settings -->
+        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
+           asp-area="" asp-controller="Settings" asp-action="Index">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-sm">Settings</span>
+        </a>
+    </nav>
+    
+    <!-- New Project Button -->
+    <div class="mt-auto px-4">
+        <button class="w-full py-3 px-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-semibold shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-sm">add</span>
+            New Project
+        </button>
+    </div>
+</aside>

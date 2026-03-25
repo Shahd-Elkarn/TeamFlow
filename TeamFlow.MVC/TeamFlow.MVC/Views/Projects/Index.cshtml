@@ -1,0 +1,263 @@
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<div class="max-w-[1400px] mx-auto p-8">
+    
+    <!-- Header Section -->
+    <section class="mb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <p class="text-primary font-bold tracking-widest uppercase text-xs mb-2">Project Management</p>
+                <h2 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight">All Projects</h2>
+                <p class="text-secondary mt-2 text-lg">View and manage your architectural projects</p>
+            </div>
+            <button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 shadow-xl shadow-primary/20 hover:scale-[0.98] transition-all">
+                <span class="material-symbols-outlined">add_circle</span>
+                Create Project
+            </button>
+        </div>
+        
+        <!-- Filters and Search -->
+        <div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+            <div class="relative flex-1 md:flex-none md:w-64">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary text-sm">search</span>
+                <input type="text" 
+                       placeholder="Search projects..." 
+                       class="w-full pl-10 pr-4 py-2 border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" />
+            </div>
+            <div class="flex gap-2">
+                <button class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-lg text-xs font-semibold hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-sm align-text-bottom">filter_list</span>
+                    Filter
+                </button>
+                <button class="px-4 py-2 bg-surface-container-highest text-on-surface rounded-lg text-xs font-semibold hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-sm align-text-bottom">sort</span>
+                    Sort
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        
+        <!-- Project Card 1 -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-lg hover:border-primary/30 transition-all group">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white mb-3">
+                        <span class="material-symbols-outlined text-lg">architecture</span>
+                    </div>
+                    <h3 class="font-headline font-bold text-on-surface text-lg">Website Redesign</h3>
+                </div>
+                <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
+                    <span class="material-symbols-outlined text-sm">more_vert</span>
+                </button>
+            </div>
+            
+            <p class="text-secondary text-sm mb-4">Complete redesign of corporate website with modern UI/UX principles</p>
+            
+            <div class="mb-4 pb-4 border-t border-outline-variant/20 pt-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold text-secondary">Progress</span>
+                    <span class="text-xs font-bold text-primary">72%</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 72%"></div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center pt-4 border-t border-outline-variant/20">
+                <div class="flex items-center gap-1">
+                    <span class="text-xs font-semibold text-on-primary-fixed-variant bg-primary-fixed px-2 py-1 rounded">Active</span>
+                </div>
+                <a asp-area="" asp-controller="Projects" asp-action="Kanban" 
+                   class="text-primary font-semibold text-xs flex items-center gap-1 hover:gap-2 transition-all">
+                    View Details
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Project Card 2 -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-lg hover:border-primary/30 transition-all group">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary-container to-secondary-fixed flex items-center justify-center text-white mb-3">
+                        <span class="material-symbols-outlined text-lg">folder_open</span>
+                    </div>
+                    <h3 class="font-headline font-bold text-on-surface text-lg">Mobile App Development</h3>
+                </div>
+                <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
+                    <span class="material-symbols-outlined text-sm">more_vert</span>
+                </button>
+            </div>
+            
+            <p class="text-secondary text-sm mb-4">Build cross-platform mobile application with React Native</p>
+            
+            <div class="mb-4 pb-4 border-t border-outline-variant/20 pt-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold text-secondary">Progress</span>
+                    <span class="text-xs font-bold text-secondary">45%</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full" style="width: 45%"></div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center pt-4 border-t border-outline-variant/20">
+                <div class="flex items-center gap-1">
+                    <span class="text-xs font-semibold text-on-secondary-fixed-variant bg-secondary-fixed px-2 py-1 rounded">In Progress</span>
+                </div>
+                <a href="#" class="text-primary font-semibold text-xs flex items-center gap-1 hover:gap-2 transition-all">
+                    View Details
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Project Card 3 -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-lg hover:border-primary/30 transition-all group">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-tertiary-fixed to-tertiary flex items-center justify-center text-white mb-3">
+                        <span class="material-symbols-outlined text-lg">dashboard</span>
+                    </div>
+                    <h3 class="font-headline font-bold text-on-surface text-lg">Dashboard Analytics</h3>
+                </div>
+                <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
+                    <span class="material-symbols-outlined text-sm">more_vert</span>
+                </button>
+            </div>
+            
+            <p class="text-secondary text-sm mb-4">Interactive analytics dashboard for data visualization</p>
+            
+            <div class="mb-4 pb-4 border-t border-outline-variant/20 pt-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold text-secondary">Progress</span>
+                    <span class="text-xs font-bold text-tertiary-fixed">100%</span>
+                </div>
+                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-tertiary-fixed rounded-full" style="width: 100%"></div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center pt-4 border-t border-outline-variant/20">
+                <div class="flex items-center gap-1">
+                    <span class="text-xs font-semibold text-on-tertiary-fixed-variant bg-tertiary-fixed px-2 py-1 rounded">Completed</span>
+                </div>
+                <a href="#" class="text-primary font-semibold text-xs flex items-center gap-1 hover:gap-2 transition-all">
+                    View Details
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Projects Section -->
+    <section>
+        <h3 class="font-headline text-2xl font-bold text-on-surface mb-6">Recent Activity</h3>
+        <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 overflow-hidden">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b border-outline-variant/20">
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Project</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Status</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Progress</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Team</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Due Date</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/10">
+                    <tr class="hover:bg-surface-container-high transition-colors cursor-pointer">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary text-sm font-bold">W</div>
+                                <span class="font-semibold text-on-surface">Website Redesign</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-block px-2 py-1 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded">Active</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-20 h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 72%"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-secondary">72%</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex -space-x-2">
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">1</div>
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">2</div>
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">3</div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="text-sm text-secondary">Oct 30, 2023</span>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high transition-colors cursor-pointer">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center text-secondary text-sm font-bold">M</div>
+                                <span class="font-semibold text-on-surface">Mobile App Dev</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-block px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded">In Progress</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-20 h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                    <div class="h-full bg-secondary rounded-full" style="width: 45%"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-secondary">45%</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex -space-x-2">
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">1</div>
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">2</div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="text-sm text-secondary">Nov 15, 2023</span>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-high transition-colors cursor-pointer">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-tertiary-fixed flex items-center justify-center text-tertiary text-sm font-bold">D</div>
+                                <span class="font-semibold text-on-surface">Dashboard Analytics</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-block px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded">Completed</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-20 h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                    <div class="h-full bg-tertiary-fixed rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-secondary">100%</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex -space-x-2">
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">1</div>
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">2</div>
+                                <div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[9px] font-bold">+2</div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="text-sm text-secondary">Oct 15, 2023</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

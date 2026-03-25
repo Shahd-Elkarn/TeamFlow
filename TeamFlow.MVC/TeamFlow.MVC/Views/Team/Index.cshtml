@@ -1,0 +1,351 @@
+@{
+    ViewData["Title"] = "Team Members & Roles";
+}
+
+<div class="max-w-[1400px] mx-auto p-8">
+    
+    <!-- Header Section -->
+    <section class="mb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <p class="text-primary font-bold tracking-widest uppercase text-xs mb-2">Team Management</p>
+                <h2 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight">Team Members & Roles</h2>
+                <p class="text-secondary mt-2 text-lg">Manage team members, roles, and permissions</p>
+            </div>
+            <button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 shadow-xl shadow-primary/20 hover:scale-[0.98] transition-all">
+                <span class="material-symbols-outlined">person_add</span>
+                Add Member
+            </button>
+        </div>
+    </section>
+    
+    <!-- Team Statistics -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <!-- Total Members Stat -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-3 bg-primary-fixed text-on-primary-fixed-variant rounded-xl">
+                    <span class="material-symbols-outlined">group</span>
+                </div>
+            </div>
+            <p class="text-secondary font-label text-xs uppercase tracking-wider">Total Members</p>
+            <h3 class="text-3xl font-headline font-bold mt-1">18</h3>
+        </div>
+        
+        <!-- Active Projects Stat -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-3 bg-secondary-container text-on-secondary-container rounded-xl">
+                    <span class="material-symbols-outlined">folder_open</span>
+                </div>
+            </div>
+            <p class="text-secondary font-label text-xs uppercase tracking-wider">Active Collaborations</p>
+            <h3 class="text-3xl font-headline font-bold mt-1">12</h3>
+        </div>
+        
+        <!-- Pending Invites Stat -->
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-3 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl">
+                    <span class="material-symbols-outlined">mail</span>
+                </div>
+            </div>
+            <p class="text-secondary font-label text-xs uppercase tracking-wider">Pending Invites</p>
+            <h3 class="text-3xl font-headline font-bold mt-1">3</h3>
+        </div>
+    </section>
+    
+    <!-- Team Members List -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <!-- Left: Filters and Search -->
+        <div class="lg:col-span-1">
+            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
+                <h3 class="font-headline font-bold text-on-surface mb-6">Filters</h3>
+                
+                <!-- Search -->
+                <div class="mb-6">
+                    <label class="text-sm font-semibold text-on-surface mb-2 block">Search Members</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary text-sm">search</span>
+                        <input type="text" 
+                               placeholder="Name or email" 
+                               class="w-full pl-10 pr-4 py-2 border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" />
+                    </div>
+                </div>
+                
+                <!-- Role Filter -->
+                <div class="mb-6">
+                    <label class="text-sm font-semibold text-on-surface mb-2 block">Role</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
+                            <span class="text-sm text-on-surface">Admin</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
+                            <span class="text-sm text-on-surface">Project Manager</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
+                            <span class="text-sm text-on-surface">Team Member</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Status Filter -->
+                <div>
+                    <label class="text-sm font-semibold text-on-surface mb-2 block">Status</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
+                            <span class="text-sm text-on-surface">Active</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-outline-variant text-primary" />
+                            <span class="text-sm text-on-surface">Inactive</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-outline-variant text-primary" />
+                            <span class="text-sm text-on-surface">Pending</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right: Team Members Grid -->
+        <div class="lg:col-span-2">
+            <div class="space-y-4">
+                
+                <!-- Team Member Card 1 -->
+                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-md transition-all group">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white font-bold text-lg">
+                                SD
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-on-surface text-base">Sarah Chen</h4>
+                                <p class="text-xs text-secondary">sarah.chen@company.com</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="inline-block px-2 py-1 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded">Admin</span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] text-on-secondary-container bg-secondary-container px-2 py-1 rounded">
+                                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                        Active
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
+                            <span class="material-symbols-outlined text-sm">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-outline-variant/20">
+                        <p class="text-xs text-secondary mb-2">Projects: 4 active</p>
+                        <div class="flex -space-x-2">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%236366f1'/%3E%3C/svg%3E" 
+                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectAlpha" />
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%238b5cf6'/%3E%3C/svg%3E" 
+                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectBeta" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member Card 2 -->
+                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-md transition-all group">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary-container to-secondary-fixed flex items-center justify-center text-white font-bold text-lg">
+                                DM
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-on-surface text-base">David Miller</h4>
+                                <p class="text-xs text-secondary">david.miller@company.com</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="inline-block px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded">Project Manager</span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] text-on-secondary-container bg-secondary-container px-2 py-1 rounded">
+                                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                        Active
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
+                            <span class="material-symbols-outlined text-sm">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-outline-variant/20">
+                        <p class="text-xs text-secondary mb-2">Projects: 3 active</p>
+                        <div class="flex -space-x-2">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%2306b6d4'/%3E%3C/svg%3E" 
+                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectAlpha" />
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%2310b981'/%3E%3C/svg%3E" 
+                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectGamma" />
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23f59e0b'/%3E%3C/svg%3E" 
+                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectDelta" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member Card 3 -->
+                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-md transition-all group">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-tertiary-fixed to-tertiary flex items-center justify-center text-white font-bold text-lg">
+                                JL
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-on-surface text-base">Jessica Lee</h4>
+                                <p class="text-xs text-secondary">jessica.lee@company.com</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="inline-block px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded">Team Member</span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] text-on-secondary-container bg-secondary-container px-2 py-1 rounded">
+                                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                        Active
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
+                            <span class="material-symbols-outlined text-sm">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-outline-variant/20">
+                        <p class="text-xs text-secondary mb-2">Projects: 2 active</p>
+                        <div class="flex -space-x-2">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%236366f1'/%3E%3C/svg%3E" 
+                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectBeta" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pending Invite Card -->
+                <div class="bg-surface-container-lowest p-6 rounded-2xl border-2 border-dashed border-outline-variant/20 hover:shadow-md transition-all group">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-on-surface text-base">alex.johnson@company.com</h4>
+                                <p class="text-xs text-secondary">Invitation pending</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="inline-block px-2 py-1 bg-surface-container text-outline text-[10px] font-bold rounded">Pending</span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] text-outline bg-surface-container px-2 py-1 rounded">
+                                        <span class="w-1.5 h-1.5 bg-yellow-500 rounded-full"></span>
+                                        Awaiting Response
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
+                            <span class="material-symbols-outlined text-sm">more_vert</span>
+                        </button>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                        <button class="flex-1 py-2 px-4 bg-primary text-white rounded-lg font-semibold text-sm hover:bg-primary-container transition-colors">
+                            Resend
+                        </button>
+                        <button class="flex-1 py-2 px-4 border border-outline-variant text-secondary rounded-lg font-semibold text-sm hover:bg-surface-container transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Role Definitions Section -->
+    <section>
+        <h3 class="font-headline text-2xl font-bold text-on-surface mb-6">Role Permissions</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Admin Role -->
+            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                    </div>
+                    <h4 class="font-headline font-bold text-on-surface">Admin</h4>
+                </div>
+                <p class="text-xs text-secondary mb-4">Full system access and control</p>
+                <ul class="space-y-2 text-xs text-on-surface">
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        Manage all projects
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        Manage team members
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        View analytics
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        Manage settings
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Project Manager Role -->
+            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">manage_accounts</span>
+                    </div>
+                    <h4 class="font-headline font-bold text-on-surface">Project Manager</h4>
+                </div>
+                <p class="text-xs text-secondary mb-4">Manage projects and team</p>
+                <ul class="space-y-2 text-xs text-on-surface">
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        Create and edit projects
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        Manage project members
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        View project analytics
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-outline">close</span>
+                        Manage system settings
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Team Member Role -->
+            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">person</span>
+                    </div>
+                    <h4 class="font-headline font-bold text-on-surface">Team Member</h4>
+                </div>
+                <p class="text-xs text-secondary mb-4">Basic access and collaboration</p>
+                <ul class="space-y-2 text-xs text-on-surface">
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        View assigned projects
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-primary">check</span>
+                        Create and manage tasks
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-outline">close</span>
+                        View project analytics
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-outline">close</span>
+                        Manage settings
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>

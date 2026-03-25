@@ -1,49 +1,25 @@
 /* /Views/Shared/_Layout.cshtml.rz.scp.css */
-/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
+/* Layout CSS - Mostly handled by Tailwind CSS */
+/* This file is kept for any layout-specific CSS overrides if needed */
 
-a.navbar-brand[b-gbqxiidqut] {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
-}
-
-a[b-gbqxiidqut] {
-  color: #0077cc;
-}
-
-.btn-primary[b-gbqxiidqut] {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+/* Custom animations and utilities can be added here */
+@keyframes fadeIn-b-gbqxiidqut {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.nav-pills .nav-link.active[b-gbqxiidqut], .nav-pills .show > .nav-link[b-gbqxiidqut] {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.fade-in[b-gbqxiidqut] {
+    animation: fadeIn-b-gbqxiidqut 0.3s ease-in-out;
 }
 
-.border-top[b-gbqxiidqut] {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom[b-gbqxiidqut] {
-  border-bottom: 1px solid #e5e5e5;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    /* Sidebar collapse on mobile would be handled by JavaScript */
 }
 
-.box-shadow[b-gbqxiidqut] {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
-}
-
-button.accept-policy[b-gbqxiidqut] {
-  font-size: 1rem;
-  line-height: inherit;
-}
-
-.footer[b-gbqxiidqut] {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
-}
