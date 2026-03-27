@@ -61,11 +61,12 @@ namespace TeamFlow.Service.Services
             task.AssignedToId = userId;
             _taskRepo.Update(task);
             await _taskRepo.SaveChangesAsync();
-            await _notifService.CreateNotificationAsync(
-           userId: userId,
-           message: $"You have been assigned the task: {task.Title}",
-           taskId: taskId
-       );
+            await _notifService.CreateNotificationAsync(new Notification
+            {
+                UserId = userId,
+                Message = $"You have been assigned the task: {task.Title}",
+                TaskId = taskId
+            });
 
         }
 

@@ -46,6 +46,15 @@ namespace TeamFlow.Service.Services
             _projectRepo.Delete(project);
             await _projectRepo.SaveChangesAsync();
         }
+        public async Task<bool> IsUserMemberAsync(int projectId, string userId)
+        {
+            var project = await _projectRepo.GetProjectWithMembersAsync(projectId);
+            if (project is null) return false;
+            return project.Members.Any(m => m.UserId == userId);
+        }
+
+        public Task<Project?> GetProjectByIdAsync(int projectId)
+            => _projectRepo.GetProjectWithMembersAsync(projectId);
 
         public async Task AddMemberAsync(int projectId, string userId, MemberRole role)
         {
@@ -65,5 +74,6 @@ namespace TeamFlow.Service.Services
             await _projectRepo.SaveChangesAsync();
         }
 
+      
     }
 }

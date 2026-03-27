@@ -1,0 +1,207 @@
+@model TeamFlow.MVC.ViewModels.Project.EditProjectViewModel
+@using TeamFlow.Core.Enums
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="max-w-2xl mx-auto px-4 py-8">
+
+    <!-- ── Page Header ───────────────────────────── -->
+    <div class="mb-8">
+        <div class="flex items-center gap-2 text-sm text-outline mb-3">
+            <a asp-controller="Project" asp-action="Index"
+               class="hover:text-primary transition-colors">Projects</a>
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+            <a asp-controller="Project" asp-action="Details" asp-route-id="@Model.Id"
+               class="hover:text-primary transition-colors">Project #@Model.Id</a>
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+            <span class="text-on-surface font-medium">Edit</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary-container/20 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-xl">edit</span>
+            </div>
+            <div>
+                <h1 class="font-headline text-2xl font-bold text-primary tracking-tight">
+                    Edit Project
+                </h1>
+                <p class="text-sm text-outline mt-0.5">Update your project details</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Form Card ─────────────────────────────── -->
+    <div class="bg-white rounded-2xl border border-outline-variant/20 shadow-sm overflow-hidden">
+
+        <!-- Card Header -->
+        <div class="px-8 py-5 border-b border-surface-container-high bg-surface-container-low/50">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-outline text-base">folder_open</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-outline">
+                    Project Information
+                </span>
+            </div>
+        </div>
+
+        <!-- Validation Summary -->
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="mx-8 mt-6 flex items-start gap-2.5 px-4 py-3 rounded-xl
+                        bg-error-container border border-error/20 text-on-error-container text-sm">
+                <span class="material-symbols-outlined text-base mt-0.5 flex-shrink-0">warning</span>
+                <div asp-validation-summary="All"
+                     class="[&>ul]:list-none [&>ul]:m-0 [&>ul]:p-0 [&>ul>li]:leading-6"></div>
+            </div>
+        }
+
+        <form asp-action="Edit" asp-controller="Project" method="post" class="px-8 py-6 space-y-6">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <!-- Project Name -->
+            <div class="space-y-1.5">
+                <label asp-for="Name"
+                       class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                    <span class="material-symbols-outlined" style="font-size:13px">badge</span>
+                    Project Name
+                </label>
+                <input asp-for="Name"
+                       placeholder="E.g. Website Redesign"
+                       class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                              text-on-surface placeholder:text-outline/50 outline-none
+                              focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all
+                              @(ViewData.ModelState["Name"]?.Errors.Count > 0 ? "ring-2 ring-error/40" : "")" />
+                <span asp-validation-for="Name"
+                      class="text-[11px] text-error flex items-center gap-1 mt-1">
+                </span>
+            </div>
+
+            <!-- Description -->
+            <div class="space-y-1.5">
+                <label asp-for="Description"
+                       class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                    <span class="material-symbols-outlined" style="font-size:13px">notes</span>
+                    Description
+                    <span class="text-outline/50 normal-case tracking-normal font-normal">(optional)</span>
+                </label>
+                <textarea asp-for="Description"
+                          rows="4"
+                          placeholder="Describe the project goals, scope, and key deliverables..."
+                          class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                                 text-on-surface placeholder:text-outline/50 outline-none resize-none
+                                 focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all
+                                 @(ViewData.ModelState["Description"]?.Errors.Count > 0 ? "ring-2 ring-error/40" : "")">
+                </textarea>
+                <span asp-validation-for="Description" class="text-[11px] text-error"></span>
+                <p class="text-[10px] text-outline/60 text-right" id="descCount">
+                    @(Model.Description?.Length ?? 0) / 500
+                </p>
+            </div>
+
+            <!-- Date Row -->
+            <div class="grid grid-cols-2 gap-4">
+                <!-- Start Date -->
+                <div class="space-y-1.5">
+                    <label asp-for="StartDate"
+                           class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                        <span class="material-symbols-outlined" style="font-size:13px">calendar_today</span>
+                        Start Date
+                    </label>
+                    <input asp-for="StartDate"
+                           type="date"
+                           class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                                  text-on-surface outline-none
+                                  focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all
+                                  @(ViewData.ModelState["StartDate"]?.Errors.Count > 0 ? "ring-2 ring-error/40" : "")" />
+                    <span asp-validation-for="StartDate" class="text-[11px] text-error"></span>
+                </div>
+
+                <!-- End Date -->
+                <div class="space-y-1.5">
+                    <label asp-for="EndDate"
+                           class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                        <span class="material-symbols-outlined" style="font-size:13px">event</span>
+                        End Date
+                    </label>
+                    <input asp-for="EndDate"
+                           type="date"
+                           class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                                  text-on-surface outline-none
+                                  focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all
+                                  @(ViewData.ModelState["EndDate"]?.Errors.Count > 0 ? "ring-2 ring-error/40" : "")" />
+                    <span asp-validation-for="EndDate" class="text-[11px] text-error"></span>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="space-y-1.5">
+                <label asp-for="Status"
+                       class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                    <span class="material-symbols-outlined" style="font-size:13px">flag</span>
+                    Status
+                </label>
+                <div class="grid grid-cols-3 gap-3" id="statusPicker">
+                    @foreach (ProjectStatus status in Enum.GetValues(typeof(ProjectStatus)))
+                    {
+                        var isSelected = Model.Status == status;
+                        var (icon, color) = status switch
+                        {
+                            ProjectStatus.Active    => ("play_circle",   "text-green-600  bg-green-50  border-green-200"),
+                            ProjectStatus.OnHold    => ("pause_circle",  "text-amber-600  bg-amber-50  border-amber-200"),
+                            ProjectStatus.Completed => ("check_circle",  "text-primary    bg-primary-fixed/30 border-primary-fixed"),
+                            _                       => ("info",          "text-outline    bg-surface-container border-outline-variant")
+                        };
+
+                        <label class="relative cursor-pointer">
+                            <input type="radio"
+                                   name="Status"
+                                   value="@((int)status)"
+                                   class="sr-only peer"
+                                   @(isSelected ? "checked" : "") />
+                            <div class="flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl border-2
+                                        transition-all text-center
+                                        peer-checked:border-primary peer-checked:bg-primary-fixed/20
+                                        border-outline-variant/30 hover:border-primary/30 @color">
+                                <span class="material-symbols-outlined text-xl">@icon</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider">@status</span>
+                            </div>
+                        </label>
+                    }
+                </div>
+                <span asp-validation-for="Status" class="text-[11px] text-error"></span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-between pt-4 border-t border-surface-container-high">
+                <a asp-controller="Project" asp-action="Details" asp-route-id="@Model.Id"
+                   class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant/30
+                          text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-base">arrow_back</span>
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="flex items-center gap-2 px-6 py-2.5 rounded-xl
+                               bg-gradient-to-r from-primary to-primary-container
+                               text-on-primary text-sm font-bold shadow-sm shadow-primary/20
+                               hover:scale-[1.02] active:scale-[0.98] transition-all">
+                    <span class="material-symbols-outlined text-base">save</span>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Description character counter
+        const desc      = document.querySelector('textarea[name="Description"]');
+        const descCount = document.getElementById('descCount');
+        if (desc && descCount) {
+            desc.addEventListener('input', () => {
+                descCount.textContent = `${desc.value.length} / 500`;
+            });
+        }
+    </script>
+}

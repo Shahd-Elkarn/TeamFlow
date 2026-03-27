@@ -5,289 +5,403 @@
 }
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] — TeamFlow</title>
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#5d3300",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#3b494f",
+                        "primary": "#004354",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface-variant": "#3f484c",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bfc8cc",
+                        "primary-fixed-dim": "#8dd0e9",
+                        "on-background": "#191c1d",
+                        "inverse-primary": "#8dd0e9",
+                        "outline": "#70787d",
+                        "on-secondary-container": "#58676d",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "primary-fixed": "#b7eaff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#004e61",
+                        "background": "#f8f9fa",
+                        "secondary-fixed": "#d6e5ec",
+                        "secondary": "#536167",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#d6e5ec",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#8fd2ec",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001f28",
+                        "tertiary-fixed": "#ffdcc0",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "primary-container": "#005c72"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
 
     <style>
-        :root {
-            --primary: #6c63ff;
-            --primary-dark: #5a52d5;
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
         }
 
-        * {
-            box-sizing: border-box;
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+        .primary-gradient {
+            background: linear-gradient(135deg, #004354 0%, #005c72 100%);
+        }
+
+        /* Shared input style */
+        .tf-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: #e7e8e9;
+            border: none;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            color: #191c1d;
+            outline: none;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+            .tf-input::placeholder {
+                color: rgba(112,120,125,0.5);
+            }
+
+            .tf-input:focus {
+                background-color: #ffffff;
+                box-shadow: 0 0 0 1px rgba(0,67,84,0.3);
+            }
+
+            .tf-input.input-error {
+                box-shadow: 0 0 0 1px #ba1a1a;
+            }
+
+        /* Password wrapper */
+        .pw-wrapper {
+            position: relative;
+        }
+
+            .pw-wrapper .tf-input {
+                padding-right: 3rem;
+            }
+
+        .pw-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #70787d;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 2rem 1rem;
-            margin: 0;
         }
 
-        .auth-wrapper {
-            width: 100%;
-            max-width: 500px;
-        }
-
-        .auth-card {
-            background: #fff;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,.2);
-            padding: 2.5rem;
-        }
-
-        .auth-logo {
-            font-size: 1.9rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-align: center;
-            margin-bottom: .3rem;
-        }
-
-        .auth-subtitle {
-            text-align: center;
-            color: #6c757d;
-            margin-bottom: 2rem;
-            font-size: .95rem;
-        }
-
-        .form-label {
-            font-weight: 600;
-            font-size: .9rem;
-        }
-
-        .form-control {
-            border-radius: 10px;
-            padding: .7rem 1rem;
-            border: 1.5px solid #e0e0e0;
-            transition: border-color .2s, box-shadow .2s;
-        }
-
-            .form-control:focus {
-                border-color: var(--primary);
-                box-shadow: 0 0 0 3px rgba(108,99,255,.15);
+            .pw-toggle:hover {
+                color: #004354;
             }
 
-        .input-group-text {
-            background: #f8f9fa;
-            border: 1.5px solid #e0e0e0;
-            border-right: none;
-            border-radius: 10px 0 0 10px;
-        }
-
-        .input-group .form-control {
-            border-radius: 0 10px 10px 0;
-        }
-
-        .btn-toggle {
-            border: 1.5px solid #e0e0e0;
-            border-left: none;
-            border-radius: 0 10px 10px 0;
-            background: #fff;
-            cursor: pointer;
-            padding: 0 .85rem;
-            color: #6c757d;
-        }
-
-            .btn-toggle:hover {
-                background: #f8f9fa;
-            }
-
-        .btn-primary {
-            background: var(--primary);
-            border: none;
-            border-radius: 10px;
-            padding: .75rem;
-            font-weight: 600;
-            font-size: 1rem;
-            width: 100%;
-            transition: background .2s, transform .1s;
-        }
-
-            .btn-primary:hover {
-                background: var(--primary-dark);
-                transform: translateY(-1px);
-            }
-
-        .auth-footer {
-            text-align: center;
-            margin-top: 1.5rem;
-            color: #6c757d;
-            font-size: .9rem;
-        }
-
-            .auth-footer a {
-                color: var(--primary);
-                font-weight: 600;
-                text-decoration: none;
-            }
-
-                .auth-footer a:hover {
-                    text-decoration: underline;
-                }
-
+        /* Validation */
         .field-error {
-            font-size: .8rem;
+            font-size: 0.78rem;
+            color: #ba1a1a;
+            margin-top: 0.25rem;
+            display: block;
         }
 
-        /* Password strength bar */
+        /* Strength bar */
         #strengthBar {
             height: 4px;
             border-radius: 2px;
-            transition: width .3s ease, background-color .3s ease;
+            transition: width 0.3s ease, background-color 0.3s ease;
+            width: 0%;
         }
     </style>
 </head>
-<body>
-    <div class="auth-wrapper">
-        <div class="auth-card">
 
-            <div class="auth-logo">
-                <i class="bi bi-layers-fill me-1"></i>TeamFlow
-            </div>
-            <p class="auth-subtitle">Create your account and start collaborating</p>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed-variant">
 
-            @if (!ViewData.ModelState.IsValid)
-            {
-                <div class="alert alert-danger rounded-3 py-2">
-                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                    <asp-validation-summary asp-validation-summary="All" class="mb-0" />
-                </div>
-            }
-
-            <form asp-action="Register" asp-controller="Account" method="post">
-                @Html.AntiForgeryToken()
-
-                <!-- Full Name -->
-                <div class="mb-3">
-                    <label asp-for="FullName" class="form-label"></label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-person-fill"></i>
-                        </span>
-                        <input asp-for="FullName"
-                               class="form-control"
-                               placeholder="John Doe" />
-                    </div>
-                    <span asp-validation-for="FullName" class="text-danger field-error"></span>
-                </div>
-
-                <!-- Username -->
-                <div class="mb-3">
-                    <label asp-for="UserName" class="form-label"></label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-at"></i>
-                        </span>
-                        <input asp-for="UserName"
-                               class="form-control"
-                               placeholder="johndoe" />
-                    </div>
-                    <span asp-validation-for="UserName" class="text-danger field-error"></span>
-                </div>
-
-                <!-- Email -->
-                <div class="mb-3">
-                    <label asp-for="Email" class="form-label"></label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-envelope-fill"></i>
-                        </span>
-                        <input asp-for="Email"
-                               class="form-control"
-                               placeholder="you@example.com" />
-                    </div>
-                    <span asp-validation-for="Email" class="text-danger field-error"></span>
-                </div>
-
-                <!-- Password -->
-                <div class="mb-1">
-                    <label asp-for="Password" class="form-label"></label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-lock-fill"></i>
-                        </span>
-                        <input asp-for="Password"
-                               id="regPassword"
-                               class="form-control"
-                               placeholder="••••••••"
-                               oninput="checkStrength(this.value)" />
-                        <button class="btn-toggle" type="button"
-                                onclick="togglePass('regPassword','eyeReg')">
-                            <i class="bi bi-eye" id="eyeReg"></i>
-                        </button>
-                    </div>
-                    <span asp-validation-for="Password" class="text-danger field-error"></span>
-                </div>
-
-                <!-- Strength bar -->
-                <div class="mb-3">
-                    <div class="progress mt-1" style="height:4px; background:#eee;">
-                        <div id="strengthBar" style="width:0%"></div>
-                    </div>
-                    <small id="strengthText" class="text-muted"></small>
-                </div>
-
-                <!-- Confirm Password -->
-                <div class="mb-3">
-                    <label asp-for="ConfirmPassword" class="form-label"></label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-shield-lock-fill"></i>
-                        </span>
-                        <input asp-for="ConfirmPassword"
-                               class="form-control"
-                               placeholder="••••••••" />
-                    </div>
-                    <span asp-validation-for="ConfirmPassword" class="text-danger field-error"></span>
-                </div>
-
-                <!-- Avatar URL (optional) -->
-                <div class="mb-4">
-                    <label asp-for="AvatarUrl" class="form-label text-muted"></label>
-                    <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-image-fill"></i>
-                        </span>
-                        <input asp-for="AvatarUrl"
-                               class="form-control"
-                               placeholder="https://..." />
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-person-plus-fill me-2"></i>Create Account
-                </button>
-            </form>
-
-            <div class="auth-footer">
-                Already have an account?
-                <a asp-action="Login" asp-controller="Account">Sign in</a>
-            </div>
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl flex justify-between items-center px-8 py-5 max-w-7xl mx-auto left-1/2 -translate-x-1/2">
+        <div class="text-xl font-bold text-primary tracking-tighter font-headline">TeamFlow</div>
+        <div class="flex items-center gap-6">
+            <a asp-action="Login" asp-controller="Account"
+               class="text-secondary font-headline tracking-tight hover:text-primary-container transition-colors duration-300 text-sm">
+                Login
+            </a>
+            <span class="bg-primary text-on-primary px-5 py-2 rounded-xl font-medium text-sm">Sign Up</span>
         </div>
-    </div>
+    </nav>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <main class="min-h-screen flex items-center justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-surface">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <!-- ── Left: Editorial / Visual ──────────────── -->
+            <div class="hidden lg:flex flex-col space-y-8 pr-12">
+                <div class="space-y-4">
+                    <span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-[0.6875rem] font-bold uppercase tracking-widest rounded-full">
+                        Foundation v2.0
+                    </span>
+                    <h1 class="font-headline text-5xl font-extrabold text-primary leading-[1.1] tracking-tighter">
+                        Create your architectural ledger
+                    </h1>
+                    <p class="text-secondary text-lg max-w-md font-body leading-relaxed">
+                        Join the sanctuary for high-performance collaboration. Organize your
+                        project's soul through structural clarity and intentional design.
+                    </p>
+                </div>
+
+                <!-- Decorative image card -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-primary-fixed to-secondary-fixed rounded-xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-low shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80&w=1000"
+                             alt="Architectural blueprints"
+                             class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-700" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Right: Register Form ───────────────────── -->
+            <div class="flex flex-col items-center">
+                <div class="w-full max-w-md space-y-6 glass-effect p-10 rounded-xl shadow-sm border border-outline-variant/15">
+
+                    <!-- Mobile-only heading -->
+                    <div class="lg:hidden text-center mb-4">
+                        <div class="text-2xl font-bold text-primary tracking-tighter font-headline">TeamFlow</div>
+                        <h2 class="mt-3 text-xl font-bold text-primary tracking-tight font-headline">
+                            Create your architectural ledger
+                        </h2>
+                    </div>
+
+                    <!-- Validation Summary -->
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="flex items-start gap-2 px-4 py-3 rounded-md bg-error-container border border-error/20 text-on-error-container text-sm">
+                            <span class="material-symbols-outlined text-base mt-0.5">warning</span>
+                            <div asp-validation-summary="All" class="[&>ul]:list-none [&>ul]:m-0 [&>ul]:p-0 [&>ul>li]:leading-5"></div>
+                        </div>
+                    }
+
+                    <form asp-action="Register" asp-controller="Account" method="post" class="space-y-5">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Full Name -->
+                        <div class="space-y-1.5">
+                            <label asp-for="FullName"
+                                   class="text-[0.6875rem] uppercase tracking-widest font-bold text-secondary flex items-center gap-1.5">
+                                <span class="material-symbols-outlined" style="font-size:14px">person</span>
+                                Full Name
+                            </label>
+                            <input asp-for="FullName"
+                                   class="tf-input @(ViewData.ModelState["FullName"]?.Errors.Count > 0 ? "input-error" : "")"
+                                   placeholder="E.g. Julian Abernathy" />
+                            <span asp-validation-for="FullName" class="field-error"></span>
+                        </div>
+
+                        <!-- Username -->
+                        <div class="space-y-1.5">
+                            <label asp-for="UserName"
+                                   class="text-[0.6875rem] uppercase tracking-widest font-bold text-secondary flex items-center gap-1.5">
+                                <span class="material-symbols-outlined" style="font-size:14px">alternate_email</span>
+                                Username
+                            </label>
+                            <input asp-for="UserName"
+                                   class="tf-input @(ViewData.ModelState["UserName"]?.Errors.Count > 0 ? "input-error" : "")"
+                                   placeholder="johndoe" />
+                            <span asp-validation-for="UserName" class="field-error"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="space-y-1.5">
+                            <label asp-for="Email"
+                                   class="text-[0.6875rem] uppercase tracking-widest font-bold text-secondary flex items-center gap-1.5">
+                                <span class="material-symbols-outlined" style="font-size:14px">alternate_email</span>
+                                Work Email
+                            </label>
+                            <input asp-for="Email"
+                                   class="tf-input @(ViewData.ModelState["Email"]?.Errors.Count > 0 ? "input-error" : "")"
+                                   placeholder="name@firm.com"
+                                   autocomplete="email" />
+                            <span asp-validation-for="Email" class="field-error"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="space-y-1.5">
+                            <label asp-for="Password"
+                                   class="text-[0.6875rem] uppercase tracking-widest font-bold text-secondary flex items-center gap-1.5">
+                                <span class="material-symbols-outlined" style="font-size:14px">lock</span>
+                                Password
+                            </label>
+                            <div class="pw-wrapper">
+                                <input asp-for="Password"
+                                       id="regPassword"
+                                       class="tf-input @(ViewData.ModelState["Password"]?.Errors.Count > 0 ? "input-error" : "")"
+                                       placeholder="••••••••"
+                                       autocomplete="new-password"
+                                       oninput="checkStrength(this.value)" />
+                                <button type="button" class="pw-toggle"
+                                        onclick="togglePass('regPassword','eyeReg')"
+                                        aria-label="Toggle password visibility">
+                                    <span class="material-symbols-outlined" id="eyeReg" style="font-size:20px">visibility</span>
+                                </button>
+                            </div>
+                            <span asp-validation-for="Password" class="field-error"></span>
+
+                            <!-- Strength Bar -->
+                            <div class="mt-1.5">
+                                <div class="w-full bg-surface-container-high rounded-full" style="height:4px;">
+                                    <div id="strengthBar"></div>
+                                </div>
+                                <p id="strengthText" class="text-[0.7rem] mt-1 text-outline"></p>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="space-y-1.5">
+                            <label asp-for="ConfirmPassword"
+                                   class="text-[0.6875rem] uppercase tracking-widest font-bold text-secondary flex items-center gap-1.5">
+                                <span class="material-symbols-outlined" style="font-size:14px">shield</span>
+                                Confirm Password
+                            </label>
+                            <div class="pw-wrapper">
+                                <input asp-for="ConfirmPassword"
+                                       id="confirmPassword"
+                                       class="tf-input @(ViewData.ModelState["ConfirmPassword"]?.Errors.Count > 0 ? "input-error" : "")"
+                                       placeholder="••••••••"
+                                       autocomplete="new-password" />
+                                <button type="button" class="pw-toggle"
+                                        onclick="togglePass('confirmPassword','eyeConfirm')"
+                                        aria-label="Toggle confirm password visibility">
+                                    <span class="material-symbols-outlined" id="eyeConfirm" style="font-size:20px">visibility</span>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+                        </div>
+
+                        <!-- Avatar URL (optional) -->
+                        <div class="space-y-1.5">
+                            <label asp-for="AvatarUrl"
+                                   class="text-[0.6875rem] uppercase tracking-widest font-bold text-secondary flex items-center gap-1.5">
+                                <span class="material-symbols-outlined" style="font-size:14px">image</span>
+                                Avatar URL
+                                <span class="text-outline normal-case tracking-normal font-normal">(optional)</span>
+                            </label>
+                            <input asp-for="AvatarUrl"
+                                   class="tf-input"
+                                   placeholder="https://..." />
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="flex items-start gap-3 pt-1">
+                            <input type="checkbox" id="terms" name="terms" required
+                                   class="w-4 h-4 mt-0.5 text-primary border-outline-variant rounded focus:ring-primary-container bg-surface-container-high cursor-pointer" />
+                            <label for="terms" class="text-xs text-secondary leading-tight font-body cursor-pointer">
+                                I accept the
+                                <a href="#" class="text-primary font-semibold hover:underline">Terms of Service</a>
+                                and
+                                <a href="#" class="text-primary font-semibold hover:underline">Privacy Policy</a>
+                                of the TeamFlow Architectural Ledger.
+                            </label>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="pt-1">
+                            <button type="submit"
+                                    class="w-full primary-gradient text-on-primary py-3.5 px-4 rounded-md font-bold text-sm tracking-tight hover:shadow-lg hover:scale-[1.01] transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 group">
+                                Create Account
+                                <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">
+                                    arrow_forward
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Divider -->
+                    <div class="relative flex py-2 items-center">
+                        <div class="flex-grow border-t border-outline-variant/30"></div>
+                        <span class="flex-shrink mx-4 text-[10px] uppercase tracking-widest text-outline font-bold">
+                            Already a member?
+                        </span>
+                        <div class="flex-grow border-t border-outline-variant/30"></div>
+                    </div>
+
+                    <!-- Sign In Link -->
+                    <div class="text-center">
+                        <a asp-action="Login" asp-controller="Account"
+                           class="px-6 py-2 border border-outline-variant text-primary text-xs font-bold uppercase tracking-widest rounded hover:bg-surface transition-colors inline-block">
+                            Log In Instead
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-12 bg-transparent flex flex-col md:flex-row justify-center items-center gap-6 text-center px-8">
+        <span class="text-slate-400 font-body text-[0.6875rem] uppercase tracking-widest opacity-80">
+            © 2024 TeamFlow Architectural Ledger. All rights reserved.
+        </span>
+        <div class="flex gap-6">
+            <a href="#" class="text-slate-400 font-body text-[0.6875rem] uppercase tracking-widest hover:text-primary transition-colors opacity-80 hover:opacity-100">Privacy Policy</a>
+            <a href="#" class="text-slate-400 font-body text-[0.6875rem] uppercase tracking-widest hover:text-primary transition-colors opacity-80 hover:opacity-100">Terms of Service</a>
+            <a href="#" class="text-slate-400 font-body text-[0.6875rem] uppercase tracking-widest hover:text-primary transition-colors opacity-80 hover:opacity-100">Security</a>
+        </div>
+    </footer>
+
     <script>
         function togglePass(inputId, iconId) {
             const input  = document.getElementById(inputId);
             const icon   = document.getElementById(iconId);
             const hidden = input.type === 'password';
             input.type   = hidden ? 'text' : 'password';
-            icon.className = hidden ? 'bi bi-eye-slash' : 'bi bi-eye';
+            icon.textContent = hidden ? 'visibility_off' : 'visibility';
         }
 
         function checkStrength(password) {
@@ -308,19 +422,20 @@
             if (/[^A-Za-z0-9]/.test(password))  score++;
 
             const levels = [
-                { width: '20%', color: '#dc3545', label: 'Very weak' },
-                { width: '40%', color: '#fd7e14', label: 'Weak' },
-                { width: '60%', color: '#ffc107', label: 'Fair' },
-                { width: '80%', color: '#20c997', label: 'Good' },
-                { width: '100%', color: '#198754', label: 'Strong' },
+                { width: '20%', color: '#ba1a1a', label: 'Very weak' },
+                { width: '40%', color: '#e07000', label: 'Weak' },
+                { width: '60%', color: '#d4a017', label: 'Fair' },
+                { width: '80%', color: '#18667d', label: 'Good' },
+                { width: '100%', color: '#004354', label: 'Strong' },
             ];
 
-            const level       = levels[Math.min(score - 1, 4)];
-            bar.style.width   = level.width;
+            const level = levels[Math.min(score - 1, 4)];
+            bar.style.width           = level.width;
             bar.style.backgroundColor = level.color;
-            text.textContent  = `Password strength: ${level.label}`;
-            text.style.color  = level.color;
+            text.textContent          = `Password strength: ${level.label}`;
+            text.style.color          = level.color;
         }
     </script>
+
 </body>
 </html>

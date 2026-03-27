@@ -1,0 +1,362 @@
+﻿@model TeamFlow.MVC.ViewModels.Project.CreateProjectViewModel
+@{
+    ViewData["Title"] = "Create Project";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TeamFlow - Create New Project</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#bfc8cc",
+                        "on-secondary-container": "#58676d",
+                        "on-background": "#191c1d",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#bac9d0",
+                        "on-tertiary-fixed-variant": "#693c07",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdcc0",
+                        "surface-container-high": "#e7e8e9",
+                        "outline": "#70787d",
+                        "on-tertiary-fixed": "#2d1600",
+                        "on-surface": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-tint": "#18667d",
+                        "surface": "#f8f9fa",
+                        "tertiary": "#5d3300",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#005c72",
+                        "primary": "#004354",
+                        "secondary-container": "#d6e5ec",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-container": "#794915",
+                        "secondary": "#536167",
+                        "on-primary-fixed": "#001f28",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed": "#b7eaff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#004e61",
+                        "surface-variant": "#e1e3e4",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#febb7d",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#101d23",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed": "#d6e5ec",
+                        "tertiary-fixed-dim": "#fcb97b",
+                        "inverse-primary": "#8dd0e9",
+                        "primary-fixed-dim": "#8dd0e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#3b494f",
+                        "on-surface-variant": "#3f484c",
+                        "on-primary-container": "#8fd2ec",
+                        "on-error": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .field-error {
+            color: #ba1a1a;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        input.input-error, textarea.input-error, select.input-error {
+            ring: 2px solid #ba1a1a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Content Canvas -->
+    <main>
+        <div class="max-w-5xl mx-auto py-4 px-2">
+
+            <!-- Breadcrumb/Meta -->
+            <div class="mb-8 flex items-center gap-2 text-xs text-outline font-body tracking-wider">
+                <a asp-action="Index" class="uppercase hover:text-primary transition-colors">PROJECTS</a>
+                <span class="material-symbols-outlined text-xs">chevron_right</span>
+                <span class="uppercase text-on-surface">NEW LEDGER ENTRY</span>
+            </div>
+
+            <!-- Header Section -->
+            <div class="mb-10 flex justify-between items-end">
+                <div>
+                    <h2 class="text-4xl font-extrabold text-on-background tracking-tighter mb-2">New Project</h2>
+                    <p class="text-on-surface-variant font-body">Define a new architectural workflow and add it to your ledger.</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form asp-action="Create" method="post" id="createProjectForm">
+                @Html.AntiForgeryToken()
+
+                <!-- Validation Summary -->
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="mb-8 flex items-start gap-3 bg-error-container border border-error/20 text-on-error-container px-5 py-4 rounded-2xl text-sm">
+                        <span class="material-symbols-outlined text-error mt-0.5">error</span>
+                        <div>
+                            <p class="font-semibold mb-1">Please fix the following errors:</p>
+                            <div asp-validation-summary="All" class="space-y-1 text-xs"></div>
+                        </div>
+                    </div>
+                }
+
+                <!-- The Form Grid (Asymmetric Layout) -->
+                <div class="grid grid-cols-12 gap-8">
+
+                    <!-- Main Form Body -->
+                    <div class="col-span-12 lg:col-span-8 space-y-8">
+
+                        <!-- Project Name -->
+                        <div class="space-y-2">
+                            <label asp-for="Name" class="block text-xs font-bold uppercase tracking-widest text-outline">Project Name</label>
+                            <input asp-for="Name"
+                                   class="w-full text-2xl font-bold bg-surface-container-high border-none rounded-xl px-6 py-4 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 placeholder:text-outline-variant transition-all"
+                                   placeholder="e.g., Sky-Garden Pavilion Masterplan" />
+                            <span asp-validation-for="Name" class="field-error"></span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <label asp-for="Description" class="text-xs font-bold uppercase tracking-widest text-outline">Description &amp; Objectives</label>
+                                <div class="flex gap-1 text-outline">
+                                    <button type="button" class="p-1.5 hover:bg-surface-container-high rounded transition-colors">
+                                        <span class="material-symbols-outlined text-[20px]">format_bold</span>
+                                    </button>
+                                    <button type="button" class="p-1.5 hover:bg-surface-container-high rounded transition-colors">
+                                        <span class="material-symbols-outlined text-[20px]">format_italic</span>
+                                    </button>
+                                    <button type="button" class="p-1.5 hover:bg-surface-container-high rounded transition-colors">
+                                        <span class="material-symbols-outlined text-[20px]">format_list_bulleted</span>
+                                    </button>
+                                    <button type="button" class="p-1.5 hover:bg-surface-container-high rounded transition-colors">
+                                        <span class="material-symbols-outlined text-[20px]">link</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <textarea asp-for="Description"
+                                          class="w-full bg-surface-container-high border-none rounded-xl px-6 py-6 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 placeholder:text-outline-variant transition-all font-body leading-relaxed"
+                                          placeholder="Detail the project scope, objectives, technical requirements, and deliverables..."
+                                          rows="8"></textarea>
+                                <span asp-validation-for="Description" class="field-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Date Range -->
+                        <div class="space-y-4">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-outline">Project Timeline</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label asp-for="StartDate" class="text-[10px] font-black uppercase tracking-widest text-outline/70">Start Date</label>
+                                    <div class="relative">
+                                        <input asp-for="StartDate"
+                                               type="date"
+                                               class="w-full bg-surface-container-high border-none rounded-xl px-5 py-4 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all text-sm font-semibold" />
+                                    </div>
+                                    <span asp-validation-for="StartDate" class="field-error"></span>
+                                </div>
+                                <div class="space-y-2">
+                                    <label asp-for="EndDate" class="text-[10px] font-black uppercase tracking-widest text-outline/70">End Date</label>
+                                    <div class="relative">
+                                        <input asp-for="EndDate"
+                                               type="date"
+                                               class="w-full bg-surface-container-high border-none rounded-xl px-5 py-4 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all text-sm font-semibold" />
+                                    </div>
+                                    <span asp-validation-for="EndDate" class="field-error"></span>
+                                </div>
+                            </div>
+                            <!-- Duration preview -->
+                            <div id="duration-preview" class="flex items-center gap-2 text-xs text-slate-400 bg-surface-container-low rounded-xl px-4 py-3 hidden">
+                                <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+                                <span id="duration-text" class="font-medium text-slate-600"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Contextual Sidebar -->
+                    <div class="col-span-12 lg:col-span-4 space-y-6">
+
+                        <!-- Action Buttons (pinned to top of sidebar) -->
+                        <div class="bg-surface-container-low rounded-2xl p-5 space-y-3">
+                            <h4 class="text-[10px] font-black uppercase tracking-widest text-outline mb-4">Actions</h4>
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-3 px-6 rounded-xl shadow-md hover:scale-[1.02] transition-all font-label text-sm flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">save</span>
+                                Save Project
+                            </button>
+                            <a asp-action="Index"
+                               class="w-full block text-center py-3 px-6 rounded-xl text-primary font-semibold hover:bg-primary-fixed/20 transition-all font-label text-sm border border-primary/10">
+                                Cancel
+                            </a>
+                        </div>
+
+                        <!-- Settings Card -->
+                        <div class="bg-surface-container-low rounded-2xl p-6 space-y-6">
+
+                            <!-- Status Preview -->
+                            <div class="space-y-3">
+                                <label class="text-[10px] font-black uppercase tracking-widest text-outline">Initial Status</label>
+                                <div class="flex items-center gap-3 p-3 bg-surface-container-lowest rounded-xl">
+                                    <div class="w-2 h-2 rounded-full bg-secondary-container border-2 border-primary"></div>
+                                    <span class="text-sm font-semibold text-on-surface">Active</span>
+                                    <span class="ml-auto text-[10px] text-outline bg-secondary-container px-2 py-0.5 rounded-full font-bold">Default</span>
+                                </div>
+                                <p class="text-[10px] text-outline leading-relaxed">Projects are created as Active. You can change the status from the project details page.</p>
+                            </div>
+
+                            <!-- Visibility Toggle -->
+                            <div class="space-y-3 pt-3 border-t border-surface-container-high">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-primary">Notifications</span>
+                                    <div class="w-8 h-4 bg-primary rounded-full relative cursor-pointer">
+                                        <div class="w-3 h-3 bg-on-primary rounded-full absolute right-0.5 top-0.5"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-primary">Visible to Team</span>
+                                    <div class="w-8 h-4 bg-outline-variant rounded-full relative cursor-pointer">
+                                        <div class="w-3 h-3 bg-white rounded-full absolute left-0.5 top-0.5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requirements Checklist -->
+                        <div class="bg-gradient-to-br from-primary-container/10 to-transparent p-6 rounded-2xl border border-primary/5 space-y-3">
+                            <h4 class="text-xs font-bold text-primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[16px]">checklist</span>
+                                Entry Checklist
+                            </h4>
+                            <div id="checklist" class="space-y-2">
+                                <div id="check-name" class="flex items-center gap-2 text-xs text-slate-500">
+                                    <span class="material-symbols-outlined text-[16px] text-outline-variant check-icon">radio_button_unchecked</span>
+                                    Project name entered
+                                </div>
+                                <div id="check-desc" class="flex items-center gap-2 text-xs text-slate-500">
+                                    <span class="material-symbols-outlined text-[16px] text-outline-variant check-icon">radio_button_unchecked</span>
+                                    Description added
+                                </div>
+                                <div id="check-dates" class="flex items-center gap-2 text-xs text-slate-500">
+                                    <span class="material-symbols-outlined text-[16px] text-outline-variant check-icon">radio_button_unchecked</span>
+                                    Valid date range set
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tip Card -->
+                        <div class="p-6 bg-surface-container-highest rounded-2xl relative overflow-hidden group">
+                            <div class="relative z-10">
+                                <h5 class="text-sm font-bold text-on-surface mb-2">Project Manager's Tip</h5>
+                                <p class="text-xs text-on-surface-variant font-body leading-relaxed">A clear project description with defined milestones reduces scope creep and keeps your team aligned from day one.</p>
+                            </div>
+                            <span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl opacity-5 text-primary group-hover:scale-110 transition-transform">architecture</span>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <!-- Scripts for live checklist & duration preview -->
+    <script>
+        const nameInput = document.querySelector('input[name="Name"]');
+        const descInput = document.querySelector('textarea[name="Description"]');
+        const startInput = document.querySelector('input[name="StartDate"]');
+        const endInput = document.querySelector('input[name="EndDate"]');
+
+        function updateCheck(id, isComplete) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const icon = el.querySelector('.check-icon');
+            if (isComplete) {
+                icon.textContent = 'check_circle';
+                icon.style.color = '#004354';
+                el.style.color = '#004354';
+            } else {
+                icon.textContent = 'radio_button_unchecked';
+                icon.style.color = '#bfc8cc';
+                el.style.color = '';
+            }
+        }
+
+        function updateDuration() {
+            const start = new Date(startInput.value);
+            const end = new Date(endInput.value);
+            const preview = document.getElementById('duration-preview');
+            const text = document.getElementById('duration-text');
+
+            if (startInput.value && endInput.value && end > start) {
+                const days = Math.round((end - start) / (1000 * 60 * 60 * 24));
+                const weeks = Math.floor(days / 7);
+                const months = Math.floor(days / 30);
+                let label = '';
+                if (months >= 2) label = `${months} months duration`;
+                else if (weeks >= 2) label = `${weeks} weeks duration`;
+                else label = `${days} days duration`;
+                text.textContent = label + ' — from ' + start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' to ' + end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                preview.classList.remove('hidden');
+                updateCheck('check-dates', true);
+            } else {
+                preview.classList.add('hidden');
+                updateCheck('check-dates', false);
+            }
+        }
+
+        nameInput?.addEventListener('input', () => updateCheck('check-name', nameInput.value.trim().length >= 3));
+        descInput?.addEventListener('input', () => updateCheck('check-desc', descInput.value.trim().length > 0));
+        startInput?.addEventListener('change', updateDuration);
+        endInput?.addEventListener('change', updateDuration);
+
+        // Initial state on load (in case of validation re-display)
+        window.addEventListener('DOMContentLoaded', () => {
+            if (nameInput?.value.trim().length >= 3) updateCheck('check-name', true);
+            if (descInput?.value.trim().length > 0) updateCheck('check-desc', true);
+            updateDuration();
+        });
+    </script>
+
+</body>
+</html>

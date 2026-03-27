@@ -17,19 +17,11 @@ namespace TeamFlow.Service.Services
         public Task<int> GetUnreadCountAsync(string userId)
             => _notifRepo.GetUnreadCountAsync(userId);
 
-        public async Task CreateNotificationAsync(
-            string userId, string message,
-            int? projectId = null, int? taskId = null)
+
+        public async Task CreateNotificationAsync(Notification notification)
         {
-            var notification = new Notification
-            {
-                UserId = userId,
-                Message = message,
-                //ProjectId = projectId,
-                TaskId = taskId,
-                IsRead = false,
-                CreatedAt = DateTime.UtcNow
-            };
+            notification.CreatedAt = DateTime.UtcNow;
+            notification.IsRead = false;
             await _notifRepo.AddAsync(notification);
             await _notifRepo.SaveChangesAsync();
         }
@@ -45,7 +37,6 @@ namespace TeamFlow.Service.Services
 
         public Task MarkAllAsReadAsync(string userId)
             => _notifRepo.MarkAllAsReadAsync(userId);
-
 
     }
 }

@@ -114,17 +114,17 @@
     
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="bg-surface font-body text-on-surface antialiased h-screen flex flex-col">
+<body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen">
     <!-- Sidebar Navigation (Shared Component) -->
     @await Html.PartialAsync("_Sidebar")
     
     <!-- Main Content Area -->
-    <div class="ml-64 flex flex-col flex-1 overflow-hidden">
+    <div class="ml-64 flex flex-col flex-1">
         <!-- Top App Bar (Shared Component) -->
         @await Html.PartialAsync("_TopBar")
         
         <!-- Page Content -->
-        <main class="pt-16 flex-1 overflow-y-auto">
+        <main class="pt-16 flex-1">
             @RenderBody()
         </main>
         

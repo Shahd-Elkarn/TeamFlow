@@ -27,12 +27,12 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         public async Task<IActionResult> Index()
         {
-            //var currentUser = await _userManager.GetUserAsync(User);
-            //if (currentUser == null) return RedirectToAction("Login", "Account");
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
 
-            //var projects = await _projectService.GetUserProjectsAsync(currentUser.Id);
-            //return View(projects);
-            return View();
+            var projects = await _projectService.GetUserProjectsAsync(currentUser.Id);
+            return View(projects);
+
         }
 
         // ─────────────────────────────────────────────
@@ -76,186 +76,189 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         // GET: /Project/Details/{id}
         // ─────────────────────────────────────────────
-        //public async Task<IActionResult> Details(int id)
-        //{
-        //    var currentUser = await _userManager.GetUserAsync(User);
-        //    if (currentUser == null) return RedirectToAction("Login", "Account");
+        public async Task<IActionResult> Details(int id)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
 
-        //    var project = await _projectService.GetProjectWithDetailsAsync(id);
-        //    if (project == null) return NotFound();
+            var project = await _projectService.GetProjectDetailsAsync(id);
+            if (project == null) return NotFound();
 
-        //    // Only members or creator can view
-        //    bool hasAccess = project.Members.Any(m => m.UserId == currentUser.Id)
-        //                     || project.CreatedById == currentUser.Id;
-        //    if (!hasAccess) return Forbid();
+            // Only members or creator can view
+            bool hasAccess = project.Members.Any(m => m.UserId == currentUser.Id)
+                             || project.CreatedById == currentUser.Id;
+            if (!hasAccess) return Forbid();
 
-        //    var availableUsers = _userManager.Users
-        //        .Where(u => u.Id != currentUser.Id
-        //                 && !project.Members.Any(m => m.UserId == u.Id))
-        //        .ToList();
+            var memberIds = project.Members
+                        .Select(m => m.UserId)
+                        .ToList();
 
-        //    var viewModel = new ProjectDetailsViewModel
-        //    {
-        //        Project = project,
-        //        CurrentUserId = currentUser.Id,
-        //        IsCreator = project.CreatedById == currentUser.Id,
-        //        AvailableUsers = availableUsers
-        //    };
+            var availableUsers = _userManager.Users
+                .Where(u => u.Id != currentUser.Id && !memberIds.Contains(u.Id))
+                .ToList();
 
-        //    return View(viewModel);
-        //}
+            var viewModel = new ProjectDetailsViewModel
+            {
+                Project = project,
+                CurrentUserId = currentUser.Id,
+                IsCreator = project.CreatedById == currentUser.Id,
+                AvailableUsers = availableUsers
+            };
+
+            return View(viewModel);
+        }
 
         // ─────────────────────────────────────────────
         // GET: /Project/Edit/{id}
         // ─────────────────────────────────────────────
-        //public async Task<IActionResult> Edit(int id)
-        //{
-        //    var currentUser = await _userManager.GetUserAsync(User);
-        //    if (currentUser == null) return RedirectToAction("Login", "Account");
+        public async Task<IActionResult> Edit(int id)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
 
-        //    var project = await _projectService.GetProjectByIdAsync(id);
-        //    if (project == null) return NotFound();
+            var project = await _projectService.GetProjectByIdAsync(id);
+            if (project == null) return NotFound();
 
-        //    if (project.CreatedById != currentUser.Id) return Forbid();
+            if (project.CreatedById != currentUser.Id) return Forbid();
 
-        //    var model = new EditProjectViewModel
-        //    {
-        //        Id = project.Id,
-        //        Name = project.Name,
-        //        Description = project.Description,
-        //        StartDate = project.StartDate,
-        //        EndDate = project.EndDate,
-        //        Status = project.Status
-        //    };
+            var model = new EditProjectViewModel
+            {
+                Id = project.Id,
+                Name = project.Name,
+                Description = project.Description,
+                StartDate = project.StartDate,
+                EndDate = project.EndDate,
+                Status = project.Status
+            };
 
-        //    return View(model);
-        //}
+            return View(model);
+        }
 
         // ─────────────────────────────────────────────
         // POST: /Project/Edit/{id}
         // ─────────────────────────────────────────────
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Edit(int id, EditProjectViewModel model)
-        //{
-        //    if (id != model.Id) return BadRequest();
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, EditProjectViewModel model)
+        {
+            if (id != model.Id) return BadRequest();
 
-        //    if (!ModelState.IsValid)
-        //        return View(model);
+            if (!ModelState.IsValid)
+                return View(model);
 
-        //    var currentUser = await _userManager.GetUserAsync(User);
-        //    if (currentUser == null) return RedirectToAction("Login", "Account");
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
 
-        //    var project = await _projectService.GetProjectByIdAsync(id);
-        //    if (project == null) return NotFound();
+            var project = await _projectService.GetProjectByIdAsync(id);
+            if (project == null) return NotFound();
 
-        //    if (project.CreatedById != currentUser.Id) return Forbid();
+            if (project.CreatedById != currentUser.Id) return Forbid();
 
-        //    project.Name = model.Name;
-        //    project.Description = model.Description;
-        //    project.StartDate = model.StartDate;
-        //    project.EndDate = model.EndDate;
-        //    project.Status = model.Status;
+            project.Name = model.Name;
+            project.Description = model.Description;
+            project.StartDate = model.StartDate;
+            project.EndDate = model.EndDate;
+            project.Status = model.Status;
 
-        //    await _projectService.UpdateProjectAsync(project);
+            await _projectService.UpdateProjectAsync(project);
 
-        //    TempData["Success"] = "Project updated successfully!";
-        //    return RedirectToAction(nameof(Details), new { id });
-        //}
+            TempData["Success"] = "Project updated successfully!";
+            return RedirectToAction(nameof(Details), new { id });
+        }
 
         // ─────────────────────────────────────────────
         // POST: /Project/Delete/{id}
         // ─────────────────────────────────────────────
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Delete(int id)
-        //{
-        //    var currentUser = await _userManager.GetUserAsync(User);
-        //    if (currentUser == null) return RedirectToAction("Login", "Account");
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
 
-        //    var project = await _projectService.GetProjectByIdAsync(id);
-        //    if (project == null) return NotFound();
+            var project = await _projectService.GetProjectByIdAsync(id);
+            if (project == null) return NotFound();
 
-        //    if (project.CreatedById != currentUser.Id) return Forbid();
+            if (project.CreatedById != currentUser.Id) return Forbid();
 
-        //    await _projectService.DeleteProjectAsync(id);
+            await _projectService.DeleteProjectAsync(id);
 
-        //    TempData["Success"] = "Project deleted successfully!";
-        //    return RedirectToAction(nameof(Index));
-        //}
+            TempData["Success"] = "Project deleted successfully!";
+            return RedirectToAction(nameof(Index));
+        }
 
         // ─────────────────────────────────────────────
         // POST: /Project/AddMember
         // ─────────────────────────────────────────────
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> AddMember(int projectId, string userId,
-        //    MemberRole role = MemberRole.Member)
-        //{
-        //    var currentUser = await _userManager.GetUserAsync(User);
-        //    if (currentUser == null) return RedirectToAction("Login", "Account");
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddMember(int projectId, string userId,
+            MemberRole role = MemberRole.Member)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
 
-        //    var project = await _projectService.GetProjectByIdAsync(projectId);
-        //    if (project == null) return NotFound();
+            var project = await _projectService.GetProjectByIdAsync(projectId);
+            if (project == null) return NotFound();
 
-        //    if (project.CreatedById != currentUser.Id) return Forbid();
+            if (project.CreatedById != currentUser.Id) return Forbid();
 
-        //    var userToAdd = await _userManager.FindByIdAsync(userId);
-        //    if (userToAdd == null)
-        //    {
-        //        TempData["Error"] = "User not found.";
-        //        return RedirectToAction(nameof(Details), new { id = projectId });
-        //    }
+            var userToAdd = await _userManager.FindByIdAsync(userId);
+            if (userToAdd == null)
+            {
+                TempData["Error"] = "User not found.";
+                return RedirectToAction(nameof(Details), new { id = projectId });
+            }
 
-        //    bool alreadyMember = await _projectService.IsUserMemberAsync(projectId, userId);
-        //    if (alreadyMember)
-        //    {
-        //        TempData["Error"] = "User is already a member of this project.";
-        //        return RedirectToAction(nameof(Details), new { id = projectId });
-        //    }
+            bool alreadyMember = await _projectService.IsUserMemberAsync(projectId, userId);
+            if (alreadyMember)
+            {
+                TempData["Error"] = "User is already a member of this project.";
+                return RedirectToAction(nameof(Details), new { id = projectId });
+            }
 
-        //    await _projectService.AddMemberAsync(projectId, userId, role);
+            await _projectService.AddMemberAsync(projectId, userId, role);
 
-        //    // Notify the added user (Link ready for SignalR in Phase 8)
-        //    await _notificationService.CreateAsync(new Notification
-        //    {
-        //        UserId = userId,
-        //        Message = $"You have been added to project: {project.Name}",
-        //        Link = Url.Action("Details", "Project", new { id = projectId }),
-        //        CreatedAt = DateTime.UtcNow,
-        //        IsRead = false
-        //    });
+            // Notify the added user (Link ready for SignalR in Phase 8)
+            await _notificationService.CreateNotificationAsync(new Notification
+            {
+                UserId = userId,
+                Message = $"You have been added to project: {project.Name}",
+                Link = Url.Action("Details", "Project", new { id = projectId }),
+                CreatedAt = DateTime.UtcNow,
+                IsRead = false
+            });
 
-        //    TempData["Success"] = $"{userToAdd.FullName} added successfully!";
-        //    return RedirectToAction(nameof(Details), new { id = projectId });
-        //}
+            TempData["Success"] = $"{userToAdd.FullName} added successfully!";
+            return RedirectToAction(nameof(Details), new { id = projectId });
+        }
 
         // ─────────────────────────────────────────────
         // POST: /Project/RemoveMember
         // ─────────────────────────────────────────────
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> RemoveMember(int projectId, string userId)
-        //{
-        //    var currentUser = await _userManager.GetUserAsync(User);
-        //    if (currentUser == null) return RedirectToAction("Login", "Account");
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RemoveMember(int projectId, string userId)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
 
-        //    var project = await _projectService.GetProjectByIdAsync(projectId);
-        //    if (project == null) return NotFound();
+            var project = await _projectService.GetProjectByIdAsync(projectId);
+            if (project == null) return NotFound();
 
-        //    if (project.CreatedById != currentUser.Id) return Forbid();
+            if (project.CreatedById != currentUser.Id) return Forbid();
 
-        //    if (userId == currentUser.Id)
-        //    {
-        //        TempData["Error"] = "You cannot remove yourself as the creator.";
-        //        return RedirectToAction(nameof(Details), new { id = projectId });
-        //    }
+            if (userId == currentUser.Id)
+            {
+                TempData["Error"] = "You cannot remove yourself as the creator.";
+                return RedirectToAction(nameof(Details), new { id = projectId });
+            }
 
-        //    await _projectService.RemoveMemberAsync(projectId, userId);
+            await _projectService.RemoveMemberAsync(projectId, userId);
 
-        //    TempData["Success"] = "Member removed successfully!";
-        //    return RedirectToAction(nameof(Details), new { id = projectId });
-        //}
+            TempData["Success"] = "Member removed successfully!";
+            return RedirectToAction(nameof(Details), new { id = projectId });
+        }
 
         public IActionResult Kanban()
         {

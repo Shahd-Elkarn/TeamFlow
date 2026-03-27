@@ -16,6 +16,7 @@ namespace TeamFlow.Core.Interfaces
         Task AddMemberAsync(int projectId, string userId, MemberRole role);
         Task RemoveMemberAsync(int projectId, string userId);
 
-
+        Task<bool> IsUserMemberAsync(int projectId, string userId);
+        Task<Project?> GetProjectByIdAsync(int projectId);
     }
 }
