@@ -230,19 +230,6 @@ C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Deb
 C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.pdb
 C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.genruntimeconfig.cache
 C:\Users\shahd\OneDrive\Documents\MVC\TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\ref\TeamFlow.MVC.dll
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.csproj.AssemblyReference.cache
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\rpswa.dswa.cache.json
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.AssemblyInfoInputs.cache
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.AssemblyInfo.cs
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.csproj.CoreCompileInputs.cache
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.MvcApplicationPartsAssemblyInfo.cache
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.RazorAssemblyInfo.cache
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.RazorAssemblyInfo.cs
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.sourcelink.json
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.dll
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\refint\TeamFlow.MVC.dll
-C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.pdb
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\appsettings.json
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\TeamFlow.MVC.staticwebassets.runtime.json
@@ -384,6 +371,16 @@ C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\ne
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\TeamFlow.Core.pdb
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\TeamFlow.Repository.pdb
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\TeamFlow.Service.pdb
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.csproj.AssemblyReference.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.AssemblyInfoInputs.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.AssemblyInfo.cs
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.csproj.CoreCompileInputs.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.RazorAssemblyInfo.cache
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.RazorAssemblyInfo.cs
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.sourcelink.json
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\rjimswa.dswa.cache.json
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
@@ -461,5 +458,8 @@ C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\ne
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\swae.build.ex.cache
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.7154A402.Up2Date
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.dll
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\refint\TeamFlow.MVC.dll
+C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.pdb
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.genruntimeconfig.cache
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\ref\TeamFlow.MVC.dll

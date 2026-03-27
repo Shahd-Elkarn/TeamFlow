@@ -1,61 +1,102 @@
-<!-- SideNavBar -->
-<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col h-full py-6 px-4 z-50 font-['Manrope'] antialiased">
-    <!-- Brand Logo -->
-    <div class="mb-10 px-4">
-        <div class="flex items-center gap-3 mb-2">
-            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
-                <span class="material-symbols-outlined text-sm">architecture</span>
-            </div>
-            <h1 class="text-xl font-bold text-[#004354] dark:text-[#b7eaff] tracking-tight">TeamFlow</h1>
+@* _Sidebar.cshtml — shown only when user IS logged in *@
+@using Microsoft.AspNetCore.Identity
+@using TeamFlow.Core.Models
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var initials = currentUser?.FullName?
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(w => w[0].ToString().ToUpper())
+        .Aggregate("", (a, b) => a + b) ?? "U";
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    string NavClass(string controller, string? action = null)
+    {
+        bool active = currentController?.Equals(controller, StringComparison.OrdinalIgnoreCase) == true
+                   && (action == null || currentAction?.Equals(action, StringComparison.OrdinalIgnoreCase) == true);
+        return active
+            ? "flex items-center gap-3 px-3 py-2.5 rounded transition-all text-primary font-bold border-r-2 border-primary bg-white/50"
+            : "flex items-center gap-3 px-3 py-2.5 rounded transition-all text-slate-500 hover:text-primary hover:bg-slate-200/50";
+    }
+}
+
+<aside class="bg-slate-50 h-screen w-64 fixed left-0 top-0 overflow-y-auto z-50 flex flex-col py-8 px-4 text-sm font-medium tracking-tight border-r border-slate-100">
+
+    <!-- Logo -->
+    <div class="mb-8 px-2 flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-xl"
+                  style="font-variation-settings:'FILL' 1;">architecture</span>
         </div>
-        <p class="text-xs text-secondary tracking-widest uppercase mt-1 ml-11">The Architectural Ledger</p>
+        <div>
+            <h1 class="text-xl font-bold text-primary tracking-tighter"
+                style="font-family:'Manrope',sans-serif">
+                TeamFlow
+            </h1>
+            <p class="text-[10px] uppercase tracking-widest text-slate-400">Architectural Ledger</p>
+        </div>
     </div>
-    
-    <!-- Navigation Menu -->
+
+    <!-- Nav Links -->
     <nav class="flex-1 space-y-1">
-        <!-- Projects -->
-        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#004354] dark:text-[#b7eaff] font-bold border-r-4 border-[#005C72] bg-white/50 dark:bg-slate-800 transition-colors duration-200" 
-           asp-area="" asp-controller="Projects" asp-action="Index">
-            <span class="material-symbols-outlined">folder_open</span>
-            <span class="text-sm">Projects</span>
+        <a asp-controller="Projects" asp-action="Index" class="@NavClass("Projects")">
+            <span class="material-symbols-outlined"
+                  style="@(currentController == "Projects" ? "font-variation-settings:'FILL' 1;" : "")">architecture</span>
+            Projects
         </a>
-        
-        <!-- Tasks -->
-        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
-           asp-area="" asp-controller="Tasks" asp-action="Index">
-            <span class="material-symbols-outlined">assignment</span>
-            <span class="text-sm">Tasks</span>
+        <a asp-controller="Tasks" asp-action="Index" class="@NavClass("Tasks")">
+            <span class="material-symbols-outlined"
+                  style="@(currentController == "Tasks" ? "font-variation-settings:'FILL' 1;" : "")">assignment</span>
+            Tasks
         </a>
-        
-        <!-- Team -->
-        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
-           asp-area="" asp-controller="Team" asp-action="Index">
+        <a href="#" class="@NavClass("Team")">
             <span class="material-symbols-outlined">group</span>
-            <span class="text-sm">Team</span>
+            Team
         </a>
-        
-        <!-- Analytics -->
-        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
-           asp-area="" asp-controller="Analytics" asp-action="Index">
-            <span class="material-symbols-outlined">bar_chart</span>
-            <span class="text-sm">Analytics</span>
+        <a href="#" class="@NavClass("Analytics")">
+            <span class="material-symbols-outlined">insert_chart</span>
+            Analytics
         </a>
-        
-        <!-- Settings -->
-        <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#005C72] dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors duration-200" 
-           asp-area="" asp-controller="Settings" asp-action="Index">
+        <a href="#" class="@NavClass("Settings")">
             <span class="material-symbols-outlined">settings</span>
-            <span class="text-sm">Settings</span>
+            Settings
         </a>
     </nav>
-    
+
     <!-- New Project Button -->
-    <div class="mt-auto px-4">
-        <a asp-action="Create" asp-controller="Projects">
-        <button class="w-full py-3 px-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-semibold shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+    <div class="px-2 mb-4">
+        <a asp-controller="Projects" asp-action="Create"
+           class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-3 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-primary/10 hover:shadow-primary/20 transition-all text-sm">
             <span class="material-symbols-outlined text-sm">add</span>
-             New Project
-        </button>
+            New Project
         </a>
     </div>
+
+    <!-- User Info + Logout -->
+    <div class="px-2 pt-4 border-t border-slate-200">
+        <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-100 mb-2">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                @initials
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-on-surface truncate">@currentUser?.FullName</p>
+                <p class="text-[10px] text-outline truncate">@currentUser?.Email</p>
+            </div>
+        </div>
+
+        <!-- Logout Button -->
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit"
+                    class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-error hover:bg-error-container transition-colors">
+                <span class="material-symbols-outlined text-base">logout</span>
+                Log Out
+            </button>
+        </form>
+    </div>
+
 </aside>

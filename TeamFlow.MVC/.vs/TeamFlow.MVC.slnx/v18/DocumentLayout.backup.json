@@ -3,16 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\views\\shared\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\shared\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\views\\shared\\_topbar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\shared\\_topbar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\controllers\\projectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\controllers\\projectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\views\\projects\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\projects\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\controllers\\projectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\controllers\\projectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\mvc teamflow\\teamflow.mvc\\teamflow.mvc\\viewmodels\\project\\projectdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -34,11 +46,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "Register.cshtml",
               "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Account\\Register.cshtml",
               "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Account\\Register.cshtml",
@@ -53,6 +65,45 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "_Sidebar.cshtml",
+              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Sidebar.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Shared\\_Sidebar.cshtml",
+              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Sidebar.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Shared\\_Sidebar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T02:19:03.685Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml*",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml*",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAAAJgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T02:14:32.11Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_TopBar.cshtml",
+              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_TopBar.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Shared\\_TopBar.cshtml",
+              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_TopBar.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Shared\\_TopBar.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T01:57:31.248Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "AccountController.cs",
               "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "TeamFlow.MVC\\Controllers\\AccountController.cs",
@@ -65,7 +116,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "ProjectDetailsViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\ViewModels\\Project\\ProjectDetailsViewModel.cs",
               "RelativeDocumentMoniker": "TeamFlow.MVC\\ViewModels\\Project\\ProjectDetailsViewModel.cs",
@@ -78,20 +129,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
               "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Details.cshtml*",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml*",
-              "ViewState": "AgIAANgAAAAAAAAAAAAAAOEAAAA+AAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
+              "ViewState": "AgIAANgAAAAAAAAAAAAAAN0AAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-03-27T01:28:36.42Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
               "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
@@ -104,13 +155,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "ProjectsController.cs",
               "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\ProjectsController.cs",
               "RelativeDocumentMoniker": "TeamFlow.MVC\\Controllers\\ProjectsController.cs",
               "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\ProjectsController.cs",
               "RelativeToolTip": "TeamFlow.MVC\\Controllers\\ProjectsController.cs",
-              "ViewState": "AgIAAAABAAAAAAAAAAAAAAUBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwAkAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-26T17:33:40.469Z",
               "EditorCaption": ""

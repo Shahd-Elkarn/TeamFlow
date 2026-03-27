@@ -1,0 +1,40 @@
+@* _GuestNavbar.cshtml — shown only when user is NOT logged in *@
+
+<header class="fixed top-0 left-0 right-0 z-50 h-16 bg-white/90 backdrop-blur-xl border-b border-slate-100 shadow-sm flex items-center justify-between px-8">
+
+    <!-- Left: Logo -->
+    <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-xl"
+                  style="font-variation-settings:'FILL' 1;">architecture</span>
+        </div>
+        <div>
+            <span class="text-xl font-bold text-primary tracking-tighter"
+                  style="font-family:'Manrope',sans-serif">TeamFlow</span>
+            <span class="hidden sm:inline text-[10px] text-slate-400 uppercase tracking-widest ml-2">Architectural Ledger</span>
+        </div>
+    </a>
+
+    <!-- Center: Nav Links -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-500">
+        <a href="#features" class="hover:text-primary transition-colors">Features</a>
+        <a href="#about"    class="hover:text-primary transition-colors">About</a>
+        <a href="#pricing"  class="hover:text-primary transition-colors">Pricing</a>
+    </nav>
+
+    <!-- Right: Login + Sign Up -->
+    <div class="flex items-center gap-3">
+        <a asp-controller="Account" asp-action="Login"
+           class="px-5 py-2 rounded-xl text-sm font-semibold text-primary hover:bg-primary-fixed/20 transition-colors">
+            Log In
+        </a>
+        <a asp-controller="Account" asp-action="Register"
+           class="px-5 py-2 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white text-sm font-bold shadow-sm hover:opacity-90 transition-all">
+            Sign Up
+        </a>
+    </div>
+
+</header>
+
+@* Push page content below the fixed navbar *@
+<div class="h-16"></div>
