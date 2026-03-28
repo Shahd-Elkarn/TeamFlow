@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj": {}
+    "D:\\TeamFlow2\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj": {
+    "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj",
+        "projectUniqueName": "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj",
         "projectName": "TeamFlow.Core",
-        "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj",
-        "packagesPath": "C:\\Users\\Eng.Fatma\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\obj\\",
+        "projectPath": "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj",
+        "packagesPath": "C:\\Users\\HD\\.nuget\\packages\\",
+        "outputPath": "D:\\TeamFlow2\\TeamFlow.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Eng.Fatma\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\HD\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -44,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net10.0": {
@@ -55,6 +56,16 @@
               "version": "[10.0.4, )"
             },
             "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.4, )"
             }
@@ -75,7 +86,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -353,20 +364,20 @@
         }
       }
     },
-    "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj": {
+    "D:\\TeamFlow2\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj",
+        "projectUniqueName": "D:\\TeamFlow2\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj",
         "projectName": "TeamFlow.MVC",
-        "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj",
-        "packagesPath": "C:\\Users\\Eng.Fatma\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.MVC\\TeamFlow.MVC\\obj\\",
+        "projectPath": "D:\\TeamFlow2\\TeamFlow.MVC\\TeamFlow.MVC\\TeamFlow.MVC.csproj",
+        "packagesPath": "C:\\Users\\HD\\.nuget\\packages\\",
+        "outputPath": "D:\\TeamFlow2\\TeamFlow.MVC\\TeamFlow.MVC\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Eng.Fatma\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\HD\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -375,20 +386,21 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj": {
-                "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj"
+              "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj": {
+                "projectPath": "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj"
               },
-              "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Repository\\TeamFlow.Repository.csproj": {
-                "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Repository\\TeamFlow.Repository.csproj"
+              "D:\\TeamFlow2\\TeamFlow.Repository\\TeamFlow.Repository.csproj": {
+                "projectPath": "D:\\TeamFlow2\\TeamFlow.Repository\\TeamFlow.Repository.csproj"
               },
-              "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Service\\TeamFlow.Service.csproj": {
-                "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Service\\TeamFlow.Service.csproj"
+              "D:\\TeamFlow2\\TeamFlow.Service\\TeamFlow.Service.csproj": {
+                "projectPath": "D:\\TeamFlow2\\TeamFlow.Service\\TeamFlow.Service.csproj"
               }
             }
           }
@@ -403,7 +415,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net10.0": {
@@ -426,6 +438,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.4, )"
+            },
+            "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
+              "target": "Package",
+              "version": "[10.0.2, )"
             }
           },
           "imports": [
@@ -447,7 +463,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -865,20 +881,20 @@
         }
       }
     },
-    "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Repository\\TeamFlow.Repository.csproj": {
+    "D:\\TeamFlow2\\TeamFlow.Repository\\TeamFlow.Repository.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Repository\\TeamFlow.Repository.csproj",
+        "projectUniqueName": "D:\\TeamFlow2\\TeamFlow.Repository\\TeamFlow.Repository.csproj",
         "projectName": "TeamFlow.Repository",
-        "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Repository\\TeamFlow.Repository.csproj",
-        "packagesPath": "C:\\Users\\Eng.Fatma\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Repository\\obj\\",
+        "projectPath": "D:\\TeamFlow2\\TeamFlow.Repository\\TeamFlow.Repository.csproj",
+        "packagesPath": "C:\\Users\\HD\\.nuget\\packages\\",
+        "outputPath": "D:\\TeamFlow2\\TeamFlow.Repository\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Eng.Fatma\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\HD\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -887,14 +903,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj": {
-                "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj"
+              "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj": {
+                "projectPath": "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj"
               }
             }
           }
@@ -909,7 +926,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net10.0": {
@@ -924,6 +941,12 @@
               "version": "[10.0.4, )"
             },
             "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.4, )"
             }
@@ -944,7 +967,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1222,20 +1245,20 @@
         }
       }
     },
-    "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Service\\TeamFlow.Service.csproj": {
+    "D:\\TeamFlow2\\TeamFlow.Service\\TeamFlow.Service.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Service\\TeamFlow.Service.csproj",
+        "projectUniqueName": "D:\\TeamFlow2\\TeamFlow.Service\\TeamFlow.Service.csproj",
         "projectName": "TeamFlow.Service",
-        "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Service\\TeamFlow.Service.csproj",
-        "packagesPath": "C:\\Users\\Eng.Fatma\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Service\\obj\\",
+        "projectPath": "D:\\TeamFlow2\\TeamFlow.Service\\TeamFlow.Service.csproj",
+        "packagesPath": "C:\\Users\\HD\\.nuget\\packages\\",
+        "outputPath": "D:\\TeamFlow2\\TeamFlow.Service\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Eng.Fatma\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\HD\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -1244,14 +1267,15 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj": {
-                "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\MVC TeamFlow\\TeamFlow.Core\\TeamFlow.Core.csproj"
+              "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj": {
+                "projectPath": "D:\\TeamFlow2\\TeamFlow.Core\\TeamFlow.Core.csproj"
               }
             }
           }
@@ -1266,11 +1290,23 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.4, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -1287,7 +1323,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

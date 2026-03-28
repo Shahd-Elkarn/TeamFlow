@@ -5,7 +5,7 @@ using System.Text;
 // Enums/TaskStatus.cs
 namespace TeamFlow.Core.Enums
 {
-    public enum TaskStatus
+    public enum ProjectTaskStatus
     {
         ToDo,
         InProgress,

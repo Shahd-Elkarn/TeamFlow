@@ -30,3 +30,21 @@ C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Repository\obj\Debug\net10.0\
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Repository\obj\Debug\net10.0\refint\TeamFlow.Repository.dll
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.pdb
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Repository\obj\Debug\net10.0\ref\TeamFlow.Repository.dll
+D:\TeamFlow2\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.deps.json
+D:\TeamFlow2\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.dll
+D:\TeamFlow2\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.pdb
+D:\TeamFlow2\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Core.dll
+D:\TeamFlow2\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Core.pdb
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.csproj.AssemblyReference.cache
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.GeneratedMSBuildEditorConfig.editorconfig
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.AssemblyInfoInputs.cache
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.AssemblyInfo.cs
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.csproj.CoreCompileInputs.cache
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.sourcelink.json
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.786F725E.Up2Date
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.dll
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\refint\TeamFlow.Repository.dll
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.pdb
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\ref\TeamFlow.Repository.dll
+D:\TeamFlow2\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.runtimeconfig.json
+D:\TeamFlow2\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.genruntimeconfig.cache

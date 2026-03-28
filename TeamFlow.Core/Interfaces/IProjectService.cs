@@ -18,5 +18,6 @@ namespace TeamFlow.Core.Interfaces
 
         Task<bool> IsUserMemberAsync(int projectId, string userId);
         Task<Project?> GetProjectByIdAsync(int projectId);
+        Task<IEnumerable<ProjectMember>> GetProjectMembersAsync(int projectId);
     }
 }

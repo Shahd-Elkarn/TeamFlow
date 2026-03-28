@@ -85,3 +85,56 @@ textarea {
 .animate-pulse {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* ── Kanban columns ── */
+.kanban-column {
+    min-height: 520px;
+}
+
+.task-list {
+    min-height: 460px;
+}
+
+/* Column header colours */
+.kanban-header-todo {
+    background: rgba(108,117,125,.08);
+}
+
+.kanban-header-inprogress {
+    background: rgba( 13,110,253,.08);
+}
+
+.kanban-header-inreview {
+    background: rgba(255,193, 7,.10);
+}
+
+.kanban-header-done {
+    background: rgba( 25,135, 84,.08);
+}
+
+/* Task cards */
+.task-card {
+    cursor: grab;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+    .task-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,.10) !important;
+    }
+
+.task-ghost {
+    opacity: .4;
+    background: #e9ecef;
+    border-radius: .5rem;
+}
+
+.task-chosen {
+    cursor: grabbing;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15) !important;
+}
+
+/* Overdue highlight */
+.overdue-card {
+    border-left: 3px solid #dc3545 !important;
+}

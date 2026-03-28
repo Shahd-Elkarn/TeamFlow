@@ -26,7 +26,7 @@ namespace TeamFlow.Service.Services
         public async Task CreateTaskAsync(ProjectTask task)
         {
             task.CreatedAt = DateTime.UtcNow;
-            task.Status = Core.Enums.TaskStatus.ToDo;
+            task.Status = Core.Enums.ProjectTaskStatus.ToDo;
             await _taskRepo.AddAsync(task);
             await _taskRepo.SaveChangesAsync();
         }
@@ -45,7 +45,7 @@ namespace TeamFlow.Service.Services
             await _taskRepo.SaveChangesAsync();
         }
 
-        public async Task UpdateTaskStatusAsync(int taskId, Core.Enums.TaskStatus status)
+        public async Task UpdateTaskStatusAsync(int taskId, Core.Enums.ProjectTaskStatus status)
         {
             var task = await _taskRepo.GetByIdAsync(taskId);
             if (task is null) return;

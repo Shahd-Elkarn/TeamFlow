@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TeamFlow.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+707818657e68ae7c621e8bcf2a4725382b2e4295")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+164658d9b5da90b9681833fb967002f8cf3737fd")]
 [assembly: System.Reflection.AssemblyProductAttribute("TeamFlow.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TeamFlow.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

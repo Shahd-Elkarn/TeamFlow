@@ -1,6 +1,6 @@
 using TeamFlow.Core.Enums;
 using TeamFlow.Core.Models;
-using TaskStatus = TeamFlow.Core.Enums.TaskStatus;
+using TaskStatus = TeamFlow.Core.Enums.ProjectTaskStatus;
 
 namespace TeamFlow.MVC.ViewModels.Project
 {

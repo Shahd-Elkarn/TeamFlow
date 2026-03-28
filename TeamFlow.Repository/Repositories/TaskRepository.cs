@@ -27,7 +27,7 @@ namespace TeamFlow.Repository.Repositories
         public async Task<IEnumerable<ProjectTask>> GetOverdueTasksAsync()
             => await _context.ProjectTasks
                 .Where(t => t.DueDate < DateTime.UtcNow
-                         && t.Status != Core.Enums.TaskStatus.Done)
+                         && t.Status != Core.Enums.ProjectTaskStatus.Done)
                 .ToListAsync();
 
 

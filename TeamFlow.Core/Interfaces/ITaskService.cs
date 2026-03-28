@@ -12,7 +12,7 @@ namespace TeamFlow.Core.Interfaces
         Task CreateTaskAsync(ProjectTask task);
         Task UpdateTaskAsync(ProjectTask task);
         Task DeleteTaskAsync(int taskId);
-        Task UpdateTaskStatusAsync(int taskId, Enums.TaskStatus status);
+        Task UpdateTaskStatusAsync(int taskId, Enums.ProjectTaskStatus status);
         Task AssignTaskAsync(int taskId, string userId);
 
 

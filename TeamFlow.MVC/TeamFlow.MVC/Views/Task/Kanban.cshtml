@@ -1,0 +1,327 @@
+﻿@model TeamFlow.MVC.ViewModels.Task.KanbanViewModel
+@using TaskStatus = TeamFlow.Core.Enums.ProjectTaskStatus
+
+@{
+    ViewData["Title"] = "Kanban — " + Model.ProjectName;
+}
+
+<style>
+    :root {
+        --todo-color: #64748b;
+        --todo-bg: #f1f5f9;
+        --todo-accent: #cbd5e1;
+        --progress-color: #3b82f6;
+        --progress-bg: #eff6ff;
+        --progress-accent: #bfdbfe;
+        --review-color: #f59e0b;
+        --review-bg: #fffbeb;
+        --review-accent: #fde68a;
+        --done-color: #10b981;
+        --done-bg: #ecfdf5;
+        --done-accent: #a7f3d0;
+        --radius: 14px;
+        --card-radius: 10px;
+    }
+
+    .kb-page { background: #f8fafc; min-height: 100vh; }
+
+    /* ── Header ── */
+    .kb-header {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .kb-header .breadcrumb { margin: 0; font-size: .8rem; }
+    .kb-header .breadcrumb-item a { color: #6366f1; text-decoration: none; }
+    .kb-header h4 { font-size: 1.4rem; font-weight: 800; color: #1e293b; margin: 4px 0 0; letter-spacing: -.3px; }
+    .kb-new-btn {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 22px;
+        font-weight: 700;
+        font-size: .875rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform .15s, box-shadow .15s;
+        box-shadow: 0 4px 14px rgba(99,102,241,.35);
+    }
+    .kb-new-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(99,102,241,.45); color: #fff; }
+
+    /* ── Board ── */
+    .kb-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
+
+    /* ── Column ── */
+    .kb-col { border-radius: var(--radius); overflow: hidden; }
+    .kb-col-header {
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: .85rem;
+        border-bottom: 2px solid transparent;
+    }
+    .kb-col-header .col-label { display: flex; align-items: center; gap: 8px; }
+    .kb-col-header .col-icon {
+        width: 28px; height: 28px;
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: .8rem;
+    }
+    .kb-col-count {
+        font-size: .75rem;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 20px;
+    }
+    .kb-col-body {
+        background: #f8fafc;
+        min-height: 460px;
+        padding: 10px;
+    }
+    
+
+    /* Column themes */
+    .col-todo .kb-col-header  { background: var(--todo-bg); color: var(--todo-color); border-bottom-color: var(--todo-accent); }
+    .col-todo .col-icon       { background: var(--todo-accent); color: var(--todo-color); }
+    .col-todo .kb-col-count   { background: var(--todo-accent); color: var(--todo-color); }
+
+    .col-progress .kb-col-header { background: var(--progress-bg); color: var(--progress-color); border-bottom-color: var(--progress-accent); }
+    .col-progress .col-icon      { background: var(--progress-accent); color: var(--progress-color); }
+    .col-progress .kb-col-count  { background: var(--progress-accent); color: var(--progress-color); }
+
+    .col-review .kb-col-header { background: var(--review-bg); color: var(--review-color); border-bottom-color: var(--review-accent); }
+    .col-review .col-icon      { background: var(--review-accent); color: var(--review-color); }
+    .col-review .kb-col-count  { background: var(--review-accent); color: var(--review-color); }
+
+    .col-done .kb-col-header { background: var(--done-bg); color: var(--done-color); border-bottom-color: var(--done-accent); }
+    .col-done .col-icon      { background: var(--done-accent); color: var(--done-color); }
+    .col-done .kb-col-count  { background: var(--done-accent); color: var(--done-color); }
+
+    /* ── Task Card ── */
+    .task-card {
+        background: #fff;
+        border-radius: var(--card-radius);
+        padding: 14px;
+        margin-bottom: 8px;
+        cursor: grab;
+        border: 1.5px solid #f1f5f9;
+        transition: transform .15s ease, box-shadow .15s ease, border-color .15s;
+        position: relative;
+    }
+    .task-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,.09);
+        border-color: #e2e8f0;
+    }
+    .task-card.overdue-card { border-left: 3px solid #ef4444 !important; }
+    .task-card .priority-badge {
+        font-size: .68rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+    }
+    .priority-critical { background: #fee2e2; color: #dc2626; }
+    .priority-high     { background: #fef3c7; color: #d97706; }
+    .priority-medium   { background: #dbeafe; color: #2563eb; }
+    .priority-low      { background: #f0fdf4; color: #16a34a; }
+
+    .task-title { font-size: .875rem; font-weight: 600; color: #1e293b; margin: 8px 0 6px; line-height: 1.4; }
+    .task-desc  { font-size: .775rem; color: #94a3b8; margin-bottom: 8px; line-height: 1.4; }
+
+    .task-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .task-assignee { display: flex; align-items: center; gap: 6px; }
+    .task-assignee img { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #e2e8f0; object-fit: cover; }
+    .task-assignee span { font-size: .75rem; color: #64748b; font-weight: 500; }
+    .task-due { font-size: .72rem; color: #94a3b8; display: flex; align-items: center; gap: 4px; }
+    .task-due.overdue { color: #ef4444; font-weight: 600; }
+
+    .task-actions .dropdown-toggle { border: none; background: none; color: #94a3b8; padding: 2px 4px; }
+    .task-actions .dropdown-toggle:hover { color: #475569; }
+    .task-actions .dropdown-menu { font-size: .82rem; border: 1px solid #e2e8f0; box-shadow: 0 8px 20px rgba(0,0,0,.08); border-radius: 10px; }
+
+    /* Ghost while dragging */
+    .task-ghost  { opacity: .3; background: #e2e8f0; border-radius: var(--card-radius); }
+    .task-chosen { cursor: grabbing; box-shadow: 0 12px 28px rgba(0,0,0,.15) !important; }
+
+    /* Empty state */
+    .col-empty {
+        text-align: center;
+        padding: 40px 16px;
+        color: #cbd5e1;
+    }
+    .col-empty i { font-size: 2rem; display: block; margin-bottom: 8px; }
+    .col-empty p { font-size: .8rem; margin: 0; }
+
+    /* Responsive */
+    @@media (max-width: 1100px) { .kb-board { grid-template-columns: repeat(2,1fr); } }
+    @@media (max-width: 640px)  { .kb-board { grid-template-columns: 1fr; } }
+</style>
+
+<div class="kb-page">
+
+    @* Anti-forgery token for AJAX *@
+    @Html.AntiForgeryToken()
+
+    @* ── Header ── *@
+    <div class="kb-header">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a asp-controller="Projects" asp-action="Index">Projects</a>
+                    </li>
+                    <li class="breadcrumb-item active text-slate-500">@Model.ProjectName</li>
+                </ol>
+            </nav>
+            <h4><i class="bi bi-kanban-fill me-2" style="color:#6366f1"></i>@Model.ProjectName</h4>
+        </div>
+
+        <a asp-action="Create" asp-route-projectId="@Model.ProjectId" class="kb-new-btn">
+            <i class="bi bi-plus-lg"></i> New Task
+        </a>
+    </div>
+
+    @* ── Board ── *@
+    <div class="kb-board" id="kanban-board" data-project-id="@Model.ProjectId">
+
+        @* ── TO DO ── *@
+        <div class="kb-col col-todo">
+            <div class="kb-col-header">
+                <div class="col-label">
+                    <span class="col-icon"><i class="bi bi-circle"></i></span>
+                    To Do
+                </div>
+                <span class="kb-col-count" id="count-todo">@Model.TodoTasks.Count</span>
+            </div>
+            <div class="kb-col-body task-list" id="col-todo" data-status="ToDo">
+                @if (!Model.TodoTasks.Any())
+                {
+                    <div class="col-empty">
+                        <i class="bi bi-inbox"></i>
+                        <p>No tasks yet</p>
+                    </div>
+                }
+                @foreach (var task in Model.TodoTasks)
+                {
+                    @await Html.PartialAsync("_TaskCard", task)
+                }
+            </div>
+        </div>
+
+        @* ── IN PROGRESS ── *@
+        <div class="kb-col col-progress">
+            <div class="kb-col-header">
+                <div class="col-label">
+                    <span class="col-icon"><i class="bi bi-arrow-repeat"></i></span>
+                    In Progress
+                </div>
+                <span class="kb-col-count" id="count-inprogress">@Model.InProgressTasks.Count</span>
+            </div>
+            <div class="kb-col-body task-list" id="col-inprogress" data-status="InProgress">
+                @if (!Model.InProgressTasks.Any())
+                {
+                    <div class="col-empty">
+                        <i class="bi bi-inbox"></i>
+                        <p>No tasks yet</p>
+                    </div>
+                }
+                @foreach (var task in Model.InProgressTasks)
+                {
+                    @await Html.PartialAsync("_TaskCard", task)
+                }
+            </div>
+        </div>
+
+        @* ── IN REVIEW ── *@
+        <div class="kb-col col-review">
+            <div class="kb-col-header">
+                <div class="col-label">
+                    <span class="col-icon"><i class="bi bi-eye"></i></span>
+                    In Review
+                </div>
+                <span class="kb-col-count" id="count-inreview">@Model.InReviewTasks.Count</span>
+            </div>
+            <div class="kb-col-body task-list" id="col-inreview" data-status="InReview">
+                @if (!Model.InReviewTasks.Any())
+                {
+                    <div class="col-empty">
+                        <i class="bi bi-inbox"></i>
+                        <p>No tasks yet</p>
+                    </div>
+                }
+                @foreach (var task in Model.InReviewTasks)
+                {
+                    @await Html.PartialAsync("_TaskCard", task)
+                }
+            </div>
+        </div>
+
+        @* ── DONE ── *@
+        <div class="kb-col col-done">
+            <div class="kb-col-header">
+                <div class="col-label">
+                    <span class="col-icon"><i class="bi bi-check-lg"></i></span>
+                    Done
+                </div>
+                <span class="kb-col-count" id="count-done">@Model.DoneTasks.Count</span>
+            </div>
+            <div class="kb-col-body task-list" id="col-done" data-status="Done">
+                @if (!Model.DoneTasks.Any())
+                {
+                    <div class="col-empty">
+                        <i class="bi bi-inbox"></i>
+                        <p>No tasks yet</p>
+                    </div>
+                }
+                @foreach (var task in Model.DoneTasks)
+                {
+                    @await Html.PartialAsync("_TaskCard", task)
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    <script src="~/js/kanban.js"></script>
+    <script>
+        $(document).ready(function () {
+            // نستخدم $(document).on عشان لو الكروت اتغيرت بالـ AJAX يفضل الكود شغال
+            $(document).on('click', '.btn-delete-task', function (e) {
+                e.preventDefault();
+                
+                // تحديد الفورم القريبة من الزر الذي تم الضغط عليه
+                var form = $(this).closest('form');
+
+                Swal.fire({
+                    title: 'Are you Sure?',
+                    text: "You will not be able to recover this task after deletion!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes، Delete!',
+                    cancelButtonText: 'Cancle'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
+}

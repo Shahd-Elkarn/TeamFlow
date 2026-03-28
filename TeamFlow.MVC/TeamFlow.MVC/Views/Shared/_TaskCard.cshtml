@@ -1,0 +1,93 @@
+﻿@model TeamFlow.Core.Models.ProjectTask
+@using TeamFlow.Core.Enums
+@using TaskStatus = TeamFlow.Core.Enums.ProjectTaskStatus
+
+@{
+    var isOverdue = Model.DueDate.HasValue
+                    && Model.DueDate.Value.Date < DateTime.Today
+                    && Model.Status != TaskStatus.Done;
+
+    var (priorityClass, priorityLabel) = Model.Priority switch
+    {
+        TaskPriority.Critical => ("priority-critical", "Critical"),
+        TaskPriority.High => ("priority-high", "High"),
+        TaskPriority.Medium => ("priority-medium", "Medium"),
+        _ => ("priority-low", "Low")
+    };
+}
+
+<div class="task-card @(isOverdue ? "overdue-card" : "")"
+     data-task-id="@Model.Id"
+     id="task-@Model.Id">
+
+    @* Top row: priority + menu *@
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <span class="priority-badge @priorityClass">@priorityLabel</span>
+
+        <div class="task-actions dropdown">
+            <button class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                    style="background:none;border:none;color:#94a3b8;padding:0 4px;font-size:1rem;line-height:1;">
+                <i class="bi bi-three-dots-vertical"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item" asp-controller="Task" asp-action="Edit" asp-route-id="@Model.Id">
+                        <i class="bi bi-pencil me-2 text-primary"></i>Edit
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider my-1"></li>
+                <li>
+                    <form asp-controller="Task" asp-action="Delete" method="post" class="delete-task-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="projectId" value="@Model.ProjectId" />
+    
+                        <button type="button" class="dropdown-item text-danger btn-delete-task">
+                            <i class="bi bi-trash me-2"></i>Delete
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    @* Title *@
+    <p class="task-title">@Model.Title</p>
+
+    @* Description (truncated) *@
+    @if (!string.IsNullOrEmpty(Model.Description))
+    {
+        <p class="task-desc">
+            @(Model.Description.Length > 70 ? Model.Description[..70] + "…" : Model.Description)
+        </p>
+    }
+
+    @* Footer: assignee + due date *@
+    <div class="task-footer">
+        @if (Model.AssignedTo is not null)
+        {
+            <div class="task-assignee">
+                <img src="@(string.IsNullOrEmpty(Model.AssignedTo.AvatarUrl) ? "/images/default-avatar.svg" : Model.AssignedTo.AvatarUrl)"
+                     alt="@Model.AssignedTo.FullName" />
+                <span>@Model.AssignedTo.FullName</span>
+            </div>
+        }
+        else
+        {
+            <span class="task-due" style="color:#cbd5e1;font-size:.72rem;">Unassigned</span>
+        }
+
+        @if (Model.DueDate.HasValue)
+        {
+            <span class="task-due @(isOverdue ? "overdue" : "")">
+                <i class="bi bi-calendar3"></i>
+                @Model.DueDate.Value.ToString("dd MMM")
+                @if (isOverdue)
+                {
+                    <i class="bi bi-exclamation-circle-fill ms-1"></i>
+                }
+            </span>
+        }
+    </div>
+
+</div>

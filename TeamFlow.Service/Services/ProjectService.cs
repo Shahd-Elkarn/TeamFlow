@@ -74,6 +74,12 @@ namespace TeamFlow.Service.Services
             await _projectRepo.SaveChangesAsync();
         }
 
-      
+        public async Task<IEnumerable<ProjectMember>> GetProjectMembersAsync(int projectId)
+        {
+            var project = await _projectRepo.GetProjectWithMembersAsync(projectId);
+            if (project == null) return Enumerable.Empty<ProjectMember>();
+
+            return project.Members;
+        }
     }
 }

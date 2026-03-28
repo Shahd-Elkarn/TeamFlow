@@ -26,3 +26,21 @@ C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Service\obj\Debug\net10.0\Tea
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Service\obj\Debug\net10.0\refint\TeamFlow.Service.dll
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.pdb
 C:\Users\Eng.Fatma\Documents\MVC TeamFlow\TeamFlow.Service\obj\Debug\net10.0\ref\TeamFlow.Service.dll
+D:\TeamFlow2\TeamFlow.Service\bin\Debug\net10.0\TeamFlow.Service.deps.json
+D:\TeamFlow2\TeamFlow.Service\bin\Debug\net10.0\TeamFlow.Service.dll
+D:\TeamFlow2\TeamFlow.Service\bin\Debug\net10.0\TeamFlow.Service.pdb
+D:\TeamFlow2\TeamFlow.Service\bin\Debug\net10.0\TeamFlow.Core.dll
+D:\TeamFlow2\TeamFlow.Service\bin\Debug\net10.0\TeamFlow.Core.pdb
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.csproj.AssemblyReference.cache
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.GeneratedMSBuildEditorConfig.editorconfig
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.AssemblyInfoInputs.cache
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.AssemblyInfo.cs
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.csproj.CoreCompileInputs.cache
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.sourcelink.json
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.ED0F9481.Up2Date
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.dll
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\refint\TeamFlow.Service.dll
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.pdb
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\ref\TeamFlow.Service.dll
+D:\TeamFlow2\TeamFlow.Service\bin\Debug\net10.0\TeamFlow.Service.runtimeconfig.json
+D:\TeamFlow2\TeamFlow.Service\obj\Debug\net10.0\TeamFlow.Service.genruntimeconfig.cache

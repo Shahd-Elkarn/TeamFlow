@@ -1,0 +1,210 @@
+﻿@model TeamFlow.MVC.ViewModels.Task.CreateTaskViewModel
+@using TeamFlow.Core.Enums
+
+@{
+    ViewData["Title"] = "New Task";
+    var members = ViewBag.Members as List<TeamFlow.Core.Models.ApplicationUser> ?? new();
+}
+
+<style>
+    .create-page {
+        max-width: 680px;
+        margin: 0 auto;
+    }
+    .create-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 16px rgba(0,0,0,.07);
+        overflow: hidden;
+    }
+    .create-card-header {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        padding: 24px 28px;
+        color: #fff;
+    }
+    .create-card-header h5 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -.2px;
+    }
+    .create-card-header p {
+        font-size: .82rem;
+        opacity: .8;
+        margin: 4px 0 0;
+    }
+    .create-card-body { padding: 28px; }
+
+    .tf-label {
+        font-size: .8rem;
+        font-weight: 700;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin-bottom: 6px;
+        display: block;
+    }
+    .tf-input, .tf-select, .tf-textarea {
+        width: 100%;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: .875rem;
+        color: #1e293b;
+        background: #f8fafc;
+        transition: border-color .15s, box-shadow .15s;
+        outline: none;
+    }
+    .tf-input:focus, .tf-select:focus, .tf-textarea:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+        background: #fff;
+    }
+    .tf-textarea { resize: vertical; min-height: 90px; }
+    .tf-error { font-size: .75rem; color: #ef4444; margin-top: 4px; }
+
+    .priority-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .priority-opt { display: none; }
+    .priority-opt + label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 10px 6px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: .72rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all .15s;
+        background: #f8fafc;
+        text-align: center;
+    }
+    .priority-opt:checked + label { border-width: 2px; background: #fff; }
+    .priority-opt[value="Low"]:checked     + label { border-color: #16a34a; color: #16a34a; background: #f0fdf4; }
+    .priority-opt[value="Medium"]:checked  + label { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+    .priority-opt[value="High"]:checked    + label { border-color: #d97706; color: #d97706; background: #fffbeb; }
+    .priority-opt[value="Critical"]:checked + label { border-color: #dc2626; color: #dc2626; background: #fef2f2; }
+    .priority-opt + label .p-icon { font-size: 1.1rem; }
+
+    .form-divider { height: 1px; background: #f1f5f9; margin: 20px 0; }
+
+    .btn-create {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 28px;
+        font-weight: 700;
+        font-size: .875rem;
+        cursor: pointer;
+        transition: transform .15s, box-shadow .15s;
+        box-shadow: 0 4px 14px rgba(99,102,241,.3);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .btn-create:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(99,102,241,.4); }
+    .btn-cancel {
+        background: #f1f5f9;
+        color: #64748b;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-weight: 600;
+        font-size: .875rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background .15s;
+    }
+    .btn-cancel:hover { background: #e2e8f0; color: #475569; }
+</style>
+
+<div class="create-page">
+    <div class="create-card">
+
+        <div class="create-card-header">
+            <h5><i class="bi bi-plus-circle-fill me-2"></i>New Task</h5>
+            <p>Add a new task to the board</p>
+        </div>
+
+        <div class="create-card-body">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ProjectId" />
+
+                @* Title *@
+                <div class="mb-4">
+                    <label class="tf-label">Task Title <span style="color:#ef4444">*</span></label>
+                    <input asp-for="Title" class="tf-input" placeholder="What needs to be done?" />
+                    <span asp-validation-for="Title" class="tf-error"></span>
+                </div>
+
+                @* Description *@
+                <div class="mb-4">
+                    <label class="tf-label">Description <span style="color:#94a3b8;text-transform:none;font-weight:500">(optional)</span></label>
+                    <textarea asp-for="Description" class="tf-textarea" placeholder="Add more details..."></textarea>
+                </div>
+
+                <div class="form-divider"></div>
+
+                @* Priority — visual radio buttons *@
+                <div class="mb-4">
+                    <label class="tf-label">Priority</label>
+                    <div class="priority-grid">
+                        @foreach (var p in new[] { ("Low","bi-arrow-down-circle","Low"), ("Medium","bi-dash-circle","Medium"), ("High","bi-arrow-up-circle","High"), ("Critical","bi-exclamation-octagon","Critical") })
+                        {
+                            <div>
+                                <input type="radio" name="Priority" id="p-@p.Item1" value="@p.Item1"
+                                       class="priority-opt"
+                                       @(Model.Priority.ToString() == p.Item1 ? "checked" : "") />
+                                <label for="p-@p.Item1">
+                                    <i class="bi @p.Item2 p-icon"></i>
+                                    @p.Item3
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                @* Assign To *@
+                <div class="mb-4">
+                    <label class="tf-label">Assign To <span style="color:#94a3b8;text-transform:none;font-weight:500">(optional)</span></label>
+                    <select asp-for="AssignedToId" class="tf-select">
+                        <option value="">— Unassigned —</option>
+                        @foreach (var member in members)
+                        {
+                            <option value="@member.Id">@member.FullName</option>
+                        }
+                    </select>
+                </div>
+
+                @* Due Date *@
+                <div class="mb-4">
+                    <label class="tf-label">Due Date <span style="color:#ef4444">*</span></label>
+                    <input asp-for="DueDate" type="date" class="tf-input" />
+                    <span asp-validation-for="DueDate" class="tf-error"></span>
+                </div>
+
+                <div class="form-divider"></div>
+
+                @* Buttons *@
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" class="btn-create">
+                        <i class="bi bi-check-lg"></i> Create Task
+                    </button>
+                    <a asp-action="Kanban" asp-route-projectId="@Model.ProjectId" class="btn-cancel">
+                        <i class="bi bi-x-lg"></i> Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
