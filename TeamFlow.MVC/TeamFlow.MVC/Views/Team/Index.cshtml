@@ -1,351 +1,368 @@
+@model TeamFlow.MVC.ViewModels.Team.TeamViewModel
+@using Microsoft.AspNetCore.Identity
+@using TeamFlow.Core.Models
+@inject UserManager<ApplicationUser> UserManager
 @{
-    ViewData["Title"] = "Team Members & Roles";
+    ViewData["Title"] = "Team & Roles";
+    var currentUser = await UserManager.GetUserAsync(User);
+    var isAdmin = currentUser != null && await UserManager.IsInRoleAsync(currentUser, "Admin");
+    var availableRoles = new[] { "Admin", "Project Manager", "Developer", "Viewer", "Member" };
 }
 
-<div class="max-w-[1400px] mx-auto p-8">
-    
+<div class="max-w-7xl mx-auto px-8 pt-8 pb-12 space-y-8">
+
+    <!-- TempData Alerts -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="flex items-center gap-3 bg-green-50 border border-green-200 text-green-700 px-5 py-3 rounded-2xl text-sm font-medium">
+            <span class="material-symbols-outlined text-green-500" style="font-variation-settings:'FILL' 1;">check_circle</span>
+            @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="flex items-center gap-3 bg-error-container border border-error/20 text-on-error-container px-5 py-3 rounded-2xl text-sm font-medium">
+            <span class="material-symbols-outlined text-error" style="font-variation-settings:'FILL' 1;">error</span>
+            @TempData["Error"]
+        </div>
+    }
+
     <!-- Header Section -->
-    <section class="mb-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
-                <p class="text-primary font-bold tracking-widest uppercase text-xs mb-2">Team Management</p>
-                <h2 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight">Team Members & Roles</h2>
-                <p class="text-secondary mt-2 text-lg">Manage team members, roles, and permissions</p>
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+            <nav class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                <span>Workspace</span>
+                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span class="text-primary font-medium">Team & Roles</span>
+            </nav>
+            <h1 class="text-3xl font-extrabold text-primary tracking-tight">Team &amp; Roles</h1>
+            <p class="text-secondary mt-1 max-w-lg text-sm">
+                Manage workspace permissions and coordinate your architectural dream team in a centralized ledger.
+            </p>
+        </div>
+        <!-- Member Avatar Stack -->
+        <div class="flex items-center gap-3">
+            <div class="flex -space-x-3">
+                @foreach (var member in Model.Members.Take(4))
+                {
+                    @if (!string.IsNullOrEmpty(member.AvatarUrl))
+                    {
+                        <img class="w-10 h-10 rounded-full border-2 border-surface object-cover"
+                             src="@member.AvatarUrl" alt="@member.FullName" title="@member.FullName" />
+                    }
+                    else
+                    {
+                        var initials = string.Concat(member.FullName.Split(' ').Take(2).Select(w => w[0].ToString().ToUpper()));
+                        <div class="w-10 h-10 rounded-full border-2 border-surface bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white text-xs font-bold"
+                             title="@member.FullName">
+                            @initials
+                        </div>
+                    }
+                }
+                @if (Model.TotalMembers > 4)
+                {
+                    <div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-xs font-bold text-secondary">
+                        +@(Model.TotalMembers - 4)
+                    </div>
+                }
             </div>
-            <button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 shadow-xl shadow-primary/20 hover:scale-[0.98] transition-all">
-                <span class="material-symbols-outlined">person_add</span>
-                Add Member
-            </button>
+            <div class="text-sm text-outline">
+                <span class="font-bold text-on-surface">@Model.TotalMembers</span> members
+            </div>
         </div>
     </section>
-    
-    <!-- Team Statistics -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <!-- Total Members Stat -->
-        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-3 bg-primary-fixed text-on-primary-fixed-variant rounded-xl">
-                    <span class="material-symbols-outlined">group</span>
+
+    <!-- Invite + Permissions Bento Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Invite Member Card -->
+        <div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-2xl shadow-sm ring-1 ring-outline-variant/10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-primary/10 rounded-lg text-primary">
+                    <span class="material-symbols-outlined">person_add</span>
                 </div>
+                <h2 class="text-xl font-bold">Invite Member</h2>
             </div>
-            <p class="text-secondary font-label text-xs uppercase tracking-wider">Total Members</p>
-            <h3 class="text-3xl font-headline font-bold mt-1">18</h3>
-        </div>
-        
-        <!-- Active Projects Stat -->
-        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-3 bg-secondary-container text-on-secondary-container rounded-xl">
-                    <span class="material-symbols-outlined">folder_open</span>
+
+            <form asp-controller="Team" asp-action="InviteMember" method="post"
+                  class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                @Html.AntiForgeryToken()
+
+                <!-- Email -->
+                <div class="md:col-span-6 space-y-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-secondary px-1">
+                        Email Address
+                    </label>
+                    <input name="Email" type="email"
+                           class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary/30 transition-all text-sm"
+                           placeholder="colleague@company.com" />
                 </div>
-            </div>
-            <p class="text-secondary font-label text-xs uppercase tracking-wider">Active Collaborations</p>
-            <h3 class="text-3xl font-headline font-bold mt-1">12</h3>
-        </div>
-        
-        <!-- Pending Invites Stat -->
-        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-3 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl">
-                    <span class="material-symbols-outlined">mail</span>
-                </div>
-            </div>
-            <p class="text-secondary font-label text-xs uppercase tracking-wider">Pending Invites</p>
-            <h3 class="text-3xl font-headline font-bold mt-1">3</h3>
-        </div>
-    </section>
-    
-    <!-- Team Members List -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-        <!-- Left: Filters and Search -->
-        <div class="lg:col-span-1">
-            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
-                <h3 class="font-headline font-bold text-on-surface mb-6">Filters</h3>
-                
-                <!-- Search -->
-                <div class="mb-6">
-                    <label class="text-sm font-semibold text-on-surface mb-2 block">Search Members</label>
+
+                <!-- Role -->
+                <div class="md:col-span-4 space-y-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-secondary px-1">
+                        Assigned Role
+                    </label>
                     <div class="relative">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary text-sm">search</span>
-                        <input type="text" 
-                               placeholder="Name or email" 
-                               class="w-full pl-10 pr-4 py-2 border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" />
+                        <select name="Role"
+                                class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary/30 transition-all text-sm appearance-none cursor-pointer">
+                            @foreach (var role in availableRoles)
+                            {
+                                <option value="@role">@role</option>
+                            }
+                        </select>
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-base">expand_more</span>
                     </div>
                 </div>
-                
-                <!-- Role Filter -->
-                <div class="mb-6">
-                    <label class="text-sm font-semibold text-on-surface mb-2 block">Role</label>
-                    <div class="space-y-2">
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
-                            <span class="text-sm text-on-surface">Admin</span>
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
-                            <span class="text-sm text-on-surface">Project Manager</span>
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
-                            <span class="text-sm text-on-surface">Team Member</span>
-                        </label>
-                    </div>
+
+                <!-- Send Button -->
+                <div class="md:col-span-2 flex items-end">
+                    <button type="submit"
+                            class="w-full h-[46px] bg-primary text-on-primary rounded-xl font-bold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-base">send</span>
+                        Send
+                    </button>
                 </div>
-                
-                <!-- Status Filter -->
-                <div>
-                    <label class="text-sm font-semibold text-on-surface mb-2 block">Status</label>
-                    <div class="space-y-2">
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary" />
-                            <span class="text-sm text-on-surface">Active</span>
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" class="w-4 h-4 rounded border-outline-variant text-primary" />
-                            <span class="text-sm text-on-surface">Inactive</span>
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" class="w-4 h-4 rounded border-outline-variant text-primary" />
-                            <span class="text-sm text-on-surface">Pending</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
+            </form>
         </div>
-        
-        <!-- Right: Team Members Grid -->
-        <div class="lg:col-span-2">
-            <div class="space-y-4">
-                
-                <!-- Team Member Card 1 -->
-                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-md transition-all group">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white font-bold text-lg">
-                                SD
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-on-surface text-base">Sarah Chen</h4>
-                                <p class="text-xs text-secondary">sarah.chen@company.com</p>
-                                <div class="flex items-center gap-2 mt-2">
-                                    <span class="inline-block px-2 py-1 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded">Admin</span>
-                                    <span class="inline-flex items-center gap-1 text-[10px] text-on-secondary-container bg-secondary-container px-2 py-1 rounded">
-                                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-                                        Active
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
-                            <span class="material-symbols-outlined text-sm">more_vert</span>
-                        </button>
+
+        <!-- Permissions Quick View -->
+        <div class="bg-surface-container-low p-8 rounded-2xl">
+            <h3 class="text-sm font-bold uppercase tracking-widest text-secondary mb-6">Permissions Overview</h3>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary text-xl mt-0.5"
+                          style="font-variation-settings:'FILL' 1;">verified_user</span>
+                    <div>
+                        <span class="block font-bold text-sm">Admin</span>
+                        <span class="text-xs text-secondary leading-relaxed">Full control over billing, members, and project architecture.</span>
                     </div>
-                    <div class="mt-4 pt-4 border-t border-outline-variant/20">
-                        <p class="text-xs text-secondary mb-2">Projects: 4 active</p>
-                        <div class="flex -space-x-2">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%236366f1'/%3E%3C/svg%3E" 
-                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectAlpha" />
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%238b5cf6'/%3E%3C/svg%3E" 
-                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectBeta" />
-                        </div>
+                </li>
+                <li class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-secondary text-xl mt-0.5">edit</span>
+                    <div>
+                        <span class="block font-bold text-sm">Project Manager</span>
+                        <span class="text-xs text-secondary leading-relaxed">Can create tasks, invite guests, and manage timelines.</span>
                     </div>
-                </div>
-                
-                <!-- Team Member Card 2 -->
-                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-md transition-all group">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary-container to-secondary-fixed flex items-center justify-center text-white font-bold text-lg">
-                                DM
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-on-surface text-base">David Miller</h4>
-                                <p class="text-xs text-secondary">david.miller@company.com</p>
-                                <div class="flex items-center gap-2 mt-2">
-                                    <span class="inline-block px-2 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded">Project Manager</span>
-                                    <span class="inline-flex items-center gap-1 text-[10px] text-on-secondary-container bg-secondary-container px-2 py-1 rounded">
-                                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-                                        Active
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
-                            <span class="material-symbols-outlined text-sm">more_vert</span>
-                        </button>
+                </li>
+                <li class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-secondary text-xl mt-0.5">code</span>
+                    <div>
+                        <span class="block font-bold text-sm">Developer</span>
+                        <span class="text-xs text-secondary leading-relaxed">Can manage and update tasks assigned to them.</span>
                     </div>
-                    <div class="mt-4 pt-4 border-t border-outline-variant/20">
-                        <p class="text-xs text-secondary mb-2">Projects: 3 active</p>
-                        <div class="flex -space-x-2">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%2306b6d4'/%3E%3C/svg%3E" 
-                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectAlpha" />
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%2310b981'/%3E%3C/svg%3E" 
-                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectGamma" />
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23f59e0b'/%3E%3C/svg%3E" 
-                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectDelta" />
-                        </div>
+                </li>
+                <li class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-secondary text-xl mt-0.5">visibility</span>
+                    <div>
+                        <span class="block font-bold text-sm">Viewer</span>
+                        <span class="text-xs text-secondary leading-relaxed">Read-only access to specific projects and shared ledgers.</span>
                     </div>
-                </div>
-                
-                <!-- Team Member Card 3 -->
-                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:shadow-md transition-all group">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-tertiary-fixed to-tertiary flex items-center justify-center text-white font-bold text-lg">
-                                JL
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-on-surface text-base">Jessica Lee</h4>
-                                <p class="text-xs text-secondary">jessica.lee@company.com</p>
-                                <div class="flex items-center gap-2 mt-2">
-                                    <span class="inline-block px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded">Team Member</span>
-                                    <span class="inline-flex items-center gap-1 text-[10px] text-on-secondary-container bg-secondary-container px-2 py-1 rounded">
-                                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-                                        Active
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
-                            <span class="material-symbols-outlined text-sm">more_vert</span>
-                        </button>
-                    </div>
-                    <div class="mt-4 pt-4 border-t border-outline-variant/20">
-                        <p class="text-xs text-secondary mb-2">Projects: 2 active</p>
-                        <div class="flex -space-x-2">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%236366f1'/%3E%3C/svg%3E" 
-                                 alt="Project" class="w-5 h-5 rounded-full border-2 border-white" title="ProjectBeta" />
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Pending Invite Card -->
-                <div class="bg-surface-container-lowest p-6 rounded-2xl border-2 border-dashed border-outline-variant/20 hover:shadow-md transition-all group">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline">
-                                <span class="material-symbols-outlined">mail</span>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-on-surface text-base">alex.johnson@company.com</h4>
-                                <p class="text-xs text-secondary">Invitation pending</p>
-                                <div class="flex items-center gap-2 mt-2">
-                                    <span class="inline-block px-2 py-1 bg-surface-container text-outline text-[10px] font-bold rounded">Pending</span>
-                                    <span class="inline-flex items-center gap-1 text-[10px] text-outline bg-surface-container px-2 py-1 rounded">
-                                        <span class="w-1.5 h-1.5 bg-yellow-500 rounded-full"></span>
-                                        Awaiting Response
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="p-2 text-secondary opacity-0 group-hover:opacity-100 hover:bg-surface-container rounded-lg transition-all">
-                            <span class="material-symbols-outlined text-sm">more_vert</span>
-                        </button>
-                    </div>
-                    <div class="mt-4 flex gap-2">
-                        <button class="flex-1 py-2 px-4 bg-primary text-white rounded-lg font-semibold text-sm hover:bg-primary-container transition-colors">
-                            Resend
-                        </button>
-                        <button class="flex-1 py-2 px-4 border border-outline-variant text-secondary rounded-lg font-semibold text-sm hover:bg-surface-container transition-colors">
-                            Cancel
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Role Definitions Section -->
-    <section>
-        <h3 class="font-headline text-2xl font-bold text-on-surface mb-6">Role Permissions</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <!-- Admin Role -->
-            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
-                        <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
-                    </div>
-                    <h4 class="font-headline font-bold text-on-surface">Admin</h4>
-                </div>
-                <p class="text-xs text-secondary mb-4">Full system access and control</p>
-                <ul class="space-y-2 text-xs text-on-surface">
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        Manage all projects
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        Manage team members
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        View analytics
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        Manage settings
-                    </li>
-                </ul>
-            </div>
-            
-            <!-- Project Manager Role -->
-            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
-                        <span class="material-symbols-outlined text-lg">manage_accounts</span>
-                    </div>
-                    <h4 class="font-headline font-bold text-on-surface">Project Manager</h4>
-                </div>
-                <p class="text-xs text-secondary mb-4">Manage projects and team</p>
-                <ul class="space-y-2 text-xs text-on-surface">
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        Create and edit projects
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        Manage project members
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        View project analytics
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-outline">close</span>
-                        Manage system settings
-                    </li>
-                </ul>
-            </div>
-            
-            <!-- Team Member Role -->
-            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
-                        <span class="material-symbols-outlined text-lg">person</span>
-                    </div>
-                    <h4 class="font-headline font-bold text-on-surface">Team Member</h4>
-                </div>
-                <p class="text-xs text-secondary mb-4">Basic access and collaboration</p>
-                <ul class="space-y-2 text-xs text-on-surface">
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        View assigned projects
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-primary">check</span>
-                        Create and manage tasks
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-outline">close</span>
-                        View project analytics
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-outline">close</span>
-                        Manage settings
-                    </li>
-                </ul>
-            </div>
+                </li>
+            </ul>
         </div>
     </section>
+
+    <!-- Members Table -->
+    <section class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden ring-1 ring-outline-variant/10">
+
+        <!-- Table Header -->
+        <div class="px-8 py-5 flex items-center justify-between bg-white border-b border-surface-container-high">
+            <h2 class="text-lg font-bold">Workspace Members</h2>
+            <div class="flex items-center gap-2">
+                <span class="text-xs text-outline">@Model.TotalMembers total</span>
+                <button class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-secondary bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+                    <span class="material-symbols-outlined text-sm">filter_list</span>
+                    Filter
+                </button>
+                <button class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-secondary bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    Export
+                </button>
+            </div>
+        </div>
+
+        @if (!Model.Members.Any())
+        {
+            <div class="flex flex-col items-center justify-center py-20 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-outline-variant text-3xl">group_off</span>
+                </div>
+                <p class="text-sm font-semibold text-on-surface mb-1">No members yet</p>
+                <p class="text-xs text-outline">Invite your team using the form above.</p>
+            </div>
+        }
+        else
+        {
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low text-secondary">
+                            <th class="px-8 py-4 text-[10px] font-extrabold uppercase tracking-widest">Name</th>
+                            <th class="px-8 py-4 text-[10px] font-extrabold uppercase tracking-widest">Email</th>
+                            <th class="px-8 py-4 text-[10px] font-extrabold uppercase tracking-widest text-center">Projects</th>
+                            <th class="px-8 py-4 text-[10px] font-extrabold uppercase tracking-widest">Current Role</th>
+                            <th class="px-8 py-4 text-[10px] font-extrabold uppercase tracking-widest">Last Active</th>
+                            <th class="px-8 py-4 text-[10px] font-extrabold uppercase tracking-widest">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/10">
+                        @foreach (var member in Model.Members)
+                        {
+                            var initials = string.Concat(
+                            member.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                            .Take(2).Select(w => w[0].ToString().ToUpper()));
+
+                            var lastActiveText = member.LastActive.HasValue
+                            ? (DateTime.UtcNow - member.LastActive.Value) switch
+                            {
+                                var d when d.TotalMinutes < 5 => "Just now",
+                                var d when d.TotalMinutes < 60 => $"{(int)d.TotalMinutes} mins ago",
+                                var d when d.TotalHours < 24 => $"{(int)d.TotalHours} hours ago",
+                                var d when d.TotalDays < 2 => "Yesterday",
+                                var d when d.TotalDays < 7 => $"{(int)d.TotalDays} days ago",
+                                _ => member.LastActive.Value.ToString("MMM dd, yyyy")
+                            }
+                            : "Never";
+
+                            <tr class="hover:bg-surface-container-low/50 transition-colors group">
+
+                                <!-- Name -->
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-3">
+                                        @if (!string.IsNullOrEmpty(member.AvatarUrl))
+                                        {
+                                            <img class="w-9 h-9 rounded-full object-cover border-2 border-primary-fixed"
+                                                 src="@member.AvatarUrl" alt="@member.FullName" />
+                                        }
+                                        else
+                                        {
+                                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                                                @initials
+                                            </div>
+                                        }
+                                        <span class="font-semibold text-sm">@member.FullName</span>
+                                    </div>
+                                </td>
+
+                                <!-- Email -->
+                                <td class="px-8 py-5 text-sm text-secondary">@member.Email</td>
+
+                                <!-- Projects Count -->
+                                <td class="px-8 py-5 text-center">
+                                    <span class="text-sm font-medium bg-secondary-container px-2 py-1 rounded-lg text-on-secondary-container">
+                                        @member.ProjectCount
+                                    </span>
+                                </td>
+
+                                <!-- Role (inline change form for admins) -->
+                                <td class="px-8 py-5">
+                                    @if (isAdmin)
+                                    {
+                                        <form asp-controller="Team" asp-action="ChangeRole" method="post" class="inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="UserId" value="@member.UserId" />
+                                            <select name="NewRole"
+                                                    onchange="this.form.submit()"
+                                                    class="bg-transparent border-none text-xs font-bold text-primary focus:ring-0 cursor-pointer p-0 appearance-none">
+                                                @foreach (var role in availableRoles)
+                                                {
+                                                    @if (role == member.SystemRole)
+                                                    {
+                                                        <option value="@role" selected>@role</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@role">@role</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-xs font-bold text-primary">@member.SystemRole</span>
+                                    }
+                                </td>
+
+                                <!-- Last Active -->
+                                <td class="px-8 py-5 text-sm text-secondary">@lastActiveText</td>
+
+                                <!-- Actions -->
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        @if (isAdmin)
+                                        {
+                                            <!-- Remove Member -->
+                                            <form asp-controller="Team" asp-action="RemoveMember" method="post"
+                                                  class="inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="userId" value="@member.UserId" />
+                                                <button type="submit"
+                                                        title="Remove @member.FullName"
+                                                        onclick="return confirm('Remove @member.FullName from the workspace? This cannot be undone.')"
+                                                        class="p-2 text-outline hover:text-error hover:bg-error-container rounded-lg transition-colors">
+                                                    <span class="material-symbols-outlined text-xl">person_remove</span>
+                                                </button>
+                                            </form>
+                                        }
+                                        <!-- View Profile placeholder -->
+                                        <button class="p-2 text-outline hover:text-primary hover:bg-primary-fixed/20 rounded-lg transition-colors"
+                                                title="View Profile">
+                                            <span class="material-symbols-outlined text-xl">open_in_new</span>
+                                        </button>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="px-8 py-4 bg-surface-container-low flex items-center justify-between border-t border-outline-variant/10">
+                <span class="text-xs text-secondary">
+                    Showing @((Model.CurrentPage - 1) * Model.PageSize + 1)–@(Math.Min(Model.CurrentPage * Model.PageSize, Model.TotalMembers)) of @Model.TotalMembers members
+                </span>
+                <div class="flex items-center gap-1">
+                    @if (Model.CurrentPage > 1)
+                    {
+                        <a asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)"
+                           class="p-1 rounded hover:bg-white text-secondary transition-colors">
+                            <span class="material-symbols-outlined text-lg">chevron_left</span>
+                        </a>
+                    }
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        @if (i == Model.CurrentPage)
+                        {
+                            <span class="w-7 h-7 rounded-lg bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center">
+                                @i
+                            </span>
+                        }
+                        else if (i <= 3 || i == Model.TotalPages || Math.Abs(i - Model.CurrentPage) <= 1)
+                        {
+                            <a asp-action="Index" asp-route-page="@i"
+                               class="w-7 h-7 rounded-lg hover:bg-white text-secondary text-[11px] font-bold flex items-center justify-center transition-colors">
+                                @i
+                            </a>
+                        }
+                        else if (Math.Abs(i - Model.CurrentPage) == 2)
+                        {
+                            <span class="text-outline text-xs px-1">…</span>
+                        }
+                    }
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <a asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)"
+                           class="p-1 rounded hover:bg-white text-secondary transition-colors">
+                            <span class="material-symbols-outlined text-lg">chevron_right</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+
 </div>

@@ -1,134 +1,524 @@
+@model TeamFlow.MVC.ViewModels.Analytic.AnalyticsViewModel;
+@using TeamFlow.Core.Enums
+@using TaskStatus = TeamFlow.Core.Enums.ProjectTaskStatus;
+@using TeamFlow.Core.Models
 @{
-    ViewData["Title"] = "Analytics";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="max-w-[1400px] mx-auto p-8">
-    
-    <!-- Header Section -->
-    <section class="mb-12">
+<div class="max-w-[1400px] mx-auto px-8 py-8 min-h-screen">
+
+    <!-- ── Page Header ───────────────────────────── -->
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-            <p class="text-primary font-bold tracking-widest uppercase text-xs mb-2">Insights & Reports</p>
-            <h2 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight">Analytics Dashboard</h2>
-            <p class="text-secondary mt-2 text-lg">Track project progress and team performance</p>
+            <nav class="flex items-center gap-2 text-[10px] font-bold text-outline uppercase tracking-widest mb-2">
+                <span>Workspace</span>
+                <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                <span class="text-primary">Dashboard</span>
+            </nav>
+            <h2 class="font-headline text-3xl font-extrabold text-on-surface tracking-tight">
+                Performance Ledger
+            </h2>
+            <p class="text-secondary mt-1 text-sm">
+                Welcome back, <span class="font-semibold text-on-surface">@Model.CurrentUserName</span> —
+                here's your real-time project health overview.
+            </p>
         </div>
+
+        <div class="flex items-center gap-3">
+            <a asp-controller="Project" asp-action="Create"
+               class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-xl
+                      text-sm font-bold shadow-sm hover:bg-primary-container transition-colors">
+                <span class="material-symbols-outlined text-base">add</span>
+                New Project
+            </a>
+            <a asp-controller="Task" asp-action="Create"
+               class="flex items-center gap-2 bg-white border border-outline-variant/20 text-primary
+                      px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm hover:bg-surface-container
+                      transition-colors">
+                <span class="material-symbols-outlined text-base">add_task</span>
+                New Task
+            </a>
+        </div>
+    </div>
+
+    <!-- ── Metric Cards ───────────────────────────── -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        @{
+            var metrics = new[]
+            {
+                new {
+                Icon   = "architecture",
+                Label  = "Total Projects",
+                Value  = Model.TotalProjects.ToString(),
+                Badge  = "+active",
+                BadgeCss = "bg-green-50 text-green-700"
+                },
+                new {
+                Icon   = "task_alt",
+                Label  = "Active Tasks",
+                Value  = Model.ActiveTasks.ToString(),
+                Badge  = "In progress",
+                BadgeCss = "bg-surface-container text-outline"
+                },
+                new {
+                Icon   = "speed",
+                Label  = "Completed / Month",
+                Value  = Model.CompletedThisMonth.ToString(),
+                Badge  = "This month",
+                BadgeCss = "bg-primary-fixed/30 text-primary"
+                },
+                new {
+                Icon   = "verified",
+                Label  = "On-Time Rate",
+                Value  = Model.OnTimeRate + "%",
+                Badge  = Model.OnTimeRate >= 90 ? "On track" : "Needs attention",
+                BadgeCss = Model.OnTimeRate >= 90 ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"
+                },
+                };
+        }
+        @foreach (var m in metrics)
+        {
+            <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">@m.Icon</span>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-1 rounded-full @m.BadgeCss">
+                        @m.Badge
+                    </span>
+                </div>
+                <p class="text-xs font-medium text-secondary uppercase tracking-wider">@m.Label</p>
+                <h3 class="font-headline text-2xl font-extrabold text-on-surface mt-1">@m.Value</h3>
+            </div>
+        }
     </section>
-    
-    <!-- Key Metrics Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-        <!-- Project Completion -->
-        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-3 bg-primary-fixed text-on-primary-fixed-variant rounded-xl">
-                    <span class="material-symbols-outlined">trending_up</span>
+
+    <!-- ── Bento Main Grid ────────────────────────── -->
+    <section class="grid grid-cols-12 gap-6 mb-6">
+
+        <!-- Task Status Distribution (left) -->
+        <div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-2xl
+                    border border-outline-variant/10 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-headline text-lg font-bold text-on-surface">Task Status</h3>
+                <span class="text-[10px] font-bold text-outline uppercase tracking-widest">
+                    @Model.TotalTasks total
+                </span>
+            </div>
+
+            <!-- Donut-style visual (CSS only) -->
+            <div class="relative w-48 h-48 mx-auto mb-8 flex items-center justify-center">
+                @{
+                    var total = Model.TotalTasks == 0 ? 1 : Model.TotalTasks;
+                    var donePct = (int)((double)Model.TasksDone / total * 100);
+                    var progPct = (int)((double)Model.TasksInProgress / total * 100);
+                    var reviewPct = (int)((double)Model.TasksInReview / total * 100);
+                    var todoPct = 100 - donePct - progPct - reviewPct;
+                }
+                <svg viewBox="0 0 36 36" class="w-48 h-48 -rotate-90">
+                    <circle cx="18" cy="18" r="15.9" fill="none"
+                            stroke="#e7e8e9" stroke-width="3.5" />
+                    @if (donePct > 0)
+                    {
+                        <circle cx="18" cy="18" r="15.9" fill="none"
+                                stroke="#004354" stroke-width="3.5"
+                                stroke-dasharray="@donePct 100"
+                                stroke-dashoffset="0" stroke-linecap="round" />
+                    }
+                    @if (progPct > 0)
+                    {
+                        <circle cx="18" cy="18" r="15.9" fill="none"
+                                stroke="#8dd0e9" stroke-width="3.5"
+                                stroke-dasharray="@progPct 100"
+                                stroke-dashoffset="-@donePct" stroke-linecap="round" />
+                    }
+                    @if (reviewPct > 0)
+                    {
+                        <circle cx="18" cy="18" r="15.9" fill="none"
+                                stroke="#ffdcc0" stroke-width="3.5"
+                                stroke-dasharray="@reviewPct 100"
+                                stroke-dashoffset="-@(donePct + progPct)" stroke-linecap="round" />
+                    }
+                </svg>
+                <div class="absolute text-center">
+                    <p class="font-headline text-2xl font-extrabold text-on-surface">@Model.TotalTasks</p>
+                    <p class="text-[10px] font-bold text-outline uppercase tracking-widest">Tasks</p>
                 </div>
             </div>
-            <p class="text-secondary font-label text-xs uppercase tracking-wider">Overall Completion</p>
-            <h3 class="text-3xl font-headline font-bold mt-1">68.4%</h3>
-            <p class="text-xs text-secondary mt-2">↑ 12% from last month</p>
-        </div>
-        
-        <!-- Team Productivity -->
-        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-3 bg-secondary-container text-on-secondary-container rounded-xl">
-                    <span class="material-symbols-outlined">group</span>
-                </div>
-            </div>
-            <p class="text-secondary font-label text-xs uppercase tracking-wider">Team Productivity</p>
-            <h3 class="text-3xl font-headline font-bold mt-1">92%</h3>
-            <p class="text-xs text-secondary mt-2">18 active members</p>
-        </div>
-        
-        <!-- On-Time Delivery -->
-        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-3 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl">
-                    <span class="material-symbols-outlined">schedule</span>
-                </div>
-            </div>
-            <p class="text-secondary font-label text-xs uppercase tracking-wider">On-Time Delivery</p>
-            <h3 class="text-3xl font-headline font-bold mt-1">94%</h3>
-            <p class="text-xs text-secondary mt-2">Tasks completed on schedule</p>
-        </div>
-        
-        <!-- Active Projects -->
-        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
-            <div class="flex justify-between items-start mb-4">
-                <div class="p-3 bg-primary-container text-on-primary-container rounded-xl">
-                    <span class="material-symbols-outlined">folder_open</span>
-                </div>
-            </div>
-            <p class="text-secondary font-label text-xs uppercase tracking-wider">Active Projects</p>
-            <h3 class="text-3xl font-headline font-bold mt-1">24</h3>
-            <p class="text-xs text-secondary mt-2">4 starting this month</p>
-        </div>
-    </section>
-    
-    <!-- Charts Section -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-        <!-- Project Timeline -->
-        <div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm">
-            <h3 class="font-headline text-xl font-bold text-on-surface mb-6">Project Timeline</h3>
-            <div class="text-center py-8 text-secondary">
-                <p class="text-sm">Chart visualization would display project schedule and milestones</p>
-            </div>
-        </div>
-        
-        <!-- Team Performance -->
-        <div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm">
-            <h3 class="font-headline text-xl font-bold text-on-surface mb-6">Team Performance</h3>
-            <div class="text-center py-8 text-secondary">
-                <p class="text-sm">Chart visualization would display team productivity metrics</p>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Recent Activity -->
-    <section>
-        <h3 class="font-headline text-2xl font-bold text-on-surface mb-6">Performance Metrics</h3>
-        <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 overflow-hidden">
-            <table class="w-full">
-                <thead>
-                    <tr class="border-b border-outline-variant/20">
-                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Project</th>
-                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Completion</th>
-                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">Tasks Done</th>
-                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-secondary">On-Time</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-outline-variant/10">
-                    <tr class="hover:bg-surface-container-high transition-colors">
-                        <td class="px-6 py-4 font-semibold text-on-surface">Website Redesign</td>
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-2">
-                                <div class="w-20 h-2 bg-surface-container-high rounded-full overflow-hidden">
-                                    <div class="h-full bg-primary rounded-full" style="width: 72%"></div>
-                                </div>
-                                <span class="text-xs font-bold">72%</span>
+
+            <!-- Legend -->
+            <div class="space-y-3.5">
+                @{
+                    var legend = new[]
+                    {
+                                new { Color = "bg-outline-variant", Label = "To Do",       Count = Model.TasksToDo       },
+                                new { Color = "bg-primary-fixed-dim", Label = "In Progress", Count = Model.TasksInProgress },
+                                new { Color = "bg-tertiary-fixed",  Label = "In Review",   Count = Model.TasksInReview   },
+                                new { Color = "bg-primary",         Label = "Done",        Count = Model.TasksDone       },
+                                };
+                }
+                @foreach (var l in legend)
+                {
+                    var pct = Model.TotalTasks == 0 ? 0
+                    : (int)Math.Round((double)l.Count / Model.TotalTasks * 100);
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full @l.Color"></span>
+                            <span class="text-sm text-on-surface-variant">@l.Label</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-20 bg-surface-container-high rounded-full h-1.5">
+                                <div class="@l.Color h-1.5 rounded-full"
+                                     style="width:@pct%"></div>
                             </div>
-                        </td>
-                        <td class="px-6 py-4 text-secondary">28/38</td>
-                        <td class="px-6 py-4">
-                            <span class="text-xs font-bold text-green-600">✓ Yes</span>
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-surface-container-high transition-colors">
-                        <td class="px-6 py-4 font-semibold text-on-surface">Mobile App Development</td>
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-2">
-                                <div class="w-20 h-2 bg-surface-container-high rounded-full overflow-hidden">
-                                    <div class="h-full bg-secondary rounded-full" style="width: 45%"></div>
-                                </div>
-                                <span class="text-xs font-bold">45%</span>
+                            <span class="text-sm font-bold text-on-surface w-6 text-right">@l.Count</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="col-span-12 lg:col-span-8 space-y-6">
+
+            <!-- Project Performance Table -->
+            <div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/10 shadow-sm">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-headline text-lg font-bold text-on-surface">
+                        Project Performance Index
+                    </h3>
+                    <a asp-controller="Project" asp-action="Index"
+                       class="text-xs font-bold text-primary hover:underline">
+                        View All →
+                    </a>
+                </div>
+
+                @if (!Model.ProjectPerformances.Any())
+                {
+                    <div class="flex flex-col items-center py-10 text-center gap-2">
+                        <span class="material-symbols-outlined text-4xl text-outline-variant">folder_open</span>
+                        <p class="text-sm text-outline">No projects yet. Create one to get started.</p>
+                        <a asp-controller="Project" asp-action="Create"
+                           class="mt-2 px-4 py-2 bg-primary text-on-primary rounded-xl text-xs font-bold
+                                      hover:bg-primary-container transition-colors">
+                            Create Project
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-outline-variant/10">
+                                    <th class="pb-4 text-[10px] font-bold text-outline uppercase tracking-widest">Project</th>
+                                    <th class="pb-4 text-[10px] font-bold text-outline uppercase tracking-widest">Health</th>
+                                    <th class="pb-4 text-[10px] font-bold text-outline uppercase tracking-widest">Progress</th>
+                                    <th class="pb-4 text-[10px] font-bold text-outline uppercase tracking-widest">Next Milestone</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/5">
+                                @foreach (var p in Model.ProjectPerformances)
+                                {
+                                    <tr class="hover:bg-surface-container/50 transition-colors">
+                                        <td class="py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-9 h-9 rounded-xl bg-primary-container/10 flex items-center
+                                                                    justify-center text-primary font-bold text-[10px] flex-shrink-0">
+                                                    @p.Initials
+                                                </div>
+                                                <a asp-controller="Project" asp-action="Details"
+                                                   asp-route-id="@p.Id"
+                                                   class="text-sm font-bold text-on-surface hover:text-primary transition-colors truncate max-w-[140px]">
+                                                    @p.Name
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td class="py-4">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1
+                                                                 rounded-full text-[10px] font-bold @p.HealthStyle">
+                                                <span class="w-1.5 h-1.5 rounded-full @p.HealthDot"></span>
+                                                @p.HealthLabel
+                                            </span>
+                                        </td>
+                                        <td class="py-4">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                                                    <div class="@p.BarColor h-full rounded-full transition-all"
+                                                         style="width:@p.Progress%"></div>
+                                                </div>
+                                                <span class="text-[11px] font-bold text-outline">@p.Progress%</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-4">
+                                            <span class="text-xs text-secondary">@p.NextMilestone</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+            <!-- Capacity Heatmap (decorative — days of week) -->
+            <div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/10 shadow-sm">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-headline text-lg font-bold text-on-surface">
+                        Architectural Capacity
+                    </h3>
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded bg-surface-container-high"></span>
+                            <span class="text-[10px] font-bold text-outline uppercase">Low</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded bg-primary"></span>
+                            <span class="text-[10px] font-bold text-outline uppercase">Full</span>
+                        </div>
+                    </div>
+                </div>
+
+                @{
+                    // Build heatmap from real upcoming tasks per weekday
+                    var days = new[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+                    var today = DateTime.Today;
+                    // Count tasks due each day of the upcoming week
+                    var weekStart = today.AddDays(-(int)today.DayOfWeek + 1);
+                    var maxTasksPerDay = 4;
+                    var taskCountsByDay = new int[7];
+                    foreach (var t in Model.UpcomingTasks.Concat(Model.RecentProjects
+                        .SelectMany(p => p.Tasks ?? new List<ProjectTask>())))
+                    {
+                        if (t.DueDate.HasValue)
+                        {
+                            var d = (int)t.DueDate.Value.DayOfWeek;
+                            var idx = d == 0 ? 6 : d - 1; // Mon=0 ... Sun=6
+                            if (idx >= 0 && idx < 7) taskCountsByDay[idx]++;
+                        }
+                    }
+                    var maxVal = taskCountsByDay.Max() == 0 ? 1 : taskCountsByDay.Max();
+                }
+
+                <div class="grid grid-cols-7 gap-3">
+                    @for (int d = 0; d < 7; d++)
+                    {
+                        var dayName = days[d];
+                        var isWeekend = d >= 5;
+                        var count = taskCountsByDay[d];
+                        var opacities = new[] { 10, 20, 40, 60, 80, 90 };
+                        var rows = 4;
+
+                        <div class="space-y-2">
+                            <span class="text-[10px] font-bold text-outline block text-center uppercase">
+                                @dayName
+                            </span>
+                            @for (int row = 0; row < rows; row++)
+                            {
+                                if (isWeekend)
+                                {
+                                    <div class="h-10 bg-surface-container-high rounded-xl"></div>
+                                }
+                                else
+                                {
+                                    var opacity = opacities[Math.Min(count, opacities.Length - 1)];
+                                    <div class="h-10 bg-primary rounded-xl"
+                                         style="opacity:@(opacity / 100.0)"></div>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Upcoming Tasks + Timeline Row ─────────────── -->
+    <section class="grid grid-cols-12 gap-6">
+
+        <!-- Upcoming Tasks -->
+        <div class="col-span-12 lg:col-span-5 bg-surface-container-lowest p-8 rounded-2xl
+                    border border-outline-variant/10 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-headline text-lg font-bold text-on-surface">Upcoming Tasks</h3>
+                <a asp-controller="Task" asp-action="Index"
+                   class="text-xs font-bold text-primary hover:underline">View All →</a>
+            </div>
+
+            @if (!Model.UpcomingTasks.Any())
+            {
+                <div class="flex flex-col items-center py-10 text-center gap-2">
+                    <span class="material-symbols-outlined text-4xl text-outline-variant">
+                        check_circle
+                    </span>
+                    <p class="text-sm text-outline">All caught up! No upcoming tasks.</p>
+                </div>
+            }
+            else
+            {
+                <div class="space-y-4">
+                    @foreach (var task in Model.UpcomingTasks)
+                    {
+                        var daysLeft = task.DueDate.HasValue
+                        ? (int)(task.DueDate.Value.Date - DateTime.Today).TotalDays
+                        : 0;
+                        var isUrgent = daysLeft <= 1;
+
+                        var priorityDot = task.Priority switch
+                        {
+                            TaskPriority.Critical => "bg-error",
+                            TaskPriority.High => "bg-amber-400",
+                            TaskPriority.Medium => "bg-primary",
+                            _ => "bg-outline-variant"
+                        };
+
+                        <div class="flex items-start gap-4 p-3 rounded-xl
+                                            @(isUrgent ? "bg-error-container/30 border border-error/10" : "hover:bg-surface-container")
+                                            transition-colors">
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0
+                                                @(isUrgent ? "bg-error-container text-error" : "bg-surface-container text-outline")">
+                                <span class="material-symbols-outlined text-base">
+                                    @(isUrgent ? "timer" : "task_alt")
+                                </span>
                             </div>
-                        </td>
-                        <td class="px-6 py-4 text-secondary">18/40</td>
-                        <td class="px-6 py-4">
-                            <span class="text-xs font-bold text-green-600">✓ Yes</span>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full @priorityDot flex-shrink-0"></span>
+                                    <p class="text-sm font-semibold text-on-surface truncate">@task.Title</p>
+                                </div>
+                                <p class="text-[11px] text-outline mt-0.5">
+                                    @task.Project?.Name
+                                    @if (task.DueDate.HasValue)
+                                    {
+                                        <span class="mx-1">·</span>
+                                        if (daysLeft < 0)
+                                        {
+                                            <span class="text-error font-semibold">@Math.Abs(daysLeft)d overdue</span>
+                                        }
+                                        else if (daysLeft == 0)
+                                        {
+                                            <span class="text-amber-600 font-semibold">Due today</span>
+                                        }
+                                        else
+                                        {
+                                            <span>in @daysLeft day@(daysLeft == 1 ? "" : "s")</span>
+                                        }
+                                    }
+                                </p>
+                            </div>
+                            <a asp-controller="Task" asp-action="Edit" asp-route-id="@task.Id"
+                               class="text-[10px] font-bold text-primary hover:underline flex-shrink-0">
+                                Edit
+                            </a>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Architectural Timeline (recent projects) -->
+        <div class="col-span-12 lg:col-span-7 bg-surface-container-lowest p-8 rounded-2xl
+                    border border-outline-variant/10 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="font-headline text-lg font-bold text-on-surface">
+                        Architectural Timeline
+                    </h3>
+                    <p class="text-xs text-outline mt-0.5">
+                        Progress across your active projects
+                    </p>
+                </div>
+                <a asp-controller="Project" asp-action="Index"
+                   class="text-xs font-bold text-primary hover:underline">View All →</a>
+            </div>
+
+            @if (!Model.RecentProjects.Any())
+            {
+                <div class="flex flex-col items-center py-10 text-center gap-2">
+                    <span class="material-symbols-outlined text-4xl text-outline-variant">
+                        folder_open
+                    </span>
+                    <p class="text-sm text-outline">No projects yet.</p>
+                </div>
+            }
+            else
+            {
+                <div class="relative space-y-5">
+                    <!-- Vertical guide lines -->
+                    <div class="absolute inset-0 flex justify-between pointer-events-none px-[130px]">
+                        @for (int i = 0; i < 4; i++)
+                        {
+                            <div class="h-full w-px bg-outline-variant/10"></div>
+                        }
+                    </div>
+
+                    @foreach (var proj in Model.RecentProjects)
+                    {
+                        var pTasks = proj.Tasks?.ToList() ?? new();
+                        var pDone = pTasks.Count(t => t.Status == TaskStatus.Done);
+                        var pTotal = pTasks.Count;
+                        var progress = pTotal == 0 ? 0 : (double)pDone / pTotal;
+
+                        var isAtRisk = proj.EndDate.Date < DateTime.Today.AddDays(7)
+                        && proj.Status != ProjectStatus.Completed;
+
+                        var barColor = proj.Status == ProjectStatus.Completed ? "bg-primary"
+                        : isAtRisk ? "bg-amber-400"
+                        : "bg-primary-container";
+
+                        var label = proj.Status == ProjectStatus.Completed ? "Completed"
+                        : isAtRisk ? "At Risk"
+                        : "Active";
+
+                        var labelCss = proj.Status == ProjectStatus.Completed
+                        ? "text-primary" : isAtRisk ? "text-amber-700" : "text-on-primary";
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-[130px] pr-4 flex-shrink-0">
+                                <a asp-controller="Project" asp-action="Details"
+                                   asp-route-id="@proj.Id"
+                                   class="text-xs font-bold text-on-surface hover:text-primary
+                                                  transition-colors truncate block">
+                                    @proj.Name
+                                </a>
+                                <p class="text-[10px] text-outline mt-0.5">@pDone/@pTotal tasks</p>
+                            </div>
+                            <div class="flex-1 h-9 relative flex items-center">
+                                <div class="absolute inset-y-0 w-full flex items-center">
+                                    <div class="@barColor rounded-xl h-7 flex items-center px-3 relative"
+                                         style="width:max(@(Math.Max(8, (int)(progress * 100)))%,8%)">
+                                        @if (progress > 0.2)
+                                        {
+                                            <span class="text-[9px] font-bold @labelCss uppercase tracking-widest whitespace-nowrap">
+                                                @label
+                                            </span>
+                                        }
+                                        @if (progress > 0 && progress < 1)
+                                        {
+                                            <div class="absolute right-0 translate-x-1/2 w-3.5 h-3.5
+                                                                    bg-white border-2 border-primary rounded-full z-10
+                                                                    shadow-sm"></div>
+                                        }
+                                    </div>
+                                </div>
+                                <span class="absolute right-0 text-[10px] font-bold text-outline">
+                                    @((int)(progress * 100))%
+                                </span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
         </div>
     </section>
 </div>
+
+<!-- FAB -->
+<a asp-controller="Project" asp-action="Create"
+   class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-primary to-primary-container
+          text-white rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center
+          hover:scale-110 transition-all z-50"
+   title="New Project">
+    <span class="material-symbols-outlined text-2xl">add</span>
+</a>

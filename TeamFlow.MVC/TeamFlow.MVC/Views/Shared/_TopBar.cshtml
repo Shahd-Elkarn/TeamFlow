@@ -42,11 +42,7 @@
             *@
         </button>
 
-        <!-- Settings -->
-        <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors" title="Settings">
-            <span class="material-symbols-outlined">settings</span>
-        </button>
-
+       
         <!-- Divider -->
         <div class="w-px h-6 bg-slate-200"></div>
 
@@ -110,7 +106,7 @@
     function toggleUserMenu() {
         document.getElementById('userDropdown').classList.toggle('hidden');
     }
-    // Close dropdown when clicking outside
+    // Close dropdown when clicking outside[]
     document.addEventListener('click', function (e) {
         const menu = document.getElementById('userMenu');
         if (menu && !menu.contains(e.target)) {

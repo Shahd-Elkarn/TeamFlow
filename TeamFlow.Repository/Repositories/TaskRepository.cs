@@ -30,6 +30,11 @@ namespace TeamFlow.Repository.Repositories
                          && t.Status != Core.Enums.ProjectTaskStatus.Done)
                 .ToListAsync();
 
-
+        public async Task<IEnumerable<ProjectTask>> GetTasksByUserIdAsync(string userId)
+        {
+            return await _context.ProjectTasks
+                .Where(t => t.AssignedToId == userId)
+                .ToListAsync();
+        }
     }
 }

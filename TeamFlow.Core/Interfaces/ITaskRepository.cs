@@ -10,6 +10,7 @@ namespace TeamFlow.Core.Interfaces
         Task<IEnumerable<ProjectTask>> GetTasksByProjectIdAsync(int projectId);
         Task<IEnumerable<ProjectTask>> GetTasksByAssignedUserAsync(string userId);
         Task<IEnumerable<ProjectTask>> GetOverdueTasksAsync();
+        Task<IEnumerable<ProjectTask>> GetTasksByUserIdAsync(string userId);
     }
 
 }

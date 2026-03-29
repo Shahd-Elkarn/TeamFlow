@@ -4,6 +4,7 @@ using System.Text;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
 
+
 namespace TeamFlow.Service.Services
 {
     public class TaskService : ITaskService
@@ -16,7 +17,8 @@ namespace TeamFlow.Service.Services
             _taskRepo = taskRepo;
             _notifService = notifService;
         }
-
+        public Task<IEnumerable<ProjectTask>> GetUserTasksAsync(string userId)
+    => _taskRepo.GetTasksByUserIdAsync(userId);
         public Task<IEnumerable<ProjectTask>> GetProjectTasksAsync(int projectId)
             => _taskRepo.GetTasksByProjectIdAsync(projectId);
 

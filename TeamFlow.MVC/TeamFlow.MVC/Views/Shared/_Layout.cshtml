@@ -15,7 +15,7 @@
     <title>@ViewData["Title"] - TeamFlow</title>
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
@@ -90,6 +90,28 @@
     </script>
 
     <style>
+        @@keyframes slideIn {
+            from { transform: translateX(110%); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        #toast-container > div {
+            background: linear-gradient(135deg, #16a34a, #15803d) !important;
+            color: white !important;
+            padding: 14px 18px !important;
+            border-radius: 12px !important;
+            margin-bottom: 8px !important;
+            box-shadow: 0 8px 24px rgba(22,163,74,0.35) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            min-width: 320px !important;
+            max-width: 420px !important;
+            font-family: Inter, sans-serif !important;
+            font-size: 13px !important;
+            animation: slideIn 0.3s ease !important;
+        }
+
         html, body {
             margin: 0;
             padding: 0;
@@ -108,13 +130,8 @@
             -webkit-backdrop-filter: blur(12px);
         }
 
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Manrope', sans-serif;
-        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; }
     </style>
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -124,11 +141,7 @@
 
     @if (isAuthenticated)
     {
-        <!-- ══════════════════════════════════════════ -->
-        <!--  AUTHENTICATED — Sidebar + Full TopBar    -->
-        <!-- ══════════════════════════════════════════ -->
         @await Html.PartialAsync("_Sidebar")
-
         <div class="ml-64 flex flex-col flex-1">
             @await Html.PartialAsync("_TopBar")
             <main class="pt-16 flex-1">
@@ -139,28 +152,106 @@
     }
     else
     {
-        <!-- ══════════════════════════════════════════ -->
-        <!--  GUEST — Public Navbar only, no sidebar  -->
-        <!-- ══════════════════════════════════════════ -->
         @await Html.PartialAsync("_GuestNavbar")
-        <div class="pt-16 ">
-        <div class="flex flex-col flex-1">
-            <main class="flex-1">
-                @RenderBody()
-            </main>
-            @await Html.PartialAsync("_Footer")
+        <div class="pt-16">
+            <div class="flex flex-col flex-1">
+                <main class="flex-1">
+                    @RenderBody()
+                </main>
+                @await Html.PartialAsync("_Footer")
+            </div>
         </div>
-        </div>
-
     }
-    <div id="toast-container"
-         class="toast-container position-fixed bottom-0 end-0 p-3"
-         style="z-index: 1100;">
-    </div>
+
+<div id="toast-container"
+     style="position: fixed; top: 80px; right: 20px; z-index: 99999;">
+</div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/notificationHub")
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("ReceiveNotification", (data) => {
+            showToast(data.message, data.link);
+            const badge = document.getElementById("notif-badge");
+            if (badge) {
+                const count = parseInt(badge.innerText || "0") + 1;
+                badge.innerText = count;
+                badge.classList.remove("d-none");
+            }
+        });
+
+        connection.on("TaskAdded", (data) => {
+            const todoColumn = document.getElementById("todo-column");
+            if (!todoColumn) return;
+
+            const empty = todoColumn.querySelector(".col-empty");
+            if (empty) empty.remove();
+
+            const priorityClass = {
+                "Critical": "priority-critical",
+                "High":     "priority-high",
+                "Medium":   "priority-medium",
+                "Low":      "priority-low"
+            }[data.priority] || "priority-medium";
+
+            const card = `
+                <div class="task-card" data-task-id="${data.taskId}" id="task-${data.taskId}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <span class="priority-badge ${priorityClass}">${data.priority}</span>
+                    </div>
+                    <p class="task-title">${data.title}</p>
+                    <div class="task-footer">
+                        <span class="task-due">
+                            <i class="bi bi-clock"></i> Just now
+                        </span>
+                    </div>
+                </div>`;
+
+            todoColumn.insertAdjacentHTML("beforeend", card);
+
+            const counter = document.getElementById("count-todo");
+            if (counter) counter.textContent = parseInt(counter.textContent || "0") + 1;
+        });
+
+        connection.start()
+            .then(() => {
+                const projectId = document.getElementById("kanban-project-id")?.value;
+                if (projectId) {
+                    connection.invoke("JoinProject", parseInt(projectId))
+                        .catch(err => console.error("JoinProject error:", err));
+                }
+            })
+            .catch(err => console.error("SignalR Error:", err));
+
+        function showToast(message, link) {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+
+            const id = "toast-" + Date.now();
+            container.innerHTML += `
+    <div id="${id}" style="pointer-events: auto;">
+        <span style="font-size:20px;">🔔</span>
+        <a href="${link}" 
+           style="color:white; text-decoration:none; flex:1; line-height:1.5; cursor:pointer; pointer-events:auto;">
+            ${message}
+        </a>
+        <button onclick="document.getElementById('${id}').remove()"
+            style="background:none; border:none; color:white; cursor:pointer; font-size:20px;">
+            ×
+        </button>
+    </div>`;
+
+            setTimeout(() => document.getElementById(id)?.remove(), 6000);
+        }
+    </script>
+
 </body>
 </html>

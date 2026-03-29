@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using TeamFlow.Core.Enums;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
+using TeamFlow.MVC.Hubs;
 using TeamFlow.MVC.ViewModels.Task;
 
 namespace TeamFlow.MVC.Controllers
@@ -14,19 +16,22 @@ namespace TeamFlow.MVC.Controllers
         private readonly ITaskService _taskService;
         private readonly IProjectService _projectService;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IHubContext<NotificationHub> _hubContext;
         public TaskController(ITaskService taskService,
             IProjectService projectService,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager,
+            IHubContext<NotificationHub> hubContext) 
         {
             _taskService = taskService;
             _projectService = projectService;
             _userManager = userManager;
+             _hubContext     = hubContext; 
         }
 
         // GET: /Tasks
         public async Task<IActionResult> Index()
         {
-            var userId = _userManager.GetUserId(User);
+            var userId = _userManager.GetUserId(User)!;
             var projects = await _projectService.GetUserProjectsAsync(userId);
 
             if (projects.Any())
@@ -108,8 +113,36 @@ namespace TeamFlow.MVC.Controllers
             await _taskService.CreateTaskAsync(task);
 
             // If a user was assigned, send notification
+            //if (!string.IsNullOrEmpty(vm.AssignedToId))
+            //    await _taskService.AssignTaskAsync(task.Id, vm.AssignedToId);
+
             if (!string.IsNullOrEmpty(vm.AssignedToId))
-                await _taskService.AssignTaskAsync(task.Id, vm.AssignedToId);
+            {
+                var currentUser = await _userManager.GetUserAsync(User);
+                var project = await _projectService.GetProjectByIdAsync(vm.ProjectId);
+
+                await _hubContext.Clients
+                    .Group(vm.AssignedToId)
+                    .SendAsync("ReceiveNotification", new
+                    {
+                        message = $"{currentUser!.FullName} assigned task \"{task.Title}\" to you in project \"{project!.Name}\"",
+                        link = Url.Action("Kanban", "Task", new { projectId = vm.ProjectId }),
+                        projectName = project!.Name,
+                        taskTitle = task.Title,
+                        assignedBy = currentUser!.FullName
+                    });
+            }
+
+            await _hubContext.Clients
+                .Group($"project-{vm.ProjectId}")
+                .SendAsync("TaskAdded", new
+                {
+                    taskId = task.Id,
+                    title = task.Title,
+                    priority = task.Priority.ToString(),
+                    assignedTo = vm.AssignedToId,
+                    status = "ToDo"
+                });
 
             return RedirectToAction(nameof(Kanban), new { projectId = vm.ProjectId });
         }
@@ -167,9 +200,20 @@ namespace TeamFlow.MVC.Controllers
             await _taskService.UpdateTaskAsync(task);
 
             // Send notification if assignee changed
-            if (!string.IsNullOrEmpty(vm.AssignedToId) && vm.AssignedToId != previousAssignee)
-                await _taskService.AssignTaskAsync(task.Id, vm.AssignedToId);
+            //if (!string.IsNullOrEmpty(vm.AssignedToId) && vm.AssignedToId != previousAssignee)
+            //    await _taskService.AssignTaskAsync(task.Id, vm.AssignedToId);
 
+
+            if (!string.IsNullOrEmpty(vm.AssignedToId) && vm.AssignedToId != previousAssignee)
+            {
+                await _hubContext.Clients
+                    .Group(vm.AssignedToId)
+                    .SendAsync("ReceiveNotification", new
+                    {
+                        message = $"You have been assigned the task: {task.Title}",
+                        link = Url.Action("Kanban", "Task", new { projectId = vm.ProjectId })
+                    });
+            }
             return RedirectToAction(nameof(Kanban), new { projectId = vm.ProjectId });
         }
 

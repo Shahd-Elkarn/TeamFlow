@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
+using TeamFlow.MVC.Hubs;
 using TeamFlow.Repository.Data;
 using TeamFlow.Repository.Repositories;
 using TeamFlow.Service.Services;
@@ -53,6 +54,7 @@ builder.Services.AddScoped<INotificationService, NotificationService>();
 // ✅ SignalR
 builder.Services.AddSignalR();
 
+
 // ✅ MVC
 builder.Services.AddControllersWithViews();
 
@@ -84,13 +86,14 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+
 app.UseAuthentication(); // ⚠️ لازم قبل Authorization
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-
+app.MapHub<NotificationHub>("/notificationHub");
 // app.MapHub<ProjectHub>("/projectHub"); // هتفك التعليق لما تعملي الـ Hub
 
 app.Run();

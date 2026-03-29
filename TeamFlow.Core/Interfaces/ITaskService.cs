@@ -14,7 +14,7 @@ namespace TeamFlow.Core.Interfaces
         Task DeleteTaskAsync(int taskId);
         Task UpdateTaskStatusAsync(int taskId, Enums.ProjectTaskStatus status);
         Task AssignTaskAsync(int taskId, string userId);
-
+        Task<IEnumerable<ProjectTask>> GetUserTasksAsync(string userId);
 
     }
 }

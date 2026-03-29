@@ -1,10 +1,8 @@
 {
   "ExpandedNodes": [
     "",
-    "\\TeamFlow.MVC",
-    "\\TeamFlow.MVC\\TeamFlow.MVC",
-    "\\TeamFlow.MVC\\TeamFlow.MVC\\Models"
+    "\\TeamFlow.MVC"
   ],
-  "SelectedNode": "\\TeamFlow.MVC",
+  "SelectedNode": "\\TeamFlow.MVC\\TeamFlow.MVC.slnx",
   "PreviewInSolutionExplorer": false
 }

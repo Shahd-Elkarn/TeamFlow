@@ -27,6 +27,7 @@
 <aside class="bg-slate-50 h-screen w-64 fixed left-0 top-0 overflow-y-auto z-50 flex flex-col py-8 px-4 text-sm font-medium tracking-tight border-r border-slate-100">
 
     <!-- Logo -->
+    <a asp-action="Index" asp-controller="Home">
     <div class="mb-8 px-2 flex items-center gap-3">
         <div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
             <span class="material-symbols-outlined text-white text-xl"
@@ -40,6 +41,7 @@
             <p class="text-[10px] uppercase tracking-widest text-slate-400">Architectural Ledger</p>
         </div>
     </div>
+        </a>
 
     <!-- Nav Links -->
     <nav class="flex-1 space-y-1">
@@ -53,18 +55,15 @@
                   style="@(currentController == "Task" ? "font-variation-settings:'FILL' 1;" : "")">assignment</span>
             Tasks
         </a>
-        <a href="#" class="@NavClass("Team")">
+        <a asp-action="Index" asp-controller="Team" class="@NavClass("Team")">
             <span class="material-symbols-outlined">group</span>
             Team
         </a>
-        <a href="#" class="@NavClass("Analytics")">
+        <a asp-controller="Analytics" asp-action="Index" class="@NavClass("Analytics")">
             <span class="material-symbols-outlined">insert_chart</span>
             Analytics
         </a>
-        <a href="#" class="@NavClass("Settings")">
-            <span class="material-symbols-outlined">settings</span>
-            Settings
-        </a>
+      
     </nav>
 
     <!-- New Project Button -->

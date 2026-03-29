@@ -1,178 +1,163 @@
 ﻿@model TeamFlow.MVC.ViewModels.Task.CreateTaskViewModel
 @using TeamFlow.Core.Enums
-
 @{
     ViewData["Title"] = "New Task";
     var members = ViewBag.Members as List<TeamFlow.Core.Models.ApplicationUser> ?? new();
 }
 
-<style>
-    .create-page {
-        max-width: 680px;
-        margin: 0 auto;
-    }
-    .create-card {
-        background: #fff;
-        border-radius: 16px;
-        box-shadow: 0 2px 16px rgba(0,0,0,.07);
-        overflow: hidden;
-    }
-    .create-card-header {
-        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-        padding: 24px 28px;
-        color: #fff;
-    }
-    .create-card-header h5 {
-        font-size: 1.2rem;
-        font-weight: 800;
-        margin: 0;
-        letter-spacing: -.2px;
-    }
-    .create-card-header p {
-        font-size: .82rem;
-        opacity: .8;
-        margin: 4px 0 0;
-    }
-    .create-card-body { padding: 28px; }
+<div class="max-w-2xl mx-auto px-4 py-8">
+    <input type="hidden" id="kanban-project-id" value="@Model.ProjectId" />
+    <!-- ── Page Header ───────────────────────────── -->
+    <div class="mb-8">
+        <div class="flex items-center gap-2 text-sm text-outline mb-3">
+            <a asp-controller="Project" asp-action="Index"
+               class="hover:text-primary transition-colors">Projects</a>
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+            <a asp-controller="Project" asp-action="Details" asp-route-id="@Model.ProjectId"
+               class="hover:text-primary transition-colors">Project</a>
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+            <a asp-controller="Task" asp-action="Kanban" asp-route-projectId="@Model.ProjectId"
+               class="hover:text-primary transition-colors">Kanban</a>
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+            <span class="text-on-surface font-medium">New Task</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary-container/20 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-xl">add_task</span>
+            </div>
+            <div>
+                <h1 class="font-headline text-2xl font-bold text-primary tracking-tight">
+                    New Task
+                </h1>
+                <p class="text-sm text-outline mt-0.5">Add a new task to the board</p>
+            </div>
+        </div>
+    </div>
 
-    .tf-label {
-        font-size: .8rem;
-        font-weight: 700;
-        color: #475569;
-        text-transform: uppercase;
-        letter-spacing: .4px;
-        margin-bottom: 6px;
-        display: block;
-    }
-    .tf-input, .tf-select, .tf-textarea {
-        width: 100%;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 10px 14px;
-        font-size: .875rem;
-        color: #1e293b;
-        background: #f8fafc;
-        transition: border-color .15s, box-shadow .15s;
-        outline: none;
-    }
-    .tf-input:focus, .tf-select:focus, .tf-textarea:focus {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99,102,241,.12);
-        background: #fff;
-    }
-    .tf-textarea { resize: vertical; min-height: 90px; }
-    .tf-error { font-size: .75rem; color: #ef4444; margin-top: 4px; }
+    <!-- ── Form Card ─────────────────────────────── -->
+    <div class="bg-white rounded-2xl border border-outline-variant/20 shadow-sm overflow-hidden">
 
-    .priority-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
-    .priority-opt { display: none; }
-    .priority-opt + label {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        padding: 10px 6px;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 10px;
-        font-size: .72rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all .15s;
-        background: #f8fafc;
-        text-align: center;
-    }
-    .priority-opt:checked + label { border-width: 2px; background: #fff; }
-    .priority-opt[value="Low"]:checked     + label { border-color: #16a34a; color: #16a34a; background: #f0fdf4; }
-    .priority-opt[value="Medium"]:checked  + label { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
-    .priority-opt[value="High"]:checked    + label { border-color: #d97706; color: #d97706; background: #fffbeb; }
-    .priority-opt[value="Critical"]:checked + label { border-color: #dc2626; color: #dc2626; background: #fef2f2; }
-    .priority-opt + label .p-icon { font-size: 1.1rem; }
-
-    .form-divider { height: 1px; background: #f1f5f9; margin: 20px 0; }
-
-    .btn-create {
-        background: linear-gradient(135deg, #6366f1, #8b5cf6);
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        padding: 12px 28px;
-        font-weight: 700;
-        font-size: .875rem;
-        cursor: pointer;
-        transition: transform .15s, box-shadow .15s;
-        box-shadow: 0 4px 14px rgba(99,102,241,.3);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-    .btn-create:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(99,102,241,.4); }
-    .btn-cancel {
-        background: #f1f5f9;
-        color: #64748b;
-        border: none;
-        border-radius: 10px;
-        padding: 12px 22px;
-        font-weight: 600;
-        font-size: .875rem;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: background .15s;
-    }
-    .btn-cancel:hover { background: #e2e8f0; color: #475569; }
-</style>
-
-<div class="create-page">
-    <div class="create-card">
-
-        <div class="create-card-header">
-            <h5><i class="bi bi-plus-circle-fill me-2"></i>New Task</h5>
-            <p>Add a new task to the board</p>
+        <!-- Card Header -->
+        <div class="px-8 py-5 border-b border-surface-container-high bg-surface-container-low/50">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-outline text-base">task_alt</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-outline">
+                    Task Details
+                </span>
+            </div>
         </div>
 
-        <div class="create-card-body">
-            <form asp-action="Create" method="post">
-                @Html.AntiForgeryToken()
-                <input type="hidden" asp-for="ProjectId" />
+        <!-- Validation Summary -->
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="mx-8 mt-6 flex items-start gap-2.5 px-4 py-3 rounded-xl
+                bg-error-container border border-error/20 text-on-error-container text-sm">
+                <span class="material-symbols-outlined text-base mt-0.5 flex-shrink-0">warning</span>
+                <div asp-validation-summary="All"
+                     class="[&>ul]:list-none [&>ul]:m-0 [&>ul]:p-0 [&>ul>li]:leading-6"></div>
+            </div>
+        }
 
-                @* Title *@
-                <div class="mb-4">
-                    <label class="tf-label">Task Title <span style="color:#ef4444">*</span></label>
-                    <input asp-for="Title" class="tf-input" placeholder="What needs to be done?" />
-                    <span asp-validation-for="Title" class="tf-error"></span>
-                </div>
+        <form asp-action="Create" asp-controller="Task" method="post" class="px-8 py-6 space-y-6">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="ProjectId" />
 
-                @* Description *@
-                <div class="mb-4">
-                    <label class="tf-label">Description <span style="color:#94a3b8;text-transform:none;font-weight:500">(optional)</span></label>
-                    <textarea asp-for="Description" class="tf-textarea" placeholder="Add more details..."></textarea>
-                </div>
+            <!-- Task Title -->
+            <div class="space-y-1.5">
+                <label asp-for="Title"
+                       class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                    <span class="material-symbols-outlined" style="font-size:13px">title</span>
+                    Task Title
+                    <span class="text-error">*</span>
+                </label>
+                <input asp-for="Title"
+                       placeholder="What needs to be done?"
+                       class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                text-on-surface placeholder:text-outline/50 outline-none
+                focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all
+                @(ViewData.ModelState["Title"]?.Errors.Count > 0 ? "ring-2 ring-error/40" : "")" />
+                <span asp-validation-for="Title" class="text-[11px] text-error flex items-center gap-1 mt-1"></span>
+            </div>
 
-                <div class="form-divider"></div>
+            <!-- Description -->
+            <div class="space-y-1.5">
+                <label asp-for="Description"
+                       class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                    <span class="material-symbols-outlined" style="font-size:13px">notes</span>
+                    Description
+                    <span class="text-outline/50 normal-case tracking-normal font-normal">(optional)</span>
+                </label>
+                <textarea asp-for="Description"
+                          rows="4"
+                          placeholder="Add more details about this task..."
+                          class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                    text-on-surface placeholder:text-outline/50 outline-none resize-none
+                    focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all">
+                </textarea>
+                <p class="text-[10px] text-outline/60 text-right" id="descCount">0 / 500</p>
+            </div>
 
-                @* Priority — visual radio buttons *@
-                <div class="mb-4">
-                    <label class="tf-label">Priority</label>
-                    <div class="priority-grid">
-                        @foreach (var p in new[] { ("Low","bi-arrow-down-circle","Low"), ("Medium","bi-dash-circle","Medium"), ("High","bi-arrow-up-circle","High"), ("Critical","bi-exclamation-octagon","Critical") })
+            <!-- Divider -->
+            <div class="border-t border-surface-container-high"></div>
+
+            <!-- Priority Picker -->
+            <div class="space-y-3">
+                <label class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                    <span class="material-symbols-outlined" style="font-size:13px">flag</span>
+                    Priority
+                </label>
+
+                <div class="grid grid-cols-4 gap-3">
+                    @{
+                        var priorities = new[]
                         {
-                            <div>
-                                <input type="radio" name="Priority" id="p-@p.Item1" value="@p.Item1"
-                                       class="priority-opt"
-                                       @(Model.Priority.ToString() == p.Item1 ? "checked" : "") />
-                                <label for="p-@p.Item1">
-                                    <i class="bi @p.Item2 p-icon"></i>
-                                    @p.Item3
-                                </label>
-                            </div>
-                        }
-                    </div>
-                </div>
+                            (TaskPriority.Low,      "arrow_downward",  "text-green-600",  "border-green-300  bg-green-50",  "peer-checked:border-green-500  peer-checked:bg-green-50  peer-checked:text-green-700"),
+                            (TaskPriority.Medium,   "remove",          "text-primary",    "border-primary-fixed bg-primary-fixed/10", "peer-checked:border-primary    peer-checked:bg-primary-fixed/20 peer-checked:text-primary"),
+                            (TaskPriority.High,     "arrow_upward",    "text-amber-600",  "border-amber-200  bg-amber-50",  "peer-checked:border-amber-500  peer-checked:bg-amber-50  peer-checked:text-amber-700"),
+                            (TaskPriority.Critical, "priority_high",   "text-error",      "border-error/20   bg-error-container/30", "peer-checked:border-error      peer-checked:bg-error-container peer-checked:text-error"),
+                        };
+                    }
 
-                @* Assign To *@
-                <div class="mb-4">
-                    <label class="tf-label">Assign To <span style="color:#94a3b8;text-transform:none;font-weight:500">(optional)</span></label>
-                    <select asp-for="AssignedToId" class="tf-select">
+                    @foreach (var (priority, icon, iconColor, baseStyle, checkedStyle) in priorities)
+                    {
+                        var isChecked = Model.Priority == priority;
+                        <label class="relative cursor-pointer">
+                            <input type="radio"
+                                   name="Priority"
+                                   value="@((int)priority)"
+                                   class="sr-only peer"
+                            @(isChecked ? "checked" : "") />
+                            <div class="flex flex-col items-center gap-1.5 px-2 py-3 rounded-xl border-2
+                                transition-all text-center cursor-pointer
+                                border-outline-variant/30 hover:border-primary/30
+                                peer-checked:border-primary peer-checked:bg-primary-fixed/10
+                                @checkedStyle">
+                                <span class="material-symbols-outlined text-xl @iconColor">@icon</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider">@priority</span>
+                            </div>
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-surface-container-high"></div>
+
+            <!-- Assign To + Due Date row -->
+            <div class="grid grid-cols-2 gap-4">
+
+                <!-- Assign To -->
+                <div class="space-y-1.5">
+                    <label asp-for="AssignedToId"
+                           class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                        <span class="material-symbols-outlined" style="font-size:13px">person_add</span>
+                        Assign To
+                        <span class="text-outline/50 normal-case tracking-normal font-normal">(optional)</span>
+                    </label>
+                    <select asp-for="AssignedToId"
+                            class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                        text-on-surface outline-none
+                        focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all">
                         <option value="">— Unassigned —</option>
                         @foreach (var member in members)
                         {
@@ -181,30 +166,60 @@
                     </select>
                 </div>
 
-                @* Due Date *@
-                <div class="mb-4">
-                    <label class="tf-label">Due Date <span style="color:#ef4444">*</span></label>
-                    <input asp-for="DueDate" type="date" class="tf-input" />
-                    <span asp-validation-for="DueDate" class="tf-error"></span>
+                <!-- Due Date -->
+                <div class="space-y-1.5">
+                    <label asp-for="DueDate"
+                           class="text-[10px] font-bold uppercase tracking-widest text-outline flex items-center gap-1.5">
+                        <span class="material-symbols-outlined" style="font-size:13px">event</span>
+                        Due Date
+                        <span class="text-error">*</span>
+                    </label>
+                    <input asp-for="DueDate"
+                           type="date"
+                           class="w-full px-4 py-3 bg-surface-container-high border-none rounded-xl text-sm
+                    text-on-surface outline-none
+                    focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all
+                    @(ViewData.ModelState["DueDate"]?.Errors.Count > 0 ? "ring-2 ring-error/40" : "")" />
+                    <span asp-validation-for="DueDate" class="text-[11px] text-error"></span>
                 </div>
+            </div>
 
-                <div class="form-divider"></div>
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-between pt-4 border-t border-surface-container-high">
+                <a asp-controller="Task" asp-action="Kanban" asp-route-projectId="@Model.ProjectId"
+                       class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant/30
+                    text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-base">arrow_back</span>
+                    Cancel
+                </a>
 
-                @* Buttons *@
-                <div style="display:flex; gap:10px;">
-                    <button type="submit" class="btn-create">
-                        <i class="bi bi-check-lg"></i> Create Task
-                    </button>
-                    <a asp-action="Kanban" asp-route-projectId="@Model.ProjectId" class="btn-cancel">
-                        <i class="bi bi-x-lg"></i> Cancel
-                    </a>
-                </div>
+                <button type="submit"
+                        class="flex items-center gap-2 px-6 py-2.5 rounded-xl
+                    bg-gradient-to-r from-primary to-primary-container
+                    text-on-primary text-sm font-bold shadow-sm shadow-primary/20
+                    hover:scale-[1.02] active:scale-[0.98] transition-all">
+                    <span class="material-symbols-outlined text-base">add_task</span>
+                    Create Task
+                </button>
+            </div>
 
-            </form>
-        </div>
+        </form>
     </div>
 </div>
 
 @section Scripts {
-    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        // Description character counter
+        const desc      = document.querySelector('textarea[name="Description"]');
+        const descCount = document.getElementById('descCount');
+        if (desc && descCount) {
+            descCount.textContent = `${desc.value.length} / 500`;
+            desc.addEventListener('input', () => {
+                descCount.textContent = `${desc.value.length} / 500`;
+            });
+        }
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

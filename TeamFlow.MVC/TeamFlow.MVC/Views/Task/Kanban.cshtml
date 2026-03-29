@@ -169,6 +169,7 @@
     @@media (max-width: 640px)  { .kb-board { grid-template-columns: 1fr; } }
 </style>
 
+<input type="hidden" id="kanban-project-id" value="@Model.ProjectId" />
 <div class="kb-page">
 
     @* Anti-forgery token for AJAX *@
@@ -205,7 +206,7 @@
                 </div>
                 <span class="kb-col-count" id="count-todo">@Model.TodoTasks.Count</span>
             </div>
-            <div class="kb-col-body task-list" id="col-todo" data-status="ToDo">
+            <div class="kb-col-body task-list" id="todo-column" data-status="ToDo">
                 @if (!Model.TodoTasks.Any())
                 {
                     <div class="col-empty">
