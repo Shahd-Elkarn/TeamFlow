@@ -4099,11 +4099,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Eng.Fatma\\Downloads\\newproject\\TeamFlow.Core\\TeamFlow.Core.csproj",
+      "projectUniqueName": "C:\\Users\\Eng.Fatma\\Documents\\Team Flow\\TeamFlow.Core\\TeamFlow.Core.csproj",
       "projectName": "TeamFlow.Core",
-      "projectPath": "C:\\Users\\Eng.Fatma\\Downloads\\newproject\\TeamFlow.Core\\TeamFlow.Core.csproj",
+      "projectPath": "C:\\Users\\Eng.Fatma\\Documents\\Team Flow\\TeamFlow.Core\\TeamFlow.Core.csproj",
       "packagesPath": "C:\\Users\\Eng.Fatma\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Eng.Fatma\\Downloads\\newproject\\TeamFlow.Core\\obj\\",
+      "outputPath": "C:\\Users\\Eng.Fatma\\Documents\\Team Flow\\TeamFlow.Core\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

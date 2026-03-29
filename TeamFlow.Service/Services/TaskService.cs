@@ -17,8 +17,7 @@ namespace TeamFlow.Service.Services
             _taskRepo = taskRepo;
             _notifService = notifService;
         }
-        public Task<IEnumerable<ProjectTask>> GetUserTasksAsync(string userId)
-    => _taskRepo.GetTasksByUserIdAsync(userId);
+
         public Task<IEnumerable<ProjectTask>> GetProjectTasksAsync(int projectId)
             => _taskRepo.GetTasksByProjectIdAsync(projectId);
 
@@ -71,6 +70,10 @@ namespace TeamFlow.Service.Services
             });
 
         }
+        public Task<IEnumerable<ProjectTask>> GetTasksByUserIdAsync(string userId)
+    => _taskRepo.GetTasksByAssignedUserAsync(userId);
 
+        public Task<IEnumerable<ProjectTask>> GetUserTasksAsync(string userId)
+   => _taskRepo.GetTasksByUserIdAsync(userId);
     }
 }

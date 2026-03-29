@@ -20,26 +20,22 @@ namespace TeamFlow.MVC.Controllers
         public TaskController(ITaskService taskService,
             IProjectService projectService,
             UserManager<ApplicationUser> userManager,
-            IHubContext<NotificationHub> hubContext) 
+            IHubContext<NotificationHub> hubContext)
         {
             _taskService = taskService;
             _projectService = projectService;
             _userManager = userManager;
-             _hubContext     = hubContext; 
+            _hubContext = hubContext;
         }
 
         // GET: /Tasks
         public async Task<IActionResult> Index()
         {
             var userId = _userManager.GetUserId(User)!;
-            var projects = await _projectService.GetUserProjectsAsync(userId);
 
-            if (projects.Any())
-            {
-                return RedirectToAction(nameof(Kanban), new { projectId = projects.First().Id });
-            }
+            var tasks = await _taskService.GetTasksByUserIdAsync(userId);
 
-            return RedirectToAction("Index", "Project");
+            return View(tasks);
         }
         // ─────────────────────────────────────────
         // GET: /Task/Kanban?projectId=1
@@ -49,17 +45,25 @@ namespace TeamFlow.MVC.Controllers
             var project = await _projectService.GetProjectByIdAsync(projectId);
             if (project is null) return NotFound();
 
-            var tasks = (await _taskService.GetProjectTasksAsync(projectId)).ToList();
+            var userId = _userManager.GetUserId(User)!;
+
+            var allTasks = (await _taskService.GetProjectTasksAsync(projectId)).ToList();
+
+
+            var userTasks = allTasks
+                .Where(t => t.AssignedToId == userId)
+                .ToList();
+
             var members = await _projectService.GetProjectMembersAsync(projectId);
 
             var vm = new KanbanViewModel
             {
                 ProjectId = projectId,
                 ProjectName = project.Name,
-                TodoTasks = tasks.Where(t => t.Status == ProjectTaskStatus.ToDo).ToList(),
-                InProgressTasks = tasks.Where(t => t.Status == ProjectTaskStatus.InProgress).ToList(),
-                InReviewTasks = tasks.Where(t => t.Status == ProjectTaskStatus.InReview).ToList(),
-                DoneTasks = tasks.Where(t => t.Status == ProjectTaskStatus.Done).ToList(),
+                TodoTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.ToDo).ToList(),
+                InProgressTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.InProgress).ToList(),
+                InReviewTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.InReview).ToList(),
+                DoneTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.Done).ToList(),
                 TeamMembers = members.Select(m => m.User).ToList()
             };
 

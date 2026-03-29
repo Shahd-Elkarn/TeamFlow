@@ -206,7 +206,7 @@
                 </div>
                 <span class="kb-col-count" id="count-todo">@Model.TodoTasks.Count</span>
             </div>
-            <div class="kb-col-body task-list" id="todo-column" data-status="ToDo">
+            <div class="kb-col-body task-list" id="todo-column" data-status="0">
                 @if (!Model.TodoTasks.Any())
                 {
                     <div class="col-empty">
@@ -230,7 +230,7 @@
                 </div>
                 <span class="kb-col-count" id="count-inprogress">@Model.InProgressTasks.Count</span>
             </div>
-            <div class="kb-col-body task-list" id="col-inprogress" data-status="InProgress">
+            <div class="kb-col-body task-list" id="col-inprogress" data-status="1">
                 @if (!Model.InProgressTasks.Any())
                 {
                     <div class="col-empty">
@@ -254,7 +254,7 @@
                 </div>
                 <span class="kb-col-count" id="count-inreview">@Model.InReviewTasks.Count</span>
             </div>
-            <div class="kb-col-body task-list" id="col-inreview" data-status="InReview">
+            <div class="kb-col-body task-list" id="col-inreview" data-status="2">
                 @if (!Model.InReviewTasks.Any())
                 {
                     <div class="col-empty">
@@ -278,7 +278,7 @@
                 </div>
                 <span class="kb-col-count" id="count-done">@Model.DoneTasks.Count</span>
             </div>
-            <div class="kb-col-body task-list" id="col-done" data-status="Done">
+            <div class="kb-col-body task-list" id="col-done" data-status="3">
                 @if (!Model.DoneTasks.Any())
                 {
                     <div class="col-empty">

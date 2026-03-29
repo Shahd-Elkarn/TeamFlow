@@ -19,16 +19,18 @@ namespace TeamFlow.Repository.Repositories
                 .ToListAsync();
 
         public async Task<IEnumerable<ProjectTask>> GetTasksByAssignedUserAsync(string userId)
-            => await _context.ProjectTasks
-                .Where(t => t.AssignedToId == userId)
-                .Include(t => t.Project)
-                .ToListAsync();
+     => await _context.ProjectTasks
+         .Where(t => t.AssignedToId == userId)
+         .Include(t => t.Project)
+         .OrderBy(t => t.DueDate)
+         .ToListAsync();
 
         public async Task<IEnumerable<ProjectTask>> GetOverdueTasksAsync()
             => await _context.ProjectTasks
                 .Where(t => t.DueDate < DateTime.UtcNow
                          && t.Status != Core.Enums.ProjectTaskStatus.Done)
                 .ToListAsync();
+        
 
         public async Task<IEnumerable<ProjectTask>> GetTasksByUserIdAsync(string userId)
         {
