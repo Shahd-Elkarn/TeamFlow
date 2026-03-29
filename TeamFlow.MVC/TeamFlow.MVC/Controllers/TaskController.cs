@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
 using TeamFlow.Core.Enums;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
@@ -148,7 +149,7 @@ namespace TeamFlow.MVC.Controllers
                     status = "ToDo"
                 });
 
-            return RedirectToAction(nameof(Kanban), new { projectId = vm.ProjectId });
+            return RedirectToAction("Details", "Projects", new { id = vm.ProjectId });
         }
 
         // ─────────────────────────────────────────
