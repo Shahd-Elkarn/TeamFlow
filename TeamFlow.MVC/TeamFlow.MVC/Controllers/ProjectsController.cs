@@ -225,15 +225,6 @@ namespace TeamFlow.MVC.Controllers
                 "Project",
                 id,
                 id
-            // Log activity
-            await _activityLogService.LogActivityAsync(
-                currentUser.Id,
-                $"deleted project: {project.Name}",
-                "Project",
-                id,
-                id
-            );
-
             );
 
             TempData["Success"] = "Project updated successfully!";
@@ -333,16 +324,7 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         [HttpPost]
         [ValidateAntiForgeryToken]
-        publ// Log activity
-            await _activityLogService.LogActivityAsync(
-                currentUser.Id,
-                $"removed member from project",
-                "ProjectMember",
-                null,
-                projectId
-            );
-
-            ic async Task<IActionResult> RemoveMember(int projectId, string userId)
+        public async Task<IActionResult> RemoveMember(int projectId, string userId)
         {
             var currentUser = await _userManager.GetUserAsync(User);
             if (currentUser == null) return RedirectToAction("Login", "Account");
@@ -361,6 +343,15 @@ namespace TeamFlow.MVC.Controllers
             }
 
             await _projectService.RemoveMemberAsync(projectId, userId);
+
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"removed member from project",
+                "ProjectMember",
+                null,
+                projectId
+            );
 
             TempData["Success"] = "Member removed successfully!";
             return RedirectToAction(nameof(Details), new { id = projectId });

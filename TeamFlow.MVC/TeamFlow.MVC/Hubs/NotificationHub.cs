@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.SignalR;
-using Microsoft.EntityFrameworkCore;
-using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.SignalR;
+using System.Security.Claims;
 
 namespace TeamFlow.MVC.Hubs
 {

@@ -6,6 +6,7 @@ namespace TeamFlow.Core.Models
     {
         public string FullName { get; set; } = string.Empty;
         public string? AvatarUrl { get; set; }
+        public string? Bio { get; set; }
         public bool IsOnline { get; set; } = false;
         public DateTime? LastSeen { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

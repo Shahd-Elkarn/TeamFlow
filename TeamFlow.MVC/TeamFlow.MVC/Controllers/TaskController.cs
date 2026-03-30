@@ -225,7 +225,11 @@ namespace TeamFlow.MVC.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(EditTaskViewModel vm)
-        {// Validate due date
+        {
+            var task = await _taskService.GetTaskDetailsAsync(vm.Id);
+            if (task is null) return NotFound();
+
+            // Validate due date
             var tempTask = new ProjectTask { DueDate = vm.DueDate };
             if (!tempTask.IsValid(out var error))
             {
@@ -234,26 +238,6 @@ namespace TeamFlow.MVC.Controllers
                 ViewBag.Members = members.Select(m => m.User).ToList();
                 return View(vm);
             }
-
-            var previousAssignee = task.AssignedToId;
-
-            task.Title = vm.Title;
-            task.Description = vm.Description;
-            task.Priority = vm.Priority;
-            task.Status = vm.Status;
-            task.DueDate = vm.DueDate;
-            task.AssignedToId = vm.AssignedToId;
-
-            await _taskService.UpdateTaskAsync(task);
-
-            // Log activity
-            await _activityLogService.LogActivityAsync(
-                userId,
-                $"updated task: {task.Title}",
-                "Task",
-                vm.Id,
-                vm.ProjectId
-            
 
             var userId = _userManager.GetUserId(User)!;
             var userRole = await _projectService.GetUserRoleInProjectAsync(task.ProjectId, userId);
@@ -273,6 +257,15 @@ namespace TeamFlow.MVC.Controllers
 
             await _taskService.UpdateTaskAsync(task);
 
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                userId,
+                $"updated task: {task.Title}",
+                "Task",
+                vm.Id,
+                vm.ProjectId
+            );
+
             if (!string.IsNullOrEmpty(vm.AssignedToId) && vm.AssignedToId != previousAssignee)
             {
                 await _hubContext.Clients
@@ -285,15 +278,6 @@ namespace TeamFlow.MVC.Controllers
             }
             return RedirectToAction(nameof(Kanban), new { projectId = vm.ProjectId });
         }
-
-            // Log activity
-            await _activityLogService.LogActivityAsync(
-                userId,
-                $"deleted task: {task.Title}",
-                "Task",
-                id,
-                projectId
-            );
 
 
         // ─────────────────────────────────────────
@@ -328,16 +312,7 @@ namespace TeamFlow.MVC.Controllers
             var task = await _taskService.GetTaskDetailsAsync(request.TaskId);
             if (task is null) return NotFound();
 
-            varLog activity
-            await _activityLogService.LogActivityAsync(
-                userId,
-                $"changed task status to {request.NewStatus}",
-                "Task",
-                request.TaskId,
-                task.ProjectId
-            );
-
-            //  userId = _userManager.GetUserId(User)!;
+            var userId = _userManager.GetUserId(User)!;
             var userRole = await _projectService.GetUserRoleInProjectAsync(task.ProjectId, userId);
             var isProjectManager = await _projectService.IsUserProjectManagerInProjectAsync(task.ProjectId, userId);
 
@@ -346,6 +321,15 @@ namespace TeamFlow.MVC.Controllers
                 return Forbid();
 
             await _taskService.UpdateTaskStatusAsync(request.TaskId, request.NewStatus);
+
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                userId,
+                $"changed task status to {request.NewStatus}",
+                "Task",
+                request.TaskId,
+                task.ProjectId
+            );
 
             // Broadcast status change to all clients in the project
             await _hubContext.Clients

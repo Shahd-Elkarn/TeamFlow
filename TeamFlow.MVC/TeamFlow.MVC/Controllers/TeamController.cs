@@ -206,20 +206,20 @@ namespace TeamFlow.MVC.Controllers
             }
 
             var targetUser = await _userManager.FindByIdAsync(userId);
-            if (// Log activity
-                await _activityLogService.LogActivityAsync(
-                    currentUser.Id,
-                    $"removed {targetUser.FullName} from workspace",
-                    "User",
-                    null,
-                    null
-                );
-
-                targetUser == null)
+            if (targetUser == null)
             {
                 TempData["Error"] = "User not found.";
                 return RedirectToAction(nameof(Index));
             }
+
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"removed {targetUser.FullName} from workspace",
+                "User",
+                null,
+                null
+            );
 
             var result = await _userManager.DeleteAsync(targetUser);
             if (result.Succeeded)

@@ -1,14 +1,8 @@
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
-using Microsoft.AspNetCore.Identity;
 
 namespace TeamFlow.Service.Services
 {
-    public interface IActivityLogService
-    {
-        Task LogActivityAsync(string userId, string action, string entityType, int? entityId, int? projectId);
-    }
-
     public class ActivityLogService : IActivityLogService
     {
         private readonly IGenericRepository<ActivityLog> _logRepository;
@@ -39,6 +33,47 @@ namespace TeamFlow.Service.Services
             {
                 System.Diagnostics.Debug.WriteLine($"[ACTIVITY LOG ERROR]: {ex.Message}");
                 // Don't throw - logging failures shouldn't break the app
+            }
+        }
+
+        public async Task<IEnumerable<ActivityLog>> GetUserActivityAsync(string userId)
+        {
+            try
+            {
+                var activities = await _logRepository.GetAllAsync();
+                return activities.Where(a => a.UserId == userId).OrderByDescending(a => a.CreatedAt);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[ACTIVITY LOG ERROR]: {ex.Message}");
+                return Enumerable.Empty<ActivityLog>();
+            }
+        }
+
+        public async Task<IEnumerable<ActivityLog>> GetProjectActivityAsync(int projectId)
+        {
+            try
+            {
+                var activities = await _logRepository.GetAllAsync();
+                return activities.Where(a => a.ProjectId == projectId).OrderByDescending(a => a.CreatedAt);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[ACTIVITY LOG ERROR]: {ex.Message}");
+                return Enumerable.Empty<ActivityLog>();
+            }
+        }
+
+        public async Task<ActivityLog?> GetActivityByIdAsync(int id)
+        {
+            try
+            {
+                return await _logRepository.GetByIdAsync(id);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[ACTIVITY LOG ERROR]: {ex.Message}");
+                return null;
             }
         }
     }
