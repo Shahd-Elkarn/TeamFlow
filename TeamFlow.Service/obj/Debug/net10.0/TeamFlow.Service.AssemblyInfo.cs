@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TeamFlow.Service")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a9f62b93aa7ff9dd16ece570a6cef389a60296ba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4fac59025e64adb12728ce9386728cc5031ad335")]
 [assembly: System.Reflection.AssemblyProductAttribute("TeamFlow.Service")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TeamFlow.Service")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
