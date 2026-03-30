@@ -1,0 +1,151 @@
+@model TeamFlow.Core.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Edit User Roles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var user = ViewBag.User as TeamFlow.Core.Models.ApplicationUser;
+    var currentRoles = ViewBag.CurrentRoles as IList<string>;
+    var availableRoles = ViewBag.AvailableRoles as List<string>;
+}
+
+<div class="max-w-3xl mx-auto px-4 py-8 space-y-6">
+
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-sm text-outline">
+        <a asp-action="Dashboard" class="text-primary hover:underline">Admin</a>
+        <span class="material-symbols-outlined text-base">chevron_right</span>
+        <a asp-action="Users" class="text-primary hover:underline">Users</a>
+        <span class="material-symbols-outlined text-base">chevron_right</span>
+        <span class="text-on-surface font-medium">Edit Roles</span>
+    </div>
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-primary tracking-tight mb-2">Edit User Roles</h1>
+        <p class="text-on-surface-variant">Manage roles for @user?.FullName</p>
+    </div>
+
+    <!-- User Info Card -->
+    <div class="bg-white rounded-2xl border border-outline-variant/20 shadow-sm p-6">
+        <div class="flex items-center gap-4 mb-6">
+            @if (!string.IsNullOrEmpty(user?.AvatarUrl))
+            {
+                <img src="@user.AvatarUrl" alt="@user?.FullName"
+                     class="w-16 h-16 rounded-full object-cover border-3 border-primary-fixed" />
+            }
+            else
+            {
+                var initials = string.Concat(
+                    user?.FullName?.Split(' ')
+                        .Where(w => w.Length > 0).Take(2)
+                        .Select(w => w[0].ToString().ToUpper())
+                    ?? new[] { "?" });
+
+                <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center
+                                text-on-primary text-lg font-bold border-3 border-primary-fixed">
+                    @initials
+                </div>
+            }
+            <div>
+                <p class="text-lg font-bold text-on-surface">@user?.FullName</p>
+                <p class="text-sm text-on-surface-variant">@user?.Email</p>
+                <p class="text-[11px] text-outline mt-1">ID: @user?.Id?.Substring(0, 12)...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Roles Form -->
+    <form asp-action="UpdateUserRole" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="userId" value="@user?.Id" />
+
+        <div class="bg-white rounded-2xl border border-outline-variant/20 shadow-sm p-6">
+            <div class="mb-6">
+                <h2 class="text-lg font-bold text-on-surface mb-4">Select Roles</h2>
+                <p class="text-sm text-on-surface-variant mb-4">
+                    Choose one or more roles for this user. They can have multiple roles simultaneously.
+                </p>
+            </div>
+
+            <!-- Role Checkboxes -->
+            <div class="space-y-3">
+                @foreach (var role in availableRoles ?? new())
+                {
+                    var isChecked = currentRoles?.Contains(role) ?? false;
+                    var roleDescription = role switch
+                    {
+                        "Admin" => "Full system access. Can manage everything including users and roles.",
+                        "ProjectManager" => "Can create projects, manage team members, and create/edit/delete tasks.",
+                        "Member" => "Can only view their assigned tasks and update their status.",
+                        _ => ""
+                    };
+
+                    var badgeColor = role switch
+                    {
+                        "Admin" => "bg-error-container text-on-error-container",
+                        "ProjectManager" => "bg-primary-fixed/30 text-primary",
+                        _ => "bg-secondary-container text-on-secondary-container"
+                    };
+
+                    <label class="flex items-start p-4 border-2 rounded-xl cursor-pointer transition-all
+                               @(isChecked ? "border-primary bg-primary-fixed/10" : "border-outline-variant/20 hover:border-primary/30")">
+                        <input type="checkbox" name="selectedRoles" value="@role"
+                               @(isChecked ? "checked" : "")
+                               class="mt-1 w-5 h-5 rounded accent-primary" />
+                        <div class="ml-4 flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-bold text-on-surface">@role</span>
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold @badgeColor">
+                                    @role
+                                </span>
+                            </div>
+                            <p class="text-[13px] text-on-surface-variant leading-relaxed">
+                                @roleDescription
+                            </p>
+                        </div>
+                    </label>
+                }
+            </div>
+
+            <!-- Current Roles Info -->
+            @if (currentRoles?.Any() ?? false)
+            {
+                <div class="mt-6 p-4 bg-surface-container-low rounded-xl border border-outline-variant/20">
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-outline mb-2">Current Roles</p>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach (var role in currentRoles)
+                        {
+                            var badgeClass = role switch
+                            {
+                                "Admin" => "bg-error-container text-on-error-container",
+                                "ProjectManager" => "bg-primary-fixed/30 text-primary",
+                                _ => "bg-secondary-container text-on-secondary-container"
+                            };
+
+                            <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold @badgeClass">
+                                @role
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3 mt-6">
+            <button type="submit"
+                    class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-xl 
+                               font-bold hover:bg-primary-container transition-colors">
+                <span class="material-symbols-outlined text-base">save</span>
+                Save Changes
+            </button>
+            <a asp-action="Users"
+               class="flex items-center gap-2 px-6 py-3 border border-outline-variant/30 text-on-surface rounded-xl 
+                          font-bold hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-base">cancel</span>
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>

@@ -20,6 +20,9 @@ namespace TeamFlow.Service.Services
         public Task<Project?> GetProjectDetailsAsync(int projectId)
             => _projectRepo.GetProjectWithMembersAsync(projectId);
 
+        public Task<Project?> GetProjectDetailsWithTasksAsync(int projectId)
+            => _projectRepo.GetProjectWithMembersAndTasksAsync(projectId);
+
         public async Task CreateProjectAsync(Project project, string creatorId)
         {
             project.CreatedAt = DateTime.UtcNow;
@@ -27,7 +30,7 @@ namespace TeamFlow.Service.Services
             project.Members.Add(new ProjectMember
             {
                 UserId = creatorId,
-                Role = MemberRole.ProjectManager
+                Role = MemberRole.Admin
             });
             await _projectRepo.AddAsync(project);
             await _projectRepo.SaveChangesAsync();
@@ -46,6 +49,7 @@ namespace TeamFlow.Service.Services
             _projectRepo.Delete(project);
             await _projectRepo.SaveChangesAsync();
         }
+        
         public async Task<bool> IsUserMemberAsync(int projectId, string userId)
         {
             var project = await _projectRepo.GetProjectWithMembersAsync(projectId);
@@ -80,6 +84,27 @@ namespace TeamFlow.Service.Services
             if (project == null) return Enumerable.Empty<ProjectMember>();
 
             return project.Members;
+        }
+
+        public async Task<MemberRole?> GetUserRoleInProjectAsync(int projectId, string userId)
+        {
+            var project = await _projectRepo.GetProjectWithMembersAsync(projectId);
+            if (project == null) return null;
+            
+            var member = project.Members.FirstOrDefault(m => m.UserId == userId);
+            return member?.Role;
+        }
+
+        public async Task<bool> IsUserAdminInProjectAsync(int projectId, string userId)
+        {
+            var role = await GetUserRoleInProjectAsync(projectId, userId);
+            return role == MemberRole.Admin;
+        }
+
+        public async Task<bool> IsUserProjectManagerInProjectAsync(int projectId, string userId)
+        {
+            var role = await GetUserRoleInProjectAsync(projectId, userId);
+            return role == MemberRole.Admin || role == MemberRole.ProjectManager;
         }
     }
 }

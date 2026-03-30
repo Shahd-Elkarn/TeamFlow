@@ -1,0 +1,121 @@
+@model TeamFlow.Core.Models.ProjectTask
+@using TeamFlow.Core.Enums
+
+@{
+    var priorityColor = Model.Priority switch
+    {
+        TaskPriority.High => "bg-error-container text-on-error-container",
+        TaskPriority.Medium => "bg-amber-50 text-amber-700",
+        TaskPriority.Low => "bg-green-50 text-green-700",
+        _ => "bg-surface-container text-outline"
+    };
+
+    var statusColor = Model.Status switch
+    {
+        ProjectTaskStatus.Done => "text-green-600",
+        ProjectTaskStatus.InProgress => "text-amber-600",
+        ProjectTaskStatus.InReview => "text-blue-600",
+        _ => "text-outline"
+    };
+
+    var statusIcon = Model.Status switch
+    {
+        ProjectTaskStatus.Done => "check_circle",
+        ProjectTaskStatus.InProgress => "schedule",
+        ProjectTaskStatus.InReview => "preview",
+        _ => "radio_button_unchecked"
+    };
+}
+
+<div class="task-card group bg-white rounded-xl border border-outline-variant/20 p-4 shadow-sm hover:shadow-md transition-all cursor-grab active:cursor-grabbing flex flex-col gap-3"
+     draggable="true"
+     data-task-id="@Model.Id"
+     data-task-title="@Model.Title"
+     data-assigned-to-id="@(Model.AssignedToId ?? string.Empty)">
+
+    <!-- Priority Badge + Status Icon + Actions -->
+    <div class="flex items-start justify-between gap-2">
+        <span class="px-2 py-1 rounded-lg text-[11px] font-bold flex-shrink-0 @priorityColor">
+            @Model.Priority
+        </span>
+
+        <div class="flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span class="material-symbols-outlined text-base @statusColor">@statusIcon</span>
+        </div>
+    </div>
+
+    <!-- Title -->
+    <div class="min-w-0">
+        <p class="text-sm font-semibold text-on-surface truncate">@Model.Title</p>
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p class="text-xs text-on-surface-variant truncate mt-1">@Model.Description</p>
+        }
+    </div>
+
+    <!-- Due Date -->
+    @if (Model.DueDate.HasValue)
+    {
+        var isOverdue = Model.DueDate.Value < DateTime.Today && Model.Status != ProjectTaskStatus.Done;
+        <div class="flex items-center gap-1.5 text-[11px] @(isOverdue ? "text-error font-semibold" : "text-outline")">
+            <span class="material-symbols-outlined" style="font-size:13px">calendar_today</span>
+            @Model.DueDate.Value.ToString("MMM dd")
+        </div>
+    }
+
+    <!-- Assignee -->
+    @if (!string.IsNullOrEmpty(Model.AssignedToId) && Model.AssignedTo != null)
+    {
+        <div class="flex items-center gap-2">
+            @if (!string.IsNullOrEmpty(Model.AssignedTo.AvatarUrl))
+            {
+                <img src="@Model.AssignedTo.AvatarUrl" alt="@Model.AssignedTo.FullName"
+                     class="w-6 h-6 rounded-full object-cover border border-primary-fixed" />
+            }
+            else
+            {
+                <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary text-[10px] font-bold border border-primary-fixed">
+                    @string.Concat(Model.AssignedTo.FullName.Split(' ').Select(w => w[0]))
+                </div>
+            }
+            <span class="text-[11px] text-on-surface-variant truncate">@Model.AssignedTo.FullName</span>
+        </div>
+    }
+
+    <!-- Edit/Delete Actions (Only for Project Manager/Admin) -->
+    <div class="flex gap-1.5 pt-2 border-t border-outline-variant/50 opacity-0 group-hover:opacity-100 transition-opacity">
+        @{
+            var isAdmin = ViewContext.HttpContext.User.IsInRole("Admin");
+            var isProjectManager = ViewContext.HttpContext.User.IsInRole("ProjectManager");
+        }
+        
+        @if (isAdmin || isProjectManager)
+        {
+            <a href="@Url.Action("Edit", "Task", new { id = Model.Id })"
+               title="Edit task"
+               class="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-bold text-primary hover:bg-primary-container rounded-lg transition-colors">
+                <span class="material-symbols-outlined" style="font-size:14px">edit</span>
+                Edit
+            </a>
+
+            <form asp-controller="Task" asp-action="Delete" method="post" style="display:inline; flex:1">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="projectId" value="@Model.ProjectId" />
+                <button type="submit"
+                        title="Delete task"
+                        onclick="return confirm('Delete this task?')"
+                        class="w-full flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-bold text-error hover:bg-error-container rounded-lg transition-colors">
+                    <span class="material-symbols-outlined" style="font-size:14px">delete</span>
+                    Delete
+                </button>
+            </form>
+        }
+        else
+        {
+            <div class="flex-1 text-center text-[10px] text-outline py-1.5">
+                Members can only drag their tasks
+            </div>
+        }
+    </div>
+</div>

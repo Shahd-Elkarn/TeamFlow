@@ -16,15 +16,18 @@ namespace TeamFlow.MVC.Controllers
     {
         private readonly ITaskService _taskService;
         private readonly IProjectService _projectService;
+        private readonly IActivityLogService _activityLogService;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IHubContext<NotificationHub> _hubContext;
         public TaskController(ITaskService taskService,
             IProjectService projectService,
+            IActivityLogService activityLogService,
             UserManager<ApplicationUser> userManager,
             IHubContext<NotificationHub> hubContext)
         {
             _taskService = taskService;
             _projectService = projectService;
+            _activityLogService = activityLogService;
             _userManager = userManager;
             _hubContext = hubContext;
         }
@@ -48,12 +51,17 @@ namespace TeamFlow.MVC.Controllers
 
             var userId = _userManager.GetUserId(User)!;
 
+            // Check if user is member of project
+            var isMember = await _projectService.IsUserMemberAsync(projectId, userId);
+            if (!isMember) return Forbid();
+
             var allTasks = (await _taskService.GetProjectTasksAsync(projectId)).ToList();
+            var userRole = await _projectService.GetUserRoleInProjectAsync(projectId, userId);
+            var isProjectManager = await _projectService.IsUserProjectManagerInProjectAsync(projectId, userId);
 
-
-            var userTasks = allTasks
-                .Where(t => t.AssignedToId == userId)
-                .ToList();
+            // If ProjectManager, show all tasks. If Member, show only assigned tasks
+            var tasksToShow = isProjectManager ? allTasks 
+                : allTasks.Where(t => t.AssignedToId == userId).ToList();
 
             var members = await _projectService.GetProjectMembersAsync(projectId);
 
@@ -61,11 +69,13 @@ namespace TeamFlow.MVC.Controllers
             {
                 ProjectId = projectId,
                 ProjectName = project.Name,
-                TodoTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.ToDo).ToList(),
-                InProgressTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.InProgress).ToList(),
-                InReviewTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.InReview).ToList(),
-                DoneTasks = userTasks.Where(t => t.Status == ProjectTaskStatus.Done).ToList(),
-                TeamMembers = members.Select(m => m.User).ToList()
+                TodoTasks = tasksToShow.Where(t => t.Status == ProjectTaskStatus.ToDo).ToList(),
+                InProgressTasks = tasksToShow.Where(t => t.Status == ProjectTaskStatus.InProgress).ToList(),
+                InReviewTasks = tasksToShow.Where(t => t.Status == ProjectTaskStatus.InReview).ToList(),
+                DoneTasks = tasksToShow.Where(t => t.Status == ProjectTaskStatus.Done).ToList(),
+                TeamMembers = members.Select(m => m.User).ToList(),
+                UserRole = userRole,
+                IsProjectManager = isProjectManager
             };
 
             return View(vm);
@@ -76,6 +86,12 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────
         public async Task<IActionResult> Create(int projectId)
         {
+            var userId = _userManager.GetUserId(User)!;
+
+            // Check if user is ProjectManager or Admin in project
+            var isAuthorized = await _projectService.IsUserProjectManagerInProjectAsync(projectId, userId);
+            if (!isAuthorized) return Forbid();
+
             var members = await _projectService.GetProjectMembersAsync(projectId);
             ViewBag.Members = members.Select(m => m.User).ToList();
 
@@ -100,6 +116,12 @@ namespace TeamFlow.MVC.Controllers
                 return View(vm);
             }
 
+            var userId = _userManager.GetUserId(User)!;
+
+            // Check if user is ProjectManager or Admin in project
+            var isAuthorized = await _projectService.IsUserProjectManagerInProjectAsync(vm.ProjectId, userId);
+            if (!isAuthorized) return Forbid();
+
             var currentUserId = _userManager.GetUserId(User)!;
 
             var task = new ProjectTask
@@ -115,15 +137,29 @@ namespace TeamFlow.MVC.Controllers
                 CreatedAt = DateTime.UtcNow
             };
 
+            // Validate task
+            if (!task.IsValid(out var error))
+            {
+                ModelState.AddModelError("", error ?? "Invalid task data");
+                var members = await _projectService.GetProjectMembersAsync(vm.ProjectId);
+                ViewBag.Members = members.Select(m => m.User).ToList();
+                return View(vm);
+            }
+
             await _taskService.CreateTaskAsync(task);
 
-            // If a user was assigned, send notification
-            //if (!string.IsNullOrEmpty(vm.AssignedToId))
-            //    await _taskService.AssignTaskAsync(task.Id, vm.AssignedToId);
+            // Log activity
+            var currentUser = await _userManager.GetUserAsync(User);
+            await _activityLogService.LogActivityAsync(
+                currentUserId,
+                $"created task: {task.Title}",
+                "Task",
+                task.Id,
+                vm.ProjectId
+            );
 
             if (!string.IsNullOrEmpty(vm.AssignedToId))
             {
-                var currentUser = await _userManager.GetUserAsync(User);
                 var project = await _projectService.GetProjectByIdAsync(vm.ProjectId);
 
                 await _hubContext.Clients
@@ -160,6 +196,13 @@ namespace TeamFlow.MVC.Controllers
             var task = await _taskService.GetTaskDetailsAsync(id);
             if (task is null) return NotFound();
 
+            var userId = _userManager.GetUserId(User)!;
+            var userRole = await _projectService.GetUserRoleInProjectAsync(task.ProjectId, userId);
+
+            // Check if user can edit this task
+            var canEdit = await _taskService.CanUserEditTaskAsync(id, userId, User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "Member", userRole ?? MemberRole.Member);
+            if (!canEdit) return Forbid();
+
             var members = await _projectService.GetProjectMembersAsync(task.ProjectId);
             ViewBag.Members = members.Select(m => m.User).ToList();
 
@@ -182,16 +225,15 @@ namespace TeamFlow.MVC.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(EditTaskViewModel vm)
-        {
-            if (!ModelState.IsValid)
+        {// Validate due date
+            var tempTask = new ProjectTask { DueDate = vm.DueDate };
+            if (!tempTask.IsValid(out var error))
             {
+                ModelState.AddModelError("", error ?? "Invalid task data");
                 var members = await _projectService.GetProjectMembersAsync(vm.ProjectId);
                 ViewBag.Members = members.Select(m => m.User).ToList();
                 return View(vm);
             }
-
-            var task = await _taskService.GetTaskDetailsAsync(vm.Id);
-            if (task is null) return NotFound();
 
             var previousAssignee = task.AssignedToId;
 
@@ -204,10 +246,32 @@ namespace TeamFlow.MVC.Controllers
 
             await _taskService.UpdateTaskAsync(task);
 
-            // Send notification if assignee changed
-            //if (!string.IsNullOrEmpty(vm.AssignedToId) && vm.AssignedToId != previousAssignee)
-            //    await _taskService.AssignTaskAsync(task.Id, vm.AssignedToId);
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                userId,
+                $"updated task: {task.Title}",
+                "Task",
+                vm.Id,
+                vm.ProjectId
+            
 
+            var userId = _userManager.GetUserId(User)!;
+            var userRole = await _projectService.GetUserRoleInProjectAsync(task.ProjectId, userId);
+
+            // Check if user can edit this task
+            var canEdit = await _taskService.CanUserEditTaskAsync(vm.Id, userId, User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "Member", userRole ?? MemberRole.Member);
+            if (!canEdit) return Forbid();
+
+            var previousAssignee = task.AssignedToId;
+
+            task.Title = vm.Title;
+            task.Description = vm.Description;
+            task.Priority = vm.Priority;
+            task.Status = vm.Status;
+            task.DueDate = vm.DueDate;
+            task.AssignedToId = vm.AssignedToId;
+
+            await _taskService.UpdateTaskAsync(task);
 
             if (!string.IsNullOrEmpty(vm.AssignedToId) && vm.AssignedToId != previousAssignee)
             {
@@ -222,6 +286,16 @@ namespace TeamFlow.MVC.Controllers
             return RedirectToAction(nameof(Kanban), new { projectId = vm.ProjectId });
         }
 
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                userId,
+                $"deleted task: {task.Title}",
+                "Task",
+                id,
+                projectId
+            );
+
+
         // ─────────────────────────────────────────
         // POST: /Task/Delete
         // ─────────────────────────────────────────
@@ -229,6 +303,16 @@ namespace TeamFlow.MVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id, int projectId)
         {
+            var task = await _taskService.GetTaskDetailsAsync(id);
+            if (task is null) return NotFound();
+
+            var userId = _userManager.GetUserId(User)!;
+            var userRole = await _projectService.GetUserRoleInProjectAsync(projectId, userId);
+
+            // Check if user can delete this task
+            var canDelete = await _taskService.CanUserDeleteTaskAsync(id, userId, User.FindFirst("http://schemas.microsoft.com/ws/2008/06/identity/claims/role")?.Value ?? "Member", userRole ?? MemberRole.Member);
+            if (!canDelete) return Forbid();
+
             await _taskService.DeleteTaskAsync(id);
             return RedirectToAction(nameof(Kanban), new { projectId });
         }
@@ -241,15 +325,32 @@ namespace TeamFlow.MVC.Controllers
         {
             if (request is null) return BadRequest();
 
+            var task = await _taskService.GetTaskDetailsAsync(request.TaskId);
+            if (task is null) return NotFound();
+
+            varLog activity
+            await _activityLogService.LogActivityAsync(
+                userId,
+                $"changed task status to {request.NewStatus}",
+                "Task",
+                request.TaskId,
+                task.ProjectId
+            );
+
+            //  userId = _userManager.GetUserId(User)!;
+            var userRole = await _projectService.GetUserRoleInProjectAsync(task.ProjectId, userId);
+            var isProjectManager = await _projectService.IsUserProjectManagerInProjectAsync(task.ProjectId, userId);
+
+            // Member can only update their own assigned tasks
+            if (userRole == MemberRole.Member && task.AssignedToId != userId)
+                return Forbid();
+
             await _taskService.UpdateTaskStatusAsync(request.TaskId, request.NewStatus);
 
-            // ── Phase 8: uncomment when ProjectHub is ready ──────────────
-            // var task = await _taskService.GetTaskDetailsAsync(request.TaskId);
-            // if (task is not null)
-            //     await _hubContext.Clients
-            //         .Group($"project-{task.ProjectId}")
-            //         .SendAsync("TaskStatusChanged", task.Id, request.NewStatus.ToString());
-            // ─────────────────────────────────────────────────────────────
+            // Broadcast status change to all clients in the project
+            await _hubContext.Clients
+                .Group($"project-{task.ProjectId}")
+                .SendAsync("TaskStatusChanged", task.Id, (int)request.NewStatus);
 
             return Ok(new { success = true });
         }

@@ -5,6 +5,9 @@
     ViewData["Title"] = "My Tasks";
 }
 
+<!-- Real-time hooks for SignalR -->
+<input type="hidden" id="task-index-page" value="true" />
+
 <div class="max-w-5xl mx-auto px-4 py-8">
 
     <!-- Header -->
@@ -15,14 +18,13 @@
 
     @if (!Model.Any())
     {
-        <div class="text-center py-20 text-outline">
+        <div class="text-center py-20 text-outline" id="empty-state">
             <span class="material-symbols-outlined text-5xl">task_alt</span>
             <p class="mt-4 text-lg">No tasks assigned to you yet</p>
         </div>
     }
-    else
-    {
-        <div class="space-y-3">
+
+    <div class="space-y-3" id="task-list">
             @foreach (var task in Model)
             {
                 var priorityClass = task.Priority switch
@@ -51,7 +53,8 @@
                 <a asp-action="Kanban" asp-route-projectId="@task.ProjectId"
                    class="block bg-white rounded-xl border border-outline-variant/20 
                           shadow-sm hover:shadow-md hover:border-primary/20 
-                          transition-all p-4 cursor-pointer">
+                          transition-all p-4 cursor-pointer"
+                   id="task-row-@task.Id">
                     <div class="flex items-center justify-between gap-4">
                         
                         <!-- Title + Project -->
@@ -71,7 +74,8 @@
                         </span>
 
                         <!-- Status Badge -->
-                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full @statusClass">
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full @statusClass"
+                              id="status-@task.Id">
                             @task.Status
                         </span>
 
@@ -89,6 +93,5 @@
                     </div>
                 </a>
             }
-        </div>
-    }
+    </div>
 </div>

@@ -102,3 +102,21 @@ C:\Users\Eng.Fatma\Documents\Team Flow\TeamFlow.Repository\obj\Debug\net10.0\ref
 C:\Users\Eng.Fatma\Documents\Team Flow\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.pdb
 C:\Users\Eng.Fatma\Documents\Team Flow\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.genruntimeconfig.cache
 C:\Users\Eng.Fatma\Documents\Team Flow\TeamFlow.Repository\obj\Debug\net10.0\ref\TeamFlow.Repository.dll
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.deps.json
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.runtimeconfig.json
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.dll
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Repository.pdb
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Core.dll
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\bin\Debug\net10.0\TeamFlow.Core.pdb
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.csproj.AssemblyReference.cache
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.AssemblyInfoInputs.cache
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.AssemblyInfo.cs
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.csproj.CoreCompileInputs.cache
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.sourcelink.json
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.786F725E.Up2Date
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.dll
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\refint\TeamFlow.Repository.dll
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.pdb
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\TeamFlow.Repository.genruntimeconfig.cache
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.Repository\obj\Debug\net10.0\ref\TeamFlow.Repository.dll

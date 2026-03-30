@@ -184,45 +184,146 @@
             if (badge) {
                 const count = parseInt(badge.innerText || "0") + 1;
                 badge.innerText = count;
-                badge.classList.remove("d-none");
+                badge.classList.remove("hidden");
+                
+                // Add notification to panel
+                const notifList = document.getElementById("notificationList");
+                if (notifList) {
+                    // Remove "no notifications" message if it exists
+                    const emptyMsg = notifList.querySelector('[class*="text-center"]');
+                    if (emptyMsg && emptyMsg.textContent.includes("No new")) {
+                        emptyMsg.remove();
+                    }
+
+                    const notifItem = document.createElement("div");
+                    notifItem.className = "px-4 py-3 border-b border-slate-100 hover:bg-surface-container-low transition-colors cursor-pointer";
+                    notifItem.innerHTML = `
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-base mt-0.5">notifications_active</span>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-on-surface font-medium line-clamp-2">${data.message}</p>
+                                <p class="text-xs text-outline mt-1">Just now</p>
+                            </div>
+                        </div>
+                    `;
+                    if (data.link) {
+                        notifItem.onclick = () => window.location.href = data.link;
+                    }
+                    notifList.insertAdjacentElement("afterbegin", notifItem);
+                }
             }
         });
 
         connection.on("TaskAdded", (data) => {
+            console.log("TaskAdded event received:", data);
+            
+            // Update Kanban board if on Kanban page
             const todoColumn = document.getElementById("todo-column");
-            if (!todoColumn) return;
+            if (todoColumn) {
+                // Remove empty state message if exists
+                const emptyStates = todoColumn.querySelectorAll(".flex.flex-col.items-center.justify-center");
+                emptyStates.forEach(el => {
+                    if (el.textContent.includes("No tasks")) {
+                        el.remove();
+                    }
+                });
 
-            const empty = todoColumn.querySelector(".col-empty");
-            if (empty) empty.remove();
+                // Create task card HTML
+                const priorityClass = {
+                    "Critical": "text-red-600",
+                    "High":     "text-orange-600",
+                    "Medium":   "text-yellow-600",
+                    "Low":      "text-green-600"
+                }[data.priority] || "text-yellow-600";
 
-            const priorityClass = {
-                "Critical": "priority-critical",
-                "High":     "priority-high",
-                "Medium":   "priority-medium",
-                "Low":      "priority-low"
-            }[data.priority] || "priority-medium";
+                const card = `
+                    <div class="task-card" data-task-id="${data.taskId}" id="task-${data.taskId}" draggable="true">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold ${priorityClass} uppercase">${data.priority || 'Medium'}</span>
+                        </div>
+                        <p class="text-sm font-medium text-on-surface mb-3">${data.title || 'Untitled Task'}</p>
+                        <div class="text-xs text-outline">Just added</div>
+                    </div>`;
 
-            const card = `
-                <div class="task-card" data-task-id="${data.taskId}" id="task-${data.taskId}">
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                        <span class="priority-badge ${priorityClass}">${data.priority}</span>
-                    </div>
-                    <p class="task-title">${data.title}</p>
-                    <div class="task-footer">
-                        <span class="task-due">
-                            <i class="bi bi-clock"></i> Just now
-                        </span>
-                    </div>
-                </div>`;
+                todoColumn.insertAdjacentHTML("beforeend", card);
+                
+                // Re-setup drag and drop for new card
+                const newCard = todoColumn.querySelector(`[data-task-id="${data.taskId}"]`);
+                if (newCard && window.setupDragAndDrop) {
+                    newCard.addEventListener('dragstart', window.handleDragStart);
+                    newCard.addEventListener('dragend', window.handleDragEnd);
+                }
+            }
+            
+            // Update task list on Index page
+            const taskList = document.getElementById("task-list");
+            if (taskList) {
+                console.log("Refreshing task list on Index page");
+                // Could add the new task row here if needed
+            }
+        });
 
-            todoColumn.insertAdjacentHTML("beforeend", card);
+        connection.on("TaskStatusChanged", (taskId, newStatus) => {
+            console.log(`TaskStatusChanged: taskId=${taskId}, newStatus=${newStatus}`);
+            
+            const statusLabels = {
+                0: "To Do",
+                1: "In Progress",
+                2: "In Review",
+                3: "Done"
+            };
 
-            const counter = document.getElementById("count-todo");
-            if (counter) counter.textContent = parseInt(counter.textContent || "0") + 1;
+            const columnMap = {
+                0: "todo-column",
+                1: "inprogress-column",
+                2: "inreview-column",
+                3: "done-column"
+            };
+
+            const targetColumnId = columnMap[newStatus];
+            const taskCard = document.getElementById(`task-${taskId}`);
+
+            if (taskCard && targetColumnId) {
+                // Get the target column
+                const targetColumn = document.getElementById(targetColumnId);
+                if (targetColumn) {
+                    // Remove empty state if exists
+                    const emptyStates = targetColumn.querySelectorAll(".flex.flex-col.items-center.justify-center");
+                    emptyStates.forEach(el => {
+                        if (el.textContent.includes("No")) {
+                            el.remove();
+                        }
+                    });
+                    
+                    // Move card to new column
+                    targetColumn.appendChild(taskCard);
+                    
+                    // Visual feedback
+                    taskCard.style.animation = "pulse 0.5s";
+                    setTimeout(() => taskCard.style.animation = "", 500);
+                    
+                    console.log(`Task ${taskId} moved to ${targetColumnId}`);
+                }
+            }
+
+            // Update status badge on Index page
+            const statusEl = document.getElementById(`status-${taskId}`);
+            if (statusEl) {
+                const statusClasses = {
+                    0: "bg-slate-100 text-slate-600",
+                    1: "bg-blue-100 text-blue-600",
+                    2: "bg-amber-100 text-amber-600",
+                    3: "bg-green-100 text-green-600"
+                };
+
+                statusEl.textContent = statusLabels[newStatus] || newStatus;
+                statusEl.className = `text-[11px] font-bold px-2.5 py-1 rounded-full ${statusClasses[newStatus] || "bg-gray-100 text-gray-600"}`;
+            }
         });
 
         connection.start()
             .then(() => {
+                console.log("SignalR connected!");
                 const projectId = document.getElementById("kanban-project-id")?.value;
                 if (projectId) {
                     connection.invoke("JoinProject", parseInt(projectId))
@@ -251,6 +352,46 @@
 
             setTimeout(() => document.getElementById(id)?.remove(), 6000);
         }
+
+        // Notification panel toggle
+        function toggleNotifications() {
+            const panel = document.getElementById("notificationPanel");
+            const menu = document.getElementById("notificationMenu");
+            
+            if (panel.classList.contains("hidden")) {
+                panel.classList.remove("hidden");
+            } else {
+                panel.classList.add("hidden");
+            }
+        }
+
+        // User menu toggle
+        function toggleUserMenu() {
+            const dropdown = document.getElementById("userDropdown");
+            if (dropdown) {
+                dropdown.classList.toggle("hidden");
+            }
+        }
+
+        // Close notification panel when clicking outside
+        document.addEventListener("click", function(event) {
+            const menu = document.getElementById("notificationMenu");
+            if (menu && !menu.contains(event.target)) {
+                const panel = document.getElementById("notificationPanel");
+                if (panel) {
+                    panel.classList.add("hidden");
+                }
+            }
+
+            // Close user menu when clicking outside
+            const userMenu = document.getElementById("userMenu");
+            if (userMenu && !userMenu.contains(event.target)) {
+                const dropdown = document.getElementById("userDropdown");
+                if (dropdown) {
+                    dropdown.classList.add("hidden");
+                }
+            }
+        });
     </script>
 
 </body>

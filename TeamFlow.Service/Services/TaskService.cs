@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
-
+using TeamFlow.Core.Enums;
 
 namespace TeamFlow.Service.Services
 {
@@ -27,7 +27,7 @@ namespace TeamFlow.Service.Services
         public async Task CreateTaskAsync(ProjectTask task)
         {
             task.CreatedAt = DateTime.UtcNow;
-            task.Status = Core.Enums.ProjectTaskStatus.ToDo;
+            task.Status = ProjectTaskStatus.ToDo;
             await _taskRepo.AddAsync(task);
             await _taskRepo.SaveChangesAsync();
         }
@@ -46,7 +46,7 @@ namespace TeamFlow.Service.Services
             await _taskRepo.SaveChangesAsync();
         }
 
-        public async Task UpdateTaskStatusAsync(int taskId, Core.Enums.ProjectTaskStatus status)
+        public async Task UpdateTaskStatusAsync(int taskId, ProjectTaskStatus status)
         {
             var task = await _taskRepo.GetByIdAsync(taskId);
             if (task is null) return;
@@ -70,10 +70,50 @@ namespace TeamFlow.Service.Services
             });
 
         }
+        
         public Task<IEnumerable<ProjectTask>> GetTasksByUserIdAsync(string userId)
-    => _taskRepo.GetTasksByAssignedUserAsync(userId);
+            => _taskRepo.GetTasksByAssignedUserAsync(userId);
 
         public Task<IEnumerable<ProjectTask>> GetUserTasksAsync(string userId)
-   => _taskRepo.GetTasksByUserIdAsync(userId);
+            => _taskRepo.GetTasksByUserIdAsync(userId);
+
+        public async Task<bool> CanUserEditTaskAsync(int taskId, string userId, string userRole, MemberRole memberRole)
+        {
+            // Admin يقدر يعدّل أي مهمة
+            if (userRole == "Admin")
+                return true;
+
+            var task = await _taskRepo.GetByIdAsync(taskId);
+            if (task is null)
+                return false;
+
+            // ProjectManager يقدر يعدّل أي مهمة في المشروع
+            if (memberRole == MemberRole.Admin || memberRole == MemberRole.ProjectManager)
+                return true;
+
+            // Member يقدر يعدّل المهام المعينة له بس
+            if (memberRole == MemberRole.Member && task.AssignedToId == userId)
+                return true;
+
+            return false;
+        }
+
+        public async Task<bool> CanUserDeleteTaskAsync(int taskId, string userId, string userRole, MemberRole memberRole)
+        {
+            // Admin يقدر يحذف أي مهمة
+            if (userRole == "Admin")
+                return true;
+
+            var task = await _taskRepo.GetByIdAsync(taskId);
+            if (task is null)
+                return false;
+
+            // ProjectManager يقدر يحذف أي مهمة في المشروع
+            if (memberRole == MemberRole.Admin || memberRole == MemberRole.ProjectManager)
+                return true;
+
+            // Member لا يقدر يحذف المهام
+            return false;
+        }
     }
 }

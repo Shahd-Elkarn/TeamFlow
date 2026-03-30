@@ -1,0 +1,180 @@
+@model TeamFlow.Core.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Profile — " + (Model?.FullName ?? "User");
+    var isOwnProfile = (bool?)ViewBag.IsOwnProfile ?? false;
+    var roles = (IList<string>?)ViewBag.Roles ?? new List<string>();
+}
+
+<div class="max-w-2xl mx-auto px-4 py-8 space-y-6">
+
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-sm text-outline mb-6">
+        <a asp-action="Index" asp-controller="Home" class="hover:text-primary transition-colors">Home</a>
+        <span class="material-symbols-outlined text-base">chevron_right</span>
+        <span class="text-on-surface font-medium">Profile</span>
+    </div>
+
+    <!-- Profile Header Card -->
+    <div class="bg-white rounded-2xl border border-outline-variant/20 shadow-sm overflow-hidden">
+        <!-- Background Banner -->
+        <div class="h-32 bg-gradient-to-r from-primary to-primary-container"></div>
+
+        <!-- Profile Content -->
+        <div class="px-8 py-6 relative">
+            <!-- Avatar -->
+            <div class="absolute -top-16 left-8">
+                @if (!string.IsNullOrEmpty(Model?.AvatarUrl))
+                {
+                    <img src="@Model.AvatarUrl" 
+                         alt="@Model?.FullName" 
+                         class="w-32 h-32 rounded-2xl border-4 border-white object-cover shadow-lg" />
+                }
+                else
+                {
+                    var initials = string.Concat((Model?.FullName ?? "U").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => w[0].ToString().ToUpper()));
+                    <div class="w-32 h-32 rounded-2xl border-4 border-white bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+                        @initials
+                    </div>
+                }
+            </div>
+
+            <!-- Profile Info -->
+            <div class="ml-40 pt-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h1 class="text-3xl font-bold text-on-surface">@Model?.FullName</h1>
+                        <p class="text-sm text-outline mt-1">@Model?.Email</p>
+                        @if (!string.IsNullOrEmpty(Model?.Bio))
+                        {
+                            <p class="text-sm text-on-surface-variant mt-3 max-w-xl">@Model.Bio</p>
+                        }
+                        
+                        <!-- Roles -->
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            @foreach (var role in roles)
+                            {
+                                var roleColor = role switch
+                                {
+                                    "Admin" => "bg-error-container text-on-error-container",
+                                    "ProjectManager" => "bg-secondary-container text-on-secondary-container",
+                                    _ => "bg-surface-container text-on-surface-variant"
+                                };
+                                <span class="px-3 py-1 rounded-full text-xs font-bold @roleColor">@role</span>
+                            }
+                        </div>
+                    </div>
+
+                    @if (isOwnProfile)
+                    {
+                        <a asp-action="EditProfile" 
+                           class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary text-sm font-bold hover:opacity-90 transition-opacity shadow-sm flex-shrink-0">
+                            <span class="material-symbols-outlined">edit</span>
+                            Edit Profile
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Info Section -->
+    <div class="bg-white rounded-2xl border border-outline-variant/20 shadow-sm p-8">
+        <h2 class="text-xl font-bold text-on-surface mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined">account_circle</span>
+            Account Information
+        </h2>
+
+        <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Full Name</p>
+                    <p class="text-sm text-on-surface font-medium">@Model?.FullName</p>
+                </div>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Email</p>
+                    <p class="text-sm text-on-surface font-medium">@Model?.Email</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Member Since</p>
+                    <p class="text-sm text-on-surface font-medium">@Model?.CreatedAt.ToString("MMMM dd, yyyy")</p>
+                </div>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Last Updated</p>
+                    <p class="text-sm text-on-surface font-medium">@Model?.LastSeen?.ToString("MMMM dd, yyyy 'at' h:mm tt") ?? "Never"</p>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model?.Bio))
+            {
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Bio</p>
+                    <p class="text-sm text-on-surface-variant line-clamp-3">@Model.Bio</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- User Roles Section (Admin only) -->
+    @if ((bool?)ViewBag.IsAdmin ?? false)
+    {
+        <div class="bg-white rounded-2xl border border-outline-variant/20 shadow-sm p-8">
+            <h2 class="text-xl font-bold text-on-surface mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined">security</span>
+                Role Information
+            </h2>
+
+            <div class="space-y-3">
+                @foreach (var role in roles)
+                {
+                    var roleDescription = role switch
+                    {
+                        "Admin" => "Full system access, can manage users and roles",
+                        "ProjectManager" => "Can create projects and manage team tasks",
+                        "Member" => "Can participate in assigned projects and tasks",
+                        _ => "No description available"
+                    };
+                    
+                    var roleIcon = role switch
+                    {
+                        "Admin" => "shield_admin",
+                        "ProjectManager" => "folder_special",
+                        "Member" => "person",
+                        _ => "help"
+                    };
+
+                    <div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low">
+                        <span class="material-symbols-outlined flex-shrink-0 text-primary">@roleIcon</span>
+                        <div>
+                            <p class="text-sm font-bold text-on-surface">@role</p>
+                            <p class="text-xs text-outline mt-1">@roleDescription</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Back Button -->
+    <div class="flex items-center gap-3">
+        <a asp-action="Index" asp-controller="Home"
+           class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface text-sm font-bold hover:bg-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+<style>
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+    
+    .animate-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+</style>

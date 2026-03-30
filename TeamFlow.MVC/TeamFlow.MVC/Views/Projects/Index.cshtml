@@ -150,9 +150,12 @@
                 <button class="bg-white px-4 py-2 rounded-xl text-primary font-semibold text-sm shadow-sm border border-slate-100 hover:shadow-md transition-all flex items-center gap-2">
                     <span class="material-symbols-outlined text-lg">filter_list</span> Filters
                 </button>
-                <a asp-action="Create" class="bg-gradient-to-br from-primary to-primary-container text-white px-5 py-2 rounded-xl font-semibold text-sm shadow-md hover:scale-[1.02] transition-all flex items-center gap-2">
-                    <span class="material-symbols-outlined text-lg">add</span> New Project
-                </a>
+                @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+                {
+                    <a asp-action="Create" class="bg-gradient-to-br from-primary to-primary-container text-white px-5 py-2 rounded-xl font-semibold text-sm shadow-md hover:scale-[1.02] transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined text-lg">add</span> New Project
+                    </a>
+                }
             </div>
         </div>
 
@@ -160,10 +163,10 @@
         <div class="mb-8 flex flex-wrap items-center justify-between gap-4 p-4 bg-surface-container-low rounded-2xl">
             <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest mr-2">Quick Filters</span>
-                <button class="px-4 py-1.5 rounded-full bg-primary text-white text-xs font-semibold shadow-sm transition-all">All Projects</button>
-                <button class="px-4 py-1.5 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-100 hover:bg-slate-50 transition-all">Active</button>
-                <button class="px-4 py-1.5 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-100 hover:bg-slate-50 transition-all">On Hold</button>
-                <button class="px-4 py-1.5 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-100 hover:bg-slate-50 transition-all">Completed</button>
+                <button class="filter-btn px-4 py-1.5 rounded-full bg-primary text-white text-xs font-semibold shadow-sm transition-all" data-filter="all">All Projects</button>
+                <button class="filter-btn px-4 py-1.5 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-100 hover:bg-slate-50 transition-all" data-filter="Active">Active</button>
+                <button class="filter-btn px-4 py-1.5 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-100 hover:bg-slate-50 transition-all" data-filter="OnHold">On Hold</button>
+                <button class="filter-btn px-4 py-1.5 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-100 hover:bg-slate-50 transition-all" data-filter="Completed">Completed</button>
             </div>
             <div class="relative">
                 <select class="appearance-none bg-white border-none rounded-lg py-1.5 pl-3 pr-8 text-xs font-medium text-slate-600 focus:ring-1 focus:ring-primary/20 shadow-sm cursor-pointer">
@@ -185,9 +188,16 @@
                 </div>
                 <h3 class="text-2xl font-bold text-on-surface font-headline mb-2">No Projects Yet</h3>
                 <p class="text-slate-500 text-sm max-w-sm mb-8">Begin your architectural ledger by creating your first project. Organize your workflow and collaborate with your team.</p>
-                <a asp-action="Create" class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3 rounded-xl font-bold shadow-md hover:scale-[1.02] transition-all flex items-center gap-2">
-                    <span class="material-symbols-outlined">add</span> Create First Project
-                </a>
+                @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+                {
+                    <a asp-action="Create" class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3 rounded-xl font-bold shadow-md hover:scale-[1.02] transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined">add</span> Create First Project
+                    </a>
+                }
+                else
+                {
+                    <p class="text-slate-400 text-sm">You don't have permission to create projects. Contact your administrator.</p>
+                }
             </div>
         }
         else
@@ -196,7 +206,8 @@
                 @foreach (var project in Model)
                 {
                     <!-- Project Card -->
-                    <div class="project-card bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-slate-50 hover:shadow-lg hover:border-primary/10 transition-all duration-300 flex flex-col">
+                    <div class="project-card bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-slate-50 hover:shadow-lg hover:border-primary/10 transition-all duration-300 flex flex-col"
+                         data-status="@project.Status">
                         <!-- Card Color Accent Bar -->
                         <div class="h-1.5 w-full @(project.Status == TeamFlow.Core.Enums.ProjectStatus.Active ? "bg-gradient-to-r from-primary to-primary-container" : project.Status == TeamFlow.Core.Enums.ProjectStatus.OnHold ? "bg-gradient-to-r from-amber-400 to-amber-500" : "bg-gradient-to-r from-green-400 to-green-500")"></div>
 
@@ -335,11 +346,52 @@
                 <div class="col-span-12 md:col-span-3 bg-surface-container-high p-6 rounded-3xl flex flex-col items-center justify-center text-center">
                     <span class="material-symbols-outlined text-4xl text-slate-300 mb-2">add_circle</span>
                     <p class="text-slate-500 text-sm mb-4">Ready to start a new workflow?</p>
-                    <a asp-action="Create" class="bg-primary text-white px-6 py-2 rounded-xl text-xs font-bold hover:opacity-90 transition-opacity">New Project</a>
+                    @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+                    {
+                        <a asp-action="Create" class="bg-primary text-white px-6 py-2 rounded-xl text-xs font-bold hover:opacity-90 transition-opacity">New Project</a>
+                    }
+                    else
+                    {
+                        <p class="text-slate-400 text-xs">Contact your administrator to create projects.</p>
+                    }
                 </div>
             </div>
         }
     </main>
+
+    <script>
+        // Project Filter Functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const filterType = this.getAttribute('data-filter');
+
+                    // Update active button styling
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-white', 'shadow-sm');
+                        btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-100', 'hover:bg-slate-50');
+                    });
+
+                    this.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-100', 'hover:bg-slate-50');
+                    this.classList.add('bg-primary', 'text-white', 'shadow-sm');
+
+                    // Filter projects
+                    projectCards.forEach(card => {
+                        const cardStatus = card.getAttribute('data-status');
+
+                        if (filterType === 'all' || cardStatus === filterType) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>

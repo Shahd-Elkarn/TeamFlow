@@ -12,6 +12,9 @@ namespace TeamFlow.MVC.ViewModels.Project
         //// ── Current logged-in user info ────────────────
         public string CurrentUserId { get; set; } = string.Empty;
         public bool IsCreator { get; set; }
+        public MemberRole? UserRole { get; set; }
+        public bool IsAdmin { get; set; }
+        public bool IsProjectManager { get; set; }
 
         //// ── Members management ─────────────────────────
         //// Users NOT yet in the project (for Add Member dropdown)

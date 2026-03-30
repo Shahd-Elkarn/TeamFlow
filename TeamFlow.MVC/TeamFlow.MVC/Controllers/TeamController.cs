@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
 using TeamFlow.MVC.ViewModels.Team;
 
@@ -12,13 +13,19 @@ namespace TeamFlow.MVC.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IEmailService _emailService;
+        private readonly IActivityLogService _activityLogService;
 
         public TeamController(
             UserManager<ApplicationUser> userManager,
-            RoleManager<IdentityRole> roleManager)
+            RoleManager<IdentityRole> roleManager,
+            IEmailService emailService,
+            IActivityLogService activityLogService)
         {
             _userManager = userManager;
             _roleManager = roleManager;
+            _emailService = emailService;
+            _activityLogService = activityLogService;
         }
 
         // ─────────────────────────────────────────────
@@ -86,6 +93,9 @@ namespace TeamFlow.MVC.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser == null) return RedirectToAction("Login", "Account");
+
             // Check if user already exists in the system
             var existingUser = await _userManager.FindByEmailAsync(model.Email);
             if (existingUser != null)
@@ -94,24 +104,28 @@ namespace TeamFlow.MVC.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            // ── Option A: Your app sends an email invitation ──────────────
-            // Uncomment and wire up your email service here:
-            // await _emailService.SendInvitationAsync(model.Email, model.Role);
+            // Send invitation email
+            var inviterName = currentUser.FullName ?? currentUser.UserName ?? "A colleague";
+            var emailSent = await _emailService.SendInvitationAsync(model.Email, inviterName, model.Role);
 
-            // ── Option B: Create the user directly (no email flow) ────────
-            // var newUser = new ApplicationUser
-            // {
-            //     UserName  = model.Email,
-            //     Email     = model.Email,
-            //     FullName  = model.Email.Split('@')[0],
-            //     CreatedAt = DateTime.UtcNow
-            // };
-            // var result = await _userManager.CreateAsync(newUser, GenerateTempPassword());
-            // if (result.Succeeded)
-            //     await _userManager.AddToRoleAsync(newUser, model.Role);
+            if (emailSent)
+            {
+                // Log activity
+                await _activityLogService.LogActivityAsync(
+                    currentUser.Id,
+                    $"invited {model.Email} as {model.Role}",
+                    "User",
+                    null,
+                    null
+                );
 
-            // For now: store invitation intent in TempData
-            TempData["Success"] = $"Invitation sent to {model.Email} as {model.Role}.";
+                TempData["Success"] = $"Invitation sent to {model.Email} as {model.Role}. They will receive an email to join.";
+            }
+            else
+            {
+                TempData["Error"] = "Failed to send invitation email. Please check email configuration.";
+            }
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -146,6 +160,15 @@ namespace TeamFlow.MVC.Controllers
             {
                 TempData["Error"] = $"Role '{model.NewRole}' does not exist.";
                 return RedirectToAction(nameof(Index));
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"changed {targetUser.FullName}'s role to {model.NewRole}",
+                "User",
+                null,
+                null
+            );
+
             }
 
             // Remove all current roles then assign new one
@@ -183,7 +206,16 @@ namespace TeamFlow.MVC.Controllers
             }
 
             var targetUser = await _userManager.FindByIdAsync(userId);
-            if (targetUser == null)
+            if (// Log activity
+                await _activityLogService.LogActivityAsync(
+                    currentUser.Id,
+                    $"removed {targetUser.FullName} from workspace",
+                    "User",
+                    null,
+                    null
+                );
+
+                targetUser == null)
             {
                 TempData["Error"] = "User not found.";
                 return RedirectToAction(nameof(Index));

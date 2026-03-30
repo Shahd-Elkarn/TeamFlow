@@ -59,21 +59,37 @@
             <span class="material-symbols-outlined">group</span>
             Team
         </a>
-        <a asp-controller="Analytics" asp-action="Index" class="@NavClass("Analytics")">
-            <span class="material-symbols-outlined">insert_chart</span>
-            Analytics
-        </a>
+        @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+        {
+            <a asp-controller="Analytics" asp-action="Index" class="@NavClass("Analytics")">
+                <span class="material-symbols-outlined">insert_chart</span>
+                Analytics
+            </a>
+        }
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="border-t border-slate-200 my-2 pt-2">
+                <a asp-controller="Admin" asp-action="Dashboard" class="@NavClass("Admin")">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                    Admin Panel
+                </a>
+            </div>
+        }
       
     </nav>
 
     <!-- New Project Button -->
-    <div class="px-2 mb-4">
-        <a asp-controller="Projects" asp-action="Create"
-           class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-3 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-primary/10 hover:shadow-primary/20 transition-all text-sm">
-            <span class="material-symbols-outlined text-sm">add</span>
-            New Project
-        </a>
-    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+    {
+        <div class="px-2 mb-4">
+            <a asp-controller="Projects" asp-action="Create"
+               class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-3 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-primary/10 hover:shadow-primary/20 transition-all text-sm">
+                <span class="material-symbols-outlined text-sm">add</span>
+                New Project
+            </a>
+        </div>
+    }
 
     <!-- User Info + Logout -->
     <div class="px-2 pt-4 border-t border-slate-200">

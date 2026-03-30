@@ -29,5 +29,13 @@ namespace TeamFlow.Repository.Repositories
                     .ThenInclude(t => t.AssignedTo)
                 .FirstOrDefaultAsync(p => p.Id == projectId);
 
+        public async Task<Project?> GetProjectWithMembersAndTasksAsync(int projectId)
+            => await _context.Projects
+                .Include(p => p.Members)
+                    .ThenInclude(m => m.User)
+                .Include(p => p.Tasks)
+                    .ThenInclude(t => t.AssignedTo)
+                .FirstOrDefaultAsync(p => p.Id == projectId);
+
     }
 }

@@ -16,6 +16,7 @@ namespace TeamFlow.Core.Interfaces
         Task AssignTaskAsync(int taskId, string userId);
         Task<IEnumerable<ProjectTask>> GetTasksByUserIdAsync(string userId);
         Task<IEnumerable<ProjectTask>> GetUserTasksAsync(string userId);
-
+        Task<bool> CanUserEditTaskAsync(int taskId, string userId, string userRole, Enums.MemberRole memberRole);
+        Task<bool> CanUserDeleteTaskAsync(int taskId, string userId, string userRole, Enums.MemberRole memberRole);
     }
 }

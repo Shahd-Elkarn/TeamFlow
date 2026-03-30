@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using TeamFlow.Core.Enums;
@@ -7,19 +8,26 @@ using TeamFlow.MVC.ViewModels.Project;
 
 namespace TeamFlow.MVC.Controllers
 {
+    [Authorize]
     public class ProjectsController : Controller
     {
         private readonly IProjectService _projectService;
         private readonly INotificationService _notificationService;
+        private readonly IActivityLogService _activityLogService;
+        private readonly IEmailService _emailService;
         private readonly UserManager<ApplicationUser> _userManager;
 
         public ProjectsController(
             IProjectService projectService,
             INotificationService notificationService,
+            IActivityLogService activityLogService,
+            IEmailService emailService,
             UserManager<ApplicationUser> userManager)
         {
             _projectService = projectService;
             _notificationService = notificationService;
+            _activityLogService = activityLogService;
+            _emailService = emailService;
             _userManager = userManager;
         }
         // ─────────────────────────────────────────────
@@ -38,6 +46,7 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         // GET: /Project/Create
         // ─────────────────────────────────────────────
+        [Authorize(Roles = "Admin,ProjectManager")]
         public IActionResult Create()
         {
             return View(new CreateProjectViewModel());
@@ -48,6 +57,7 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,ProjectManager")]
         public async Task<IActionResult> Create(CreateProjectViewModel model)
         {
             if (!ModelState.IsValid)
@@ -67,7 +77,23 @@ namespace TeamFlow.MVC.Controllers
                 CreatedById = currentUser.Id
             };
 
+            // Validate dates
+            if (!project.IsValid(out var error))
+            {
+                ModelState.AddModelError("", error ?? "Invalid project data");
+                return View(model);
+            }
+
             await _projectService.CreateProjectAsync(project, currentUser.Id);
+
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"created project",
+                "Project",
+                project.Id,
+                project.Id
+            );
 
             TempData["Success"] = "Project created successfully!";
             return RedirectToAction(nameof(Index));
@@ -81,7 +107,7 @@ namespace TeamFlow.MVC.Controllers
             var currentUser = await _userManager.GetUserAsync(User);
             if (currentUser == null) return RedirectToAction("Login", "Account");
 
-            var project = await _projectService.GetProjectDetailsAsync(id);
+            var project = await _projectService.GetProjectDetailsWithTasksAsync(id);
             if (project == null) return NotFound();
 
             // Only members or creator can view
@@ -97,12 +123,19 @@ namespace TeamFlow.MVC.Controllers
                 .Where(u => u.Id != currentUser.Id && !memberIds.Contains(u.Id))
                 .ToList();
 
+            var userRole = await _projectService.GetUserRoleInProjectAsync(id, currentUser.Id);
+            var isAdmin = await _projectService.IsUserAdminInProjectAsync(id, currentUser.Id);
+            var isProjectManager = await _projectService.IsUserProjectManagerInProjectAsync(id, currentUser.Id);
+
             var viewModel = new ProjectDetailsViewModel
             {
                 Project = project,
                 CurrentUserId = currentUser.Id,
                 IsCreator = project.CreatedById == currentUser.Id,
-                AvailableUsers = availableUsers
+                AvailableUsers = availableUsers,
+                UserRole = userRole,
+                IsAdmin = isAdmin,
+                IsProjectManager = isProjectManager
             };
 
             return View(viewModel);
@@ -119,7 +152,13 @@ namespace TeamFlow.MVC.Controllers
             var project = await _projectService.GetProjectByIdAsync(id);
             if (project == null) return NotFound();
 
-            if (project.CreatedById != currentUser.Id) return Forbid();
+            // Only Admin or creator (who is Admin) can edit
+            bool isAdmin = await _projectService.IsUserAdminInProjectAsync(id, currentUser.Id);
+            
+            // Also check for global admin role
+            bool isSystemAdmin = User.IsInRole("Admin");
+            
+            if (!isAdmin && !isSystemAdmin) return Forbid();
 
             var model = new EditProjectViewModel
             {
@@ -152,7 +191,24 @@ namespace TeamFlow.MVC.Controllers
             var project = await _projectService.GetProjectByIdAsync(id);
             if (project == null) return NotFound();
 
-            if (project.CreatedById != currentUser.Id) return Forbid();
+            // Only Admin or creator can edit
+            bool isAdmin = await _projectService.IsUserAdminInProjectAsync(id, currentUser.Id);
+            bool isSystemAdmin = User.IsInRole("Admin");
+            
+            if (!isAdmin && !isSystemAdmin) return Forbid();
+
+            // Validate date changes
+            var tempProject = new Project
+            {
+                StartDate = model.StartDate,
+                EndDate = model.EndDate
+            };
+
+            if (!tempProject.IsValid(out var error))
+            {
+                ModelState.AddModelError("", error ?? "Invalid project data");
+                return View(model);
+            }
 
             project.Name = model.Name;
             project.Description = model.Description;
@@ -161,6 +217,24 @@ namespace TeamFlow.MVC.Controllers
             project.Status = model.Status;
 
             await _projectService.UpdateProjectAsync(project);
+
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"updated project",
+                "Project",
+                id,
+                id
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"deleted project: {project.Name}",
+                "Project",
+                id,
+                id
+            );
+
+            );
 
             TempData["Success"] = "Project updated successfully!";
             return RedirectToAction(nameof(Details), new { id });
@@ -171,6 +245,7 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var currentUser = await _userManager.GetUserAsync(User);
@@ -178,8 +253,6 @@ namespace TeamFlow.MVC.Controllers
 
             var project = await _projectService.GetProjectByIdAsync(id);
             if (project == null) return NotFound();
-
-            if (project.CreatedById != currentUser.Id) return Forbid();
 
             await _projectService.DeleteProjectAsync(id);
 
@@ -201,7 +274,9 @@ namespace TeamFlow.MVC.Controllers
             var project = await _projectService.GetProjectByIdAsync(projectId);
             if (project == null) return NotFound();
 
-            if (project.CreatedById != currentUser.Id) return Forbid();
+            // Only Admin or ProjectManager can add members
+            bool isAuthorized = await _projectService.IsUserProjectManagerInProjectAsync(projectId, currentUser.Id);
+            if (!isAuthorized) return Forbid();
 
             var userToAdd = await _userManager.FindByIdAsync(userId);
             if (userToAdd == null)
@@ -220,6 +295,26 @@ namespace TeamFlow.MVC.Controllers
             await _projectService.AddMemberAsync(projectId, userId, role);
 
             // Notify the added user (Link ready for SignalR in Phase 8)
+            // Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"added {userToAdd.FullName} as {role}",
+                "ProjectMember",
+                null,
+                projectId
+            );
+
+            // Send email notification
+            if (!string.IsNullOrEmpty(userToAdd.Email))
+            {
+                await _emailService.SendNotificationAsync(
+                    userToAdd.Email,
+                    "Added to Project",
+                    $"You have been added to project <strong>{project.Name}</strong> as <strong>{role}</strong>.",
+                    Url.Action("Details", "Project", new { id = projectId }, "https") ?? ""
+                );
+            }
+
             await _notificationService.CreateNotificationAsync(new Notification
             {
                 UserId = userId,
@@ -238,7 +333,16 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> RemoveMember(int projectId, string userId)
+        publ// Log activity
+            await _activityLogService.LogActivityAsync(
+                currentUser.Id,
+                $"removed member from project",
+                "ProjectMember",
+                null,
+                projectId
+            );
+
+            ic async Task<IActionResult> RemoveMember(int projectId, string userId)
         {
             var currentUser = await _userManager.GetUserAsync(User);
             if (currentUser == null) return RedirectToAction("Login", "Account");
@@ -246,11 +350,13 @@ namespace TeamFlow.MVC.Controllers
             var project = await _projectService.GetProjectByIdAsync(projectId);
             if (project == null) return NotFound();
 
-            if (project.CreatedById != currentUser.Id) return Forbid();
+            // Only Admin or ProjectManager can remove members
+            bool isAuthorized = await _projectService.IsUserProjectManagerInProjectAsync(projectId, currentUser.Id);
+            if (!isAuthorized) return Forbid();
 
             if (userId == currentUser.Id)
             {
-                TempData["Error"] = "You cannot remove yourself as the creator.";
+                TempData["Error"] = "You cannot remove yourself from the project.";
                 return RedirectToAction(nameof(Details), new { id = projectId });
             }
 

@@ -13,6 +13,7 @@ using TaskStatus = TeamFlow.Core.Enums.ProjectTaskStatus;
 
 namespace TeamFlow.MVC.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
         private readonly IProjectService _projectService;
@@ -35,7 +36,6 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         // GET: /Home/Index  →  Dashboard
         // ─────────────────────────────────────────────
-        [Authorize]
         public async Task<IActionResult> Index()
         {
             var currentUser = await _userManager.GetUserAsync(User);

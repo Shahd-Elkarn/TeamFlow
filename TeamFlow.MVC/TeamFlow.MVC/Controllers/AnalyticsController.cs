@@ -9,6 +9,7 @@ using TeamFlow.Core.Enums;
 
 namespace TeamFlow.MVC.Controllers
 {
+    [Authorize(Roles = "Admin,ProjectManager")]
     public class AnalyticsController : Controller
     {
         private readonly IProjectService _projectService;
@@ -37,6 +38,21 @@ namespace TeamFlow.MVC.Controllers
 
             var projectList = userProjects.ToList();
             var taskList = userTasks.ToList();
+            
+            // Reload recent projects with tasks for the Timeline view
+            var recentProjectIds = projectList
+                .OrderByDescending(p => p.CreatedAt)
+                .Take(4)
+                .Select(p => p.Id)
+                .ToList();
+            
+            var recentProjectsWithTasks = new List<Project>();
+            foreach (var projectId in recentProjectIds)
+            {
+                var project = await _projectService.GetProjectDetailsWithTasksAsync(projectId);
+                if (project != null)
+                    recentProjectsWithTasks.Add(project);
+            }
 
             // ── Task status counts ─────────────────────
             var toDo = taskList.Count(t => t.Status == TaskStatus.ToDo);
@@ -112,10 +128,7 @@ namespace TeamFlow.MVC.Controllers
                 .ToList();
 
             // ── Recent projects (last 4 created) ───────
-            var recentProjects = projectList
-                .OrderByDescending(p => p.CreatedAt)
-                .Take(4)
-                .ToList();
+            // Already loaded above with tasks for the Timeline view
 
             // ── Build ViewModel ────────────────────────
             var vm = new AnalyticsViewModel
@@ -130,7 +143,7 @@ namespace TeamFlow.MVC.Controllers
                 TasksDone = done,
                 ProjectPerformances = performances,
                 UpcomingTasks = upcomingTasks,
-                RecentProjects = recentProjects,
+                RecentProjects = recentProjectsWithTasks,
                 CurrentUserName = currentUser.FullName
             };
 
