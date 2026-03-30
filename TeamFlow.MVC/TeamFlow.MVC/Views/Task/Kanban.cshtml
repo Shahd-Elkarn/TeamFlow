@@ -256,6 +256,16 @@ border-outline-variant/20 shadow-sm overflow-hidden min-w-[350px]">
     }
 
     function handleDragStart(e) {
+        const taskAssignee = this.dataset.assignedToId;
+        const isOwnTask = taskAssignee === currentUserId;
+        
+        // Only allow dragging own tasks for members, all tasks for managers
+        if (!isProjectManager && !isOwnTask) {
+            e.preventDefault();
+            alert('You can only drag your assigned tasks');
+            return;
+        }
+        
         draggedElement = this;
         this.style.opacity = '0.5';
         this.style.cursor = 'grabbing';

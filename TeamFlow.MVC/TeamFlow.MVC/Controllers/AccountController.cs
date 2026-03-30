@@ -138,7 +138,7 @@ namespace TeamFlow.MVC.Controllers
 
             await SignInWithClaimsAsync(user, model.RememberMe);
 
-            TempData["SuccessMessage"] = $"Welcome back, {user.FullName}!";
+            // Removed success message to prevent showing "Welcome back" on login page
 
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return Redirect(returnUrl);
