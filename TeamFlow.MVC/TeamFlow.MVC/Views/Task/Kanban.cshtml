@@ -50,7 +50,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 overflow-x-auto pb-4">
 
         <!-- ── TO DO Column ────────────────────────── -->
-        <div class="flex flex-col bg-white rounded-2xl border border-outline-variant/20 shadow-sm overflow-hidden min-w-[350px]">
+        <div class="flex flex-col bg-white rounded-2xl border 
+border-outline-variant/20 shadow-sm overflow-hidden min-w-[350px]">
             <!-- Column Header -->
             <div class="bg-gradient-to-r from-slate-50 to-slate-100/50 px-6 py-4 border-b border-outline-variant/20 flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -68,8 +69,8 @@
             </div>
 
             <!-- Column Body (Droppable) -->
-            <div class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[600px]" 
-                 id="todo-column" 
+            <div class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto max-h-[600px]"
+                 id="todo-column"
                  data-status="@((int)TaskStatus.ToDo)"
                  style="min-height: 200px;">
                 
@@ -109,11 +110,11 @@
             </div>
 
             <!-- Column Body (Droppable) -->
-            <div class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[600px]"
-                 id="inprogress-column"
+            <div class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto max-h-[600px]"
+                 id="todo-column"
                  data-status="@((int)TaskStatus.InProgress)"
                  style="min-height: 200px;">
-                
+            
                 @if (!Model.InProgressTasks.Any())
                 {
                     <div class="flex flex-col items-center justify-center h-32 text-center text-outline-variant">
@@ -150,11 +151,11 @@
             </div>
 
             <!-- Column Body (Droppable) -->
-            <div class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[600px]"
-                 id="inreview-column"
-                 data-status="@((int)TaskStatus.InReview)"
-                 style="min-height: 200px;">
-                
+            
+            <div class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto max-h-[600px]"
+                     id="todo-column"
+                     data-status="@((int)TaskStatus.InReview)"
+                     style="min-height: 200px;">
                 @if (!Model.InReviewTasks.Any())
                 {
                     <div class="flex flex-col items-center justify-center h-32 text-center text-outline-variant">
@@ -191,11 +192,11 @@
             </div>
 
             <!-- Column Body (Droppable) -->
-            <div class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[600px]"
-                 id="done-column"
-                 data-status="@((int)TaskStatus.Done)"
-                 style="min-height: 200px;">
-                
+            
+                <div class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto max-h-[600px]"
+                     id="todo-column"
+                     data-status="@((int)TaskStatus.Done)"
+                     style="min-height: 200px;">
                 @if (!Model.DoneTasks.Any())
                 {
                     <div class="flex flex-col items-center justify-center h-32 text-center text-outline-variant">

@@ -306,15 +306,18 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <!-- Add Task → opens Create page, returnUrl = this Details page -->
-                    <a asp-controller="Task" asp-action="Create"
-                       asp-route-projectId="@Model.Project.Id"
-                       asp-route-returnUrl="@Url.Action("Details", "Project", new { id = Model.Project.Id })"
-                       class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl
+                    @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+                    {
+                        <a asp-controller="Task" asp-action="Create"
+                        asp-route-projectId="@Model.Project.Id"
+                        asp-route-returnUrl="@Url.Action("Details", "Project", new { id = Model.Project.Id })"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl
                               bg-primary text-on-primary text-[10px] font-bold
                               hover:bg-primary-container transition-colors">
-                        <span class="material-symbols-outlined text-sm">add_task</span>
-                        Add Task
-                    </a>
+                            <span class="material-symbols-outlined text-sm">add_task</span>
+                            Add Task
+                        </a>
+                    }
                 </div>
             </div>
 

@@ -8,7 +8,8 @@ using TeamFlow.MVC.ViewModels.Team;
 
 namespace TeamFlow.MVC.Controllers
 {
-    [Authorize]
+    
+    [Authorize(Roles = "Admin,ProjectManager")]
     public class TeamController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;

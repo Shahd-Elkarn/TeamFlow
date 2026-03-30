@@ -9,7 +9,7 @@ using TeamFlow.Core.Enums;
 
 namespace TeamFlow.MVC.Controllers
 {
-    [Authorize(Roles = "Admin,ProjectManager")]
+    [Authorize]
     public class AnalyticsController : Controller
     {
         private readonly IProjectService _projectService;

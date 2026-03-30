@@ -55,18 +55,19 @@
                   style="@(currentController == "Task" ? "font-variation-settings:'FILL' 1;" : "")">assignment</span>
             Tasks
         </a>
-        <a asp-action="Index" asp-controller="Team" class="@NavClass("Team")">
-            <span class="material-symbols-outlined">group</span>
-            Team
-        </a>
         @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
         {
-            <a asp-controller="Analytics" asp-action="Index" class="@NavClass("Analytics")">
+
+            <a asp-action="Index" asp-controller="Team" class="@NavClass("Team")">
+                <span class="material-symbols-outlined">group</span>
+                Team
+            </a>
+        }
+        <a asp-controller="Analytics" asp-action="Index" class="@NavClass("Analytics")">
                 <span class="material-symbols-outlined">insert_chart</span>
                 Analytics
             </a>
-        }
-
+        
         @if (User.IsInRole("Admin"))
         {
             <div class="border-t border-slate-200 my-2 pt-2">
