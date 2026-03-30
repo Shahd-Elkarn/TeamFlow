@@ -1871,6 +1871,7 @@ C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debu
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Azure.Core.dll
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Azure.Identity.dll
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Humanizer.dll
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Microsoft.AspNet.Identity.Core.dll
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Microsoft.AspNetCore.Razor.Language.dll
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
@@ -2201,11 +2202,10 @@ C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debu
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.7154A402.Up2Date
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.dll
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\refint\TeamFlow.MVC.dll
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.pdb
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\TeamFlow.MVC.genruntimeconfig.cache
 C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\ref\TeamFlow.MVC.dll
-C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\bin\Debug\net10.0\Microsoft.AspNet.Identity.Core.dll
+C:\Users\shahd\OneDrive\Documents\MVC\Project\TeamFlow.MVC\TeamFlow.MVC\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

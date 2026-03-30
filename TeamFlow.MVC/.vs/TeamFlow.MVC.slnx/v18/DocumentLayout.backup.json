@@ -160,8 +160,7 @@
               "RelativeToolTip": "..\\TeamFlow.Core\\Enums\\ProjectStatus.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T01:06:44.098Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T01:06:44.098Z"
             },
             {
               "$type": "Document",
@@ -173,8 +172,7 @@
               "RelativeToolTip": "..\\TeamFlow.Core\\Enums\\ProjectTaskStatus.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T00:33:08.376Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T00:33:08.376Z"
             },
             {
               "$type": "Document",
@@ -186,8 +184,7 @@
               "RelativeToolTip": "TeamFlow.MVC\\Program.cs",
               "ViewState": "AgIAAEcAAAAAAAAAAAAAAE8AAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-29T23:16:11.431Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T23:16:11.431Z"
             },
             {
               "$type": "Document",
@@ -221,8 +218,7 @@
               "RelativeToolTip": "TeamFlow.MVC\\Controllers\\AccountController.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAgwA8AAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-29T21:24:49.709Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T21:24:49.709Z"
             },
             {
               "$type": "Document",
@@ -234,8 +230,7 @@
               "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Create.cshtml",
               "ViewState": "AgIAAK8AAAAAAAAAAAAAwLgAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-29T22:07:34.011Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T22:07:34.011Z"
             },
             {
               "$type": "Document",
@@ -247,8 +242,7 @@
               "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
               "ViewState": "AgIAANcAAAAAAAAAAAAmwOEAAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-29T21:56:53.123Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T21:56:53.123Z"
             },
             {
               "$type": "Document",
@@ -260,8 +254,7 @@
               "RelativeToolTip": "TeamFlow.MVC\\Controllers\\ProjectsController.cs",
               "ViewState": "AgIAAH8AAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-29T21:12:48.331Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T21:12:48.331Z"
             },
             {
               "$type": "Document",
@@ -273,8 +266,7 @@
               "RelativeToolTip": "TeamFlow.MVC\\Controllers\\TaskController.cs",
               "ViewState": "AgIAAJYAAAAAAAAAAAAAwKwAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-29T20:49:44.502Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T20:49:44.502Z"
             },
             {
               "$type": "Document",
@@ -319,8 +311,7 @@
               "RelativeToolTip": "TeamFlow.MVC\\Views\\Shared\\_TaskCard.cshtml",
               "ViewState": "AgIAAE0AAAAAAAAAAAAYwF0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-29T20:56:35.202Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T20:56:35.202Z"
             }
           ]
         }
