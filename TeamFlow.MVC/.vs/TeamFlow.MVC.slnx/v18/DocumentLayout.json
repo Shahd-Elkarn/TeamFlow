@@ -1,37 +1,48 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\",
+  "WorkspaceRootPath": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\views\\projects\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\projects\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\views\\projects\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\views\\projects\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\projects\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{FF47DB46-EBFE-8E71-E0BB-9F2637694589}|..\\TeamFlow.Service\\TeamFlow.Service.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.service\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\views\\projects\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\projects\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\views\\task\\_taskcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\views\\task\\_taskcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\task\\_taskcard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\views\\task\\kanban.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\views\\task\\kanban.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\task\\kanban.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\eng.fatma\\documents\\shahd\\teamflow.mvc\\teamflow.mvc\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|c:\\users\\shahd\\onedrive\\desktop\\mvc-project\\teamflow.mvc\\teamflow.mvc\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0E7EED44-0CAB-2BED-C520-49EF9C24260A}|TeamFlow.MVC\\TeamFlow.MVC.csproj|solutionrelative:teamflow.mvc\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
@@ -45,72 +56,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 23,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "TeamController.cs",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\TeamController.cs",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Controllers\\TeamController.cs",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\TeamController.cs",
-              "RelativeToolTip": "TeamFlow.MVC\\Controllers\\TeamController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T13:48:38.78Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Details.cshtml*",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml*",
-              "ViewState": "AgIAADEBAABgmZmZmZkqwDQBAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T13:45:58.273Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
-              "ViewState": "AgIAABUBAAAAAAAAAAAawB0BAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T13:42:56.986Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Dashboard.cshtml",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAACsAAABVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T13:29:42.184Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "_TaskCard.cshtml",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
-              "ViewState": "AgIAABMAAAAAAAAAAAAawB0AAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T13:17:24.275Z",
-              "EditorCaption": ""
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
@@ -182,55 +132,152 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.Service\\Services\\EmailService.cs",
+              "RelativeDocumentMoniker": "..\\TeamFlow.Service\\Services\\EmailService.cs",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.Service\\Services\\EmailService.cs",
+              "RelativeToolTip": "..\\TeamFlow.Service\\Services\\EmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T14:31:43.705Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NotificationController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\NotificationController.cs",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Controllers\\NotificationController.cs",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\NotificationController.cs",
+              "RelativeToolTip": "TeamFlow.MVC\\Controllers\\NotificationController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T14:30:18.561Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\appsettings.json",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\appsettings.json",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\appsettings.json",
+              "RelativeToolTip": "TeamFlow.MVC\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-30T14:14:52.236Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "Kanban.cshtml",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
-              "ViewState": "AgIAAMYAAAAAAAAAAAB4PcIAAAAMAAAAAAAAAA==",
+              "Title": "TeamController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\TeamController.cs",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Controllers\\TeamController.cs",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Controllers\\TeamController.cs",
+              "RelativeToolTip": "TeamFlow.MVC\\Controllers\\TeamController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T13:48:38.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Details.cshtml",
+              "ViewState": "AgIAADEBAABgmZmZmZkqwD8BAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T12:33:14.149Z",
+              "WhenOpened": "2026-03-30T13:45:58.273Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Projects\\Index.cshtml",
+              "ViewState": "AgIAAOgAAAAAAAAAAAAgwPMAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T13:42:56.986Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "Register.cshtml",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Account\\Register.cshtml",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Account\\Register.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Account\\Register.cshtml",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Account\\Register.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGwAAAAQAAAAAAAAAA==",
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACsAAABVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T12:21:30.16Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T13:29:42.184Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAKAAAAAAMDMzMzMLwI8AAAApAAAAAAAAAA==",
+              "Title": "_TaskCard.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Task\\_TaskCard.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAAAawB0AAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T12:05:51.293Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T13:17:24.275Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
+              "Title": "Kanban.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Task\\Kanban.cshtml",
+              "ViewState": "AgIAAMYAAAAAAAAAAAB4PcIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T12:33:14.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGwAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T12:21:30.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\OneDrive\\Desktop\\MVC-Project\\TeamFlow.MVC\\TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TeamFlow.MVC\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAKAAAAAAMDMzMzMLwI8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T12:05:51.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "20260330120329_init.cs",
               "DocumentMoniker": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.Repository\\Migrations\\20260330120329_init.cs",
-              "RelativeDocumentMoniker": "..\\TeamFlow.Repository\\Migrations\\20260330120329_init.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\Eng.Fatma\\Documents\\shahd\\TeamFlow.Repository\\Migrations\\20260330120329_init.cs",
               "ToolTip": "C:\\Users\\Eng.Fatma\\Documents\\shahd\\TeamFlow.Repository\\Migrations\\20260330120329_init.cs",
-              "RelativeToolTip": "..\\TeamFlow.Repository\\Migrations\\20260330120329_init.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\Eng.Fatma\\Documents\\shahd\\TeamFlow.Repository\\Migrations\\20260330120329_init.cs",
               "ViewState": "AgIAAL0BAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T12:03:29.346Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T12:03:29.346Z"
             }
           ]
         }

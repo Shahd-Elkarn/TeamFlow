@@ -1,6 +1,7 @@
 @* _Sidebar.cshtml — shown only when user IS logged in *@
 @using Microsoft.AspNetCore.Identity
 @using TeamFlow.Core.Models
+@using TeamFlow.Core.Constants
 @inject UserManager<ApplicationUser> UserManager
 
 @{
@@ -55,7 +56,7 @@
                   style="@(currentController == "Task" ? "font-variation-settings:'FILL' 1;" : "")">assignment</span>
             Tasks
         </a>
-        @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+        @if (User.IsInRole(ApplicationConstants.ROLE_ADMIN) || User.IsInRole(ApplicationConstants.ROLE_PROJECT_MANAGER))
         {
 
             <a asp-action="Index" asp-controller="Team" class="@NavClass("Team")">
@@ -68,7 +69,7 @@
                 Analytics
             </a>
         
-        @if (User.IsInRole("Admin"))
+        @if (User.IsInRole(ApplicationConstants.ROLE_ADMIN))
         {
             <div class="border-t border-slate-200 my-2 pt-2">
                 <a asp-controller="Admin" asp-action="Dashboard" class="@NavClass("Admin")">
@@ -81,7 +82,7 @@
     </nav>
 
     <!-- New Project Button -->
-    @if (User.IsInRole("Admin") || User.IsInRole("ProjectManager"))
+    @if (User.IsInRole(ApplicationConstants.ROLE_ADMIN) || User.IsInRole(ApplicationConstants.ROLE_PROJECT_MANAGER))
     {
         <div class="px-2 mb-4">
             <a asp-controller="Projects" asp-action="Create"

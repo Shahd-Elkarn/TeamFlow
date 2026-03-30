@@ -319,6 +319,56 @@
                 statusEl.textContent = statusLabels[newStatus] || newStatus;
                 statusEl.className = `text-[11px] font-bold px-2.5 py-1 rounded-full ${statusClasses[newStatus] || "bg-gray-100 text-gray-600"}`;
             }
+
+            // Refresh dashboard stats if task is marked as done
+            if (newStatus === 3) { // Done = 3
+                setTimeout(() => {
+                    // Refresh dashboard if we're on the home page
+                    if (window.location.pathname === '/' || window.location.pathname === '/Home/Index') {
+                        location.reload();
+                    } else {
+                        // Update notification count
+                        if (typeof loadNotifications === 'function') {
+                            loadNotifications();
+                        }
+                    }
+                }, 1000);
+            }
+        });
+
+        // Listen for real-time notifications
+        connection.on("NotificationReceived", (data) => {
+            console.log("Real-time notification received:", data);
+            showToast(data.message, data.link || "");
+            
+            // Update notification count
+            if (typeof loadNotifications === 'function') {
+                loadNotifications();
+            }
+            
+            // Refresh notifications in dropdown
+            if (typeof loadNotificationsInDropdown === 'function') {
+                loadNotificationsInDropdown();
+            }
+        });
+
+        // Listen for task completion event
+        connection.on("TaskCompleted", (data) => {
+            console.log("Task completion event received:", data);
+            
+            // Show toast notification
+            showToast(`✓ ${data.taskTitle} completed by ${data.completedBy}`, "");
+            
+            // Update progress bar on Details page if present
+            const progressBar = document.querySelector('[id*="progress"]');
+            if (progressBar) {
+                updateProgressBar(data.progressPercentage, data.completedTasksCount, data.totalTasksCount);
+            }
+            
+            // Update notification count
+            if (typeof loadNotifications === 'function') {
+                loadNotifications();
+            }
         });
 
         connection.start()

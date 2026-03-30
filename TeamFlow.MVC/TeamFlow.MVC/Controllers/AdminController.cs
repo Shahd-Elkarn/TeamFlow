@@ -3,12 +3,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using TeamFlow.Core.Constants;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
 
 namespace TeamFlow.MVC.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = ApplicationConstants.ROLE_ADMIN)]
     public class AdminController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -156,11 +157,11 @@ namespace TeamFlow.MVC.Controllers
             foreach (var user in users)
             {
                 var roles = await _userManager.GetRolesAsync(user);
-                if (roles.Contains("Admin"))
+                if (roles.Contains(ApplicationConstants.ROLE_ADMIN))
                     adminCount++;
-                if (roles.Contains("ProjectManager"))
+                if (roles.Contains(ApplicationConstants.ROLE_PROJECT_MANAGER))
                     pmCount++;
-                if (roles.Contains("Member"))
+                if (roles.Contains(ApplicationConstants.ROLE_MEMBER))
                     memberCount++;
             }
 

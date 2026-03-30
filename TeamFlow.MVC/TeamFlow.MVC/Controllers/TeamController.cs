@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using TeamFlow.Core.Constants;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
 using TeamFlow.MVC.ViewModels.Team;
@@ -9,7 +10,7 @@ using TeamFlow.MVC.ViewModels.Team;
 namespace TeamFlow.MVC.Controllers
 {
     
-    [Authorize(Roles = "Admin,ProjectManager")]
+    [Authorize(Roles = $"{ApplicationConstants.ROLE_ADMIN},{ApplicationConstants.ROLE_PROJECT_MANAGER}")]
     public class TeamController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -64,7 +65,7 @@ namespace TeamFlow.MVC.Controllers
                     FullName = user.FullName ?? user.UserName ?? "Unknown",
                     Email = user.Email ?? string.Empty,
                     AvatarUrl = user.AvatarUrl,
-                    SystemRole = roles.FirstOrDefault() ?? "Member",
+                    SystemRole = roles.FirstOrDefault() ?? ApplicationConstants.ROLE_MEMBER,
                     ProjectCount = user.ProjectMembers?.Count ?? 0,
                     LastActive = user.LastSeen
                 });
@@ -141,7 +142,7 @@ namespace TeamFlow.MVC.Controllers
             if (currentUser == null) return RedirectToAction("Login", "Account");
 
             // Only admins can change roles
-            var isAdmin = await _userManager.IsInRoleAsync(currentUser, "Admin");
+            var isAdmin = await _userManager.IsInRoleAsync(currentUser, ApplicationConstants.ROLE_ADMIN);
             if (!isAdmin)
             {
                 TempData["Error"] = "Only admins can change member roles.";

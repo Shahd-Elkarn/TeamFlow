@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using TeamFlow.Core.Constants;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
 using TeamFlow.MVC.ViewModels;
@@ -71,7 +72,7 @@ namespace TeamFlow.MVC.Controllers
                 FullName = model.FullName,
                 UserName = model.UserName,
                 Email = model.Email,
-                AvatarUrl = model.AvatarUrl ?? "/images/default-avatar.svg",
+                AvatarUrl = model.AvatarUrl ?? ApplicationConstants.DEFAULT_AVATAR_URL,
                 EmailConfirmed = true
             };
 
@@ -86,8 +87,8 @@ namespace TeamFlow.MVC.Controllers
             }
 
             // Assign default "Member" role
-            if (await _roleManager.RoleExistsAsync("Member"))
-                await _userManager.AddToRoleAsync(user, "Member");
+            if (await _roleManager.RoleExistsAsync(ApplicationConstants.ROLE_MEMBER))
+                await _userManager.AddToRoleAsync(user, ApplicationConstants.ROLE_MEMBER);
 
             // Sign in immediately after registration
             await SignInWithClaimsAsync(user);
@@ -182,7 +183,7 @@ namespace TeamFlow.MVC.Controllers
             if (user == null) return NotFound();
 
             // Only allow viewing own profile or admins viewing others
-            bool isAdmin = User.IsInRole("Admin");
+            bool isAdmin = User.IsInRole(ApplicationConstants.ROLE_ADMIN);
             if (userId != currentUser.Id && !isAdmin)
                 return Forbid();
 
@@ -244,8 +245,7 @@ namespace TeamFlow.MVC.Controllers
             {
                 try
                 {
-                    const long maxFileSize = 2 * 1024 * 1024; // 2MB
-                    if (model.AvatarFile.Length > maxFileSize)
+                    if (model.AvatarFile.Length > ApplicationConstants.MAX_AVATAR_FILE_SIZE)
                     {
                         ModelState.AddModelError("AvatarFile", "Avatar must be less than 2MB");
                         return View(model);

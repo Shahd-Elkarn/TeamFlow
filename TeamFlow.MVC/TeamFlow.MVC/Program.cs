@@ -1,14 +1,12 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using TeamFlow.Core.Constants;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
 using TeamFlow.MVC.Hubs;
 using TeamFlow.Repository.Data;
 using TeamFlow.Repository.Repositories;
 using TeamFlow.Service.Services;
-
-// هتضيفي الـ Hubs لما Person 4 يعملها
-// using TeamFlow.MVC.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -72,9 +70,7 @@ using (var scope = app.Services.CreateScope())
     var roleManager = scope.ServiceProvider.GetRequiredService<Microsoft.AspNetCore.Identity.RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<Microsoft.AspNetCore.Identity.UserManager<ApplicationUser>>();
     
-    string[] roles = ["Admin", "ProjectManager", "Member"];
-
-    foreach (var role in roles)
+    foreach (var role in ApplicationConstants.AllRoles)
     {
         if (!await roleManager.RoleExistsAsync(role))
             await roleManager.CreateAsync(new IdentityRole(role));
@@ -82,9 +78,9 @@ using (var scope = app.Services.CreateScope())
     
     // Optional: Create initial admin user if needed
     var admin = await userManager.FindByEmailAsync("admin@teamflow.com");
-    if (admin != null && !await userManager.IsInRoleAsync(admin, "Admin"))
+    if (admin != null && !await userManager.IsInRoleAsync(admin, ApplicationConstants.ROLE_ADMIN))
     {
-        await userManager.AddToRoleAsync(admin, "Admin");
+        await userManager.AddToRoleAsync(admin, ApplicationConstants.ROLE_ADMIN);
     }
 }
 

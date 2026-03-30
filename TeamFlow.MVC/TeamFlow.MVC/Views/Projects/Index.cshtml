@@ -241,7 +241,7 @@
                                     <a asp-action="Details" asp-route-id="@project.Id" class="p-1.5 hover:bg-surface-container-high rounded-lg text-slate-400 hover:text-primary transition-all" title="View Details">
                                         <span class="material-symbols-outlined text-lg">open_in_new</span>
                                     </a>
-                                    <a asp-action="Edit" asp-route-id="@project.Id" class="p-1.5 hover:bg-surface-container-high rounded-lg text-slate-400 hover:text-primary transition-all" title="Edit">
+                                    <a asp-controller="Projects" asp-action="Edit" asp-route-id="@project.Id" class="p-1.5 hover:bg-surface-container-high rounded-lg text-slate-400 hover:text-primary transition-all" title="Edit">
                                         <span class="material-symbols-outlined text-lg">edit</span>
                                     </a>
                                 </div>

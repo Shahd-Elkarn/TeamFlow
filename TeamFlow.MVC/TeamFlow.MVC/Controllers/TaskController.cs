@@ -17,17 +17,20 @@ namespace TeamFlow.MVC.Controllers
         private readonly ITaskService _taskService;
         private readonly IProjectService _projectService;
         private readonly IActivityLogService _activityLogService;
+        private readonly INotificationService _notificationService;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IHubContext<NotificationHub> _hubContext;
         public TaskController(ITaskService taskService,
             IProjectService projectService,
             IActivityLogService activityLogService,
+            INotificationService notificationService,
             UserManager<ApplicationUser> userManager,
             IHubContext<NotificationHub> hubContext)
         {
             _taskService = taskService;
             _projectService = projectService;
             _activityLogService = activityLogService;
+            _notificationService = notificationService;
             _userManager = userManager;
             _hubContext = hubContext;
         }
@@ -161,16 +164,29 @@ namespace TeamFlow.MVC.Controllers
             if (!string.IsNullOrEmpty(vm.AssignedToId))
             {
                 var project = await _projectService.GetProjectByIdAsync(vm.ProjectId);
+                var messageText = $"{currentUser!.FullName} assigned task \"{task.Title}\" to you in project \"{project!.Name}\"";
+                var notificationLink = Url.Action("Kanban", "Task", new { projectId = vm.ProjectId });
 
+                // Broadcast via SignalR for real-time update
                 await _hubContext.Clients
                     .Group(vm.AssignedToId)
                     .SendAsync("ReceiveNotification", new
                     {
-                        message = $"{currentUser!.FullName} assigned task \"{task.Title}\" to you in project \"{project!.Name}\"",
-                        link = Url.Action("Kanban", "Task", new { projectId = vm.ProjectId }),
+                        message = messageText,
+                        link = notificationLink,
                         projectName = project!.Name,
                         taskTitle = task.Title,
-                        assignedBy = currentUser!.FullName
+                        assignedBy = currentUser!.FullName,
+                        timestamp = DateTime.UtcNow.ToString("g")
+                    });
+
+                // Also send via NotificationReceived event for real-time badge update
+                await _hubContext.Clients
+                    .Group(vm.AssignedToId)
+                    .SendAsync("NotificationReceived", new
+                    {
+                        message = messageText,
+                        link = notificationLink
                     });
             }
 
@@ -268,12 +284,27 @@ namespace TeamFlow.MVC.Controllers
 
             if (!string.IsNullOrEmpty(vm.AssignedToId) && vm.AssignedToId != previousAssignee)
             {
+                var project = await _projectService.GetProjectByIdAsync(vm.ProjectId);
+                var messageText = $"You have been assigned the task: {task.Title}";
+                var notificationLink = Url.Action("Kanban", "Task", new { projectId = vm.ProjectId });
+
+                // Broadcast via SignalR for real-time update
                 await _hubContext.Clients
                     .Group(vm.AssignedToId)
                     .SendAsync("ReceiveNotification", new
                     {
-                        message = $"You have been assigned the task: {task.Title}",
-                        link = Url.Action("Kanban", "Task", new { projectId = vm.ProjectId })
+                        message = messageText,
+                        link = notificationLink,
+                        timestamp = DateTime.UtcNow.ToString("g")
+                    });
+
+                // Also send via NotificationReceived event for real-time badge update
+                await _hubContext.Clients
+                    .Group(vm.AssignedToId)
+                    .SendAsync("NotificationReceived", new
+                    {
+                        message = messageText,
+                        link = notificationLink
                     });
             }
             return RedirectToAction(nameof(Kanban), new { projectId = vm.ProjectId });
@@ -320,6 +351,9 @@ namespace TeamFlow.MVC.Controllers
             if (userRole == MemberRole.Member && task.AssignedToId != userId)
                 return Forbid();
 
+            var currentUser = await _userManager.GetUserAsync(User);
+            var project = await _projectService.GetProjectByIdAsync(task.ProjectId);
+
             await _taskService.UpdateTaskStatusAsync(request.TaskId, request.NewStatus);
 
             // Log activity
@@ -335,6 +369,75 @@ namespace TeamFlow.MVC.Controllers
             await _hubContext.Clients
                 .Group($"project-{task.ProjectId}")
                 .SendAsync("TaskStatusChanged", task.Id, (int)request.NewStatus);
+
+            // If task is marked as DONE, notify all project members
+            if (request.NewStatus == ProjectTaskStatus.Done)
+            {
+                var projectWithTasks = await _projectService.GetProjectDetailsWithTasksAsync(task.ProjectId);
+                var projectTasks = projectWithTasks?.Tasks ?? new List<ProjectTask>();
+                var completedTasksCount = projectTasks.Count(t => t.Status == ProjectTaskStatus.Done);
+                var totalTasksCount = projectTasks.Count();
+                var progressPercentage = totalTasksCount > 0 
+                    ? Math.Round((double)completedTasksCount / totalTasksCount * 100) 
+                    : 0;
+
+                var notificationMessage = $"Task completed: {task.Title} by {currentUser?.FullName}";
+
+                // Get all project members
+                var projectMembers = await _projectService.GetProjectMembersAsync(task.ProjectId);
+
+                // Broadcast task completion to entire project group
+                await _hubContext.Clients
+                    .Group($"project-{task.ProjectId}")
+                    .SendAsync("TaskCompleted", new
+                    {
+                        taskId = task.Id,
+                        taskTitle = task.Title,
+                        completedBy = currentUser?.FullName ?? "Unknown",
+                        projectId = task.ProjectId,
+                        completedTasksCount = completedTasksCount,
+                        totalTasksCount = totalTasksCount,
+                        progressPercentage = progressPercentage,
+                        timestamp = DateTime.UtcNow.ToString("g")
+                    });
+
+                // Send notification to all project members
+                foreach (var member in projectMembers)
+                {
+                    if (member.UserId != userId) // Don't notify the person who completed the task
+                    {
+                        // Save to database
+                        await _notificationService.CreateNotificationAsync(new Notification
+                        {
+                            UserId = member.UserId,
+                            Message = notificationMessage,
+                            Link = Url.Action("Details", "Projects", new { id = task.ProjectId }),
+                            TaskId = task.Id,
+                            CreatedAt = DateTime.UtcNow,
+                            IsRead = false
+                        });
+
+                        // Broadcast real-time notification
+                        await _hubContext.Clients
+                            .Group(member.UserId)
+                            .SendAsync("ReceiveNotification", new
+                            {
+                                message = notificationMessage,
+                                link = Url.Action("Details", "Projects", new { id = task.ProjectId }),
+                                timestamp = DateTime.UtcNow.ToString("g")
+                            });
+
+                        // Also send via NotificationReceived for badge update
+                        await _hubContext.Clients
+                            .Group(member.UserId)
+                            .SendAsync("NotificationReceived", new
+                            {
+                                message = notificationMessage,
+                                link = Url.Action("Details", "Projects", new { id = task.ProjectId })
+                            });
+                    }
+                }
+            }
 
             return Ok(new { success = true });
         }

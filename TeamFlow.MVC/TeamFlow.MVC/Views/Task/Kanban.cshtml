@@ -111,7 +111,7 @@ border-outline-variant/20 shadow-sm overflow-hidden min-w-[350px]">
 
             <!-- Column Body (Droppable) -->
             <div class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto max-h-[600px]"
-                 id="todo-column"
+                 id="inprogress-column"
                  data-status="@((int)TaskStatus.InProgress)"
                  style="min-height: 200px;">
             
@@ -153,7 +153,7 @@ border-outline-variant/20 shadow-sm overflow-hidden min-w-[350px]">
             <!-- Column Body (Droppable) -->
             
             <div class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto max-h-[600px]"
-                     id="todo-column"
+                     id="inreview-column"
                      data-status="@((int)TaskStatus.InReview)"
                      style="min-height: 200px;">
                 @if (!Model.InReviewTasks.Any())
@@ -194,7 +194,7 @@ border-outline-variant/20 shadow-sm overflow-hidden min-w-[350px]">
             <!-- Column Body (Droppable) -->
             
                 <div class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto max-h-[600px]"
-                     id="todo-column"
+                     id="done-column"
                      data-status="@((int)TaskStatus.Done)"
                      style="min-height: 200px;">
                 @if (!Model.DoneTasks.Any())

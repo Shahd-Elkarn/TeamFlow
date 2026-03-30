@@ -22,7 +22,7 @@ namespace TeamFlow.Service.Services
             _smtpPort = int.Parse(configuration["EmailSettings:SmtpPort"] ?? "587");
             _smtpUsername = configuration["EmailSettings:SmtpUsername"] ?? string.Empty;
             _smtpPassword = configuration["EmailSettings:SmtpPassword"] ?? string.Empty;
-            _senderEmail = configuration["EmailSettings:SenderEmail"] ?? "noreply@teamflow.com";
+            _senderEmail = configuration["EmailSettings:SenderEmail"] ?? "shahd.m7mdd11@gmail.com";
             _senderName = configuration["EmailSettings:SenderName"] ?? "TeamFlow";
         }
 

@@ -1,9 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using TeamFlow.Core.Constants;
 using TeamFlow.Core.Enums;
 using TeamFlow.Core.Interfaces;
 using TeamFlow.Core.Models;
+using TeamFlow.MVC.Hubs;
 using TeamFlow.MVC.ViewModels.Project;
 
 namespace TeamFlow.MVC.Controllers
@@ -16,19 +19,22 @@ namespace TeamFlow.MVC.Controllers
         private readonly IActivityLogService _activityLogService;
         private readonly IEmailService _emailService;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IHubContext<NotificationHub> _hubContext;
 
         public ProjectsController(
             IProjectService projectService,
             INotificationService notificationService,
             IActivityLogService activityLogService,
             IEmailService emailService,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager,
+            IHubContext<NotificationHub> hubContext)
         {
             _projectService = projectService;
             _notificationService = notificationService;
             _activityLogService = activityLogService;
             _emailService = emailService;
             _userManager = userManager;
+            _hubContext = hubContext;
         }
         // ─────────────────────────────────────────────
         // GET: /Project/Index
@@ -46,7 +52,7 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         // GET: /Project/Create
         // ─────────────────────────────────────────────
-        [Authorize(Roles = "Admin,ProjectManager")]
+        [Authorize(Roles = $"{ApplicationConstants.ROLE_ADMIN},{ApplicationConstants.ROLE_PROJECT_MANAGER}")]
         public IActionResult Create()
         {
             return View(new CreateProjectViewModel());
@@ -57,7 +63,7 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin,ProjectManager")]
+        [Authorize(Roles = $"{ApplicationConstants.ROLE_ADMIN},{ApplicationConstants.ROLE_PROJECT_MANAGER}")]
         public async Task<IActionResult> Create(CreateProjectViewModel model)
         {
             if (!ModelState.IsValid)
@@ -156,7 +162,7 @@ namespace TeamFlow.MVC.Controllers
             bool isAdmin = await _projectService.IsUserAdminInProjectAsync(id, currentUser.Id);
             
             // Also check for global admin role
-            bool isSystemAdmin = User.IsInRole("Admin");
+            bool isSystemAdmin = User.IsInRole(ApplicationConstants.ROLE_ADMIN);
             
             if (!isAdmin && !isSystemAdmin) return Forbid();
 
@@ -193,7 +199,7 @@ namespace TeamFlow.MVC.Controllers
 
             // Only Admin or creator can edit
             bool isAdmin = await _projectService.IsUserAdminInProjectAsync(id, currentUser.Id);
-            bool isSystemAdmin = User.IsInRole("Admin");
+            bool isSystemAdmin = User.IsInRole(ApplicationConstants.ROLE_ADMIN);
             
             if (!isAdmin && !isSystemAdmin) return Forbid();
 
@@ -236,7 +242,7 @@ namespace TeamFlow.MVC.Controllers
         // ─────────────────────────────────────────────
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = ApplicationConstants.ROLE_ADMIN)]
         public async Task<IActionResult> Delete(int id)
         {
             var currentUser = await _userManager.GetUserAsync(User);
@@ -302,7 +308,7 @@ namespace TeamFlow.MVC.Controllers
                     userToAdd.Email,
                     "Added to Project",
                     $"You have been added to project <strong>{project.Name}</strong> as <strong>{role}</strong>.",
-                    Url.Action("Details", "Project", new { id = projectId }, "https") ?? ""
+                    Url.Action("Details", "Projects", new { id = projectId }, "https") ?? ""
                 );
             }
 
@@ -310,10 +316,32 @@ namespace TeamFlow.MVC.Controllers
             {
                 UserId = userId,
                 Message = $"You have been added to project: {project.Name}",
-                Link = Url.Action("Details", "Project", new { id = projectId }),
+                Link = Url.Action("Details", "Projects", new { id = projectId }),
                 CreatedAt = DateTime.UtcNow,
                 IsRead = false
             });
+
+            // Broadcast real-time notification via SignalR
+            var messageText = $"You have been added to project: {project.Name}";
+            var notificationLink = Url.Action("Details", "Projects", new { id = projectId });
+            
+            await _hubContext.Clients
+                .Group(userId)
+                .SendAsync("ReceiveNotification", new
+                {
+                    message = messageText,
+                    link = notificationLink,
+                    timestamp = DateTime.UtcNow.ToString("g")
+                });
+
+            // Also send via NotificationReceived event for real-time badge update
+            await _hubContext.Clients
+                .Group(userId)
+                .SendAsync("NotificationReceived", new
+                {
+                    message = messageText,
+                    link = notificationLink
+                });
 
             TempData["Success"] = $"{userToAdd.FullName} added successfully!";
             return RedirectToAction(nameof(Details), new { id = projectId });
